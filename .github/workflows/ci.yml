@@ -30,6 +30,11 @@ jobs:
         run: pnpm test
       - name: AI registry is up to date
         run: pnpm registry:check
+      - name: MCP server data is in sync and tests pass
+        run: |
+          node packages/cosmos-mcp/scripts/sync-data.mjs
+          git diff --exit-code packages/cosmos-mcp/data
+          cd packages/cosmos-mcp && npm install --no-audit --no-fund && npm test
       - name: Type-check the package
         run: npx tsc --noEmit -p packages/cosmos-react
       - name: Build the documentation site

@@ -55,6 +55,7 @@ import { ScrollTriggeredPage } from './pages/interactions/ScrollTriggeredPage';
 import { ParallaxPage } from './pages/interactions/ParallaxPage';
 import { RevealEffectsPage } from './pages/interactions/RevealEffectsPage';
 import { AIChatPage } from './pages/ai/AIChatPage';
+import { A2uiPlayground } from './pages/ai/A2uiPlayground';
 import { AIPromptPage } from './pages/ai/AIPromptPage';
 import { AIResponsePage } from './pages/ai/AIResponsePage';
 import { AICopilotPage } from './pages/ai/AICopilotPage';
@@ -137,6 +138,7 @@ export const router = createBrowserRouter([
       { path: 'interactions/reveal-effects', Component: RevealEffectsPage },
       // AI Components
       { path: 'ai/chat', Component: AIChatPage },
+      { path: 'ai/a2ui', Component: A2uiPlayground },
       { path: 'ai/prompt', Component: AIPromptPage },
       { path: 'ai/response', Component: AIResponsePage },
       { path: 'ai/copilot', Component: AICopilotPage },

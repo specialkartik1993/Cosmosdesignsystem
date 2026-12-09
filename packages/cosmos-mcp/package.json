@@ -1,0 +1,24 @@
+{
+  "name": "@cosmos-ds/mcp",
+  "version": "0.1.0",
+  "description": "MCP server that lets AI agents discover Cosmos Design System components, read the A2UI catalog and validate generated UI.",
+  "type": "module",
+  "license": "MIT",
+  "bin": { "cosmos-mcp": "./bin/cosmos-mcp.mjs" },
+  "files": ["bin", "lib", "data", "README.md"],
+  "scripts": {
+    "sync-data": "node scripts/sync-data.mjs",
+    "prepack": "node scripts/sync-data.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/specialkartik1993/Cosmosdesignsystem.git",
+    "directory": "packages/cosmos-mcp"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "zod": "^3.25.76"
+  },
+  "engines": { "node": ">=18" }
+}

@@ -129,6 +129,7 @@ const navSections = [
     badge: '5',
     items: [
       { label: 'Cosmic Chat', path: '/ai/chat', badge: 'NEW' },
+      { label: 'A2UI Playground', path: '/ai/a2ui', badge: 'NEW' },
       { label: 'Cosmic Prompt', path: '/ai/prompt', badge: 'NEW' },
       { label: 'Cosmic Response', path: '/ai/response', badge: 'NEW' },
       { label: 'Cosmic Copilot', path: '/ai/copilot', badge: 'NEW' },

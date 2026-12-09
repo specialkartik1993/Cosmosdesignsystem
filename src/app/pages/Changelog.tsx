@@ -29,6 +29,8 @@ const changelog: ChangelogEntry[] = [
       { icon: Sparkles, text: 'Button gains success, warning and soft variants, xs and xl sizes, and a loading state', type: 'feature' },
       { icon: Sparkles, text: 'Badge gains success, warning, info and soft variants plus sm/md/lg sizes', type: 'feature' },
       { icon: Code2, text: 'registry.json, llms.txt and llms-full.txt generated from source, with rules for AI-generated code', type: 'feature' },
+      { icon: Sparkles, text: 'Experimental A2UI catalog (21 components), validator with repair-loop issue codes, streaming parser and a playground at /ai/a2ui', type: 'feature' },
+      { icon: Code2, text: '@cosmos-ds/mcp: MCP server to list, search and validate components and the A2UI catalog', type: 'feature' },
       { icon: Accessibility, text: 'WCAG AA contrast for light theme, accessible names on icon-only controls and slider thumbs', type: 'improvement' },
       { icon: Palette, text: 'Light primary is now #5558e3 (was #6366f1); CardTitle renders an h3 (was h4)', type: 'breaking' },
     ],

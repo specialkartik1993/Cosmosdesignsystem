@@ -25,8 +25,16 @@ A large expansion of the component set, new variants, and a machine-readable lay
 - A set of explicit rules for generated code (semantic tokens, accessible names, heading order, `variant` over `className`).
 - `pnpm registry` regenerates these files and CI runs `pnpm registry:check` so they stay in sync.
 
+### Added: agent-generated UI (A2UI) and MCP (experimental, in the docs app and `packages/cosmos-mcp`)
+
+- A Cosmos catalog for [A2UI](https://github.com/a2ui-project/a2ui) v1.0 with 21 components: the basic layout and input components rendered with Cosmos, plus `Heading`, `Banner`, `Stat`, `Badge`, `Progress`, `Spinner`, `Stepper` and `EmptyState`. The published catalog document is generated from the renderer's schemas.
+- `validateA2uiMessages` returns fixable issue codes (unknown component, missing required prop, dangling child, skipped heading level, icon-only button) for a model repair loop, and `createStreamParser` assembles streamed JSON Lines.
+- A2UI Playground page (`/ai/a2ui`): edit, replay as a stream, or generate with a model using your own API key.
+- `@cosmos-ds/mcp` (0.1.0, not yet published): an MCP server with `list_components`, `get_component`, `search_components`, `get_design_rules`, `get_a2ui_catalog` and `validate_a2ui`.
+
 ### Changed: accessibility
 
+- `Button` default hover is now `bg-primary/95` so hover text keeps 4.5:1 contrast.
 - Light theme: darker `--primary`, `--destructive` and `--muted-foreground` so text and buttons meet WCAG AA contrast.
 - Icon-only controls and slider thumbs now expose accessible names; `CardTitle` renders an `h3`.
 - Note for upgraders: the light primary is now `#5558e3` (was `#6366f1`) and `CardTitle` is an `h3` (was `h4`).

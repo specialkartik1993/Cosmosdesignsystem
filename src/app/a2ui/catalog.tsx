@@ -3,12 +3,14 @@ import { z } from "zod";
 import { Catalog } from "@a2ui/web_core";
 import {
   basicCatalog, BASIC_FUNCTIONS, CardApi, ColumnApi, RowApi, TextApi, ButtonApi,
-  TextFieldApi, DividerApi, CheckBoxApi,
+  TextFieldApi, DividerApi, CheckBoxApi, TabsApi, ModalApi, ChoicePickerApi, SliderApi, ListApi,
 } from "@a2ui/web_core/catalogs/basic/v1";
 import { CommonSchemas } from "@a2ui/web_core/v1_0";
 import { createComponentImplementation, type ReactComponentImplementation } from "@a2ui/react";
 import {
-  Banner, Button, Card, CardContent, Checkbox, Heading, Input, Label, Separator, Stat, Text,
+  Badge, Banner, Button, Card, CardContent, Checkbox, Dialog, DialogContent, DialogDescription, DialogTitle,
+  EmptyState, Heading, Input, Label, Progress, RadioGroup, RadioGroupItem, Separator, Slider, Spinner, Stat,
+  Stepper, Tabs, TabsContent, TabsList, TabsTrigger, Text,
 } from "../components/ui";
 
 /**
@@ -56,6 +58,8 @@ const CosmosButton = createComponentImplementation(ButtonApi, (({ props, buildCh
     variant={props.variant === "primary" ? "default" : props.variant === "borderless" ? "ghost" : "outline"}
     onClick={props.action}
     disabled={props.isValid === false}
+    // A Text child must take the button's colour and size, not its own body style.
+    className="[&_p]:[color:inherit] [&_p]:[font-size:inherit] [&_p]:[line-height:inherit]"
   >
     {props.child ? buildChild(props.child) : null}
   </Button>
@@ -122,15 +126,156 @@ const StatApi = {
     delta: CommonSchemas.DynamicString.optional(),
     trend: z.enum(["up", "down", "neutral"]).default("neutral"),
     description: CommonSchemas.DynamicString.optional(),
+    weight: z.number().optional().describe("Flex weight inside a Row or Column."),
   }),
 };
 const CosmosStat = createComponentImplementation(StatApi as any, (({ props }: any) => (
-  <Stat label={props.label} value={props.value} delta={props.delta} trend={props.trend} description={props.description} />
+  <Stat label={props.label} value={props.value} delta={props.delta} trend={props.trend} description={props.description}
+    style={props.weight ? { flexGrow: props.weight } : undefined} />
+)) as any);
+
+// ---- More basic-catalog components -------------------------------------------------
+const CosmosList = createComponentImplementation(ListApi, (({ props, buildChild }: any) => (
+  <ul className={["flex gap-3", props.direction === "horizontal" ? "flex-row" : "flex-col"].join(" ")}>
+    {(props.children ?? []).map((id: string) => <li key={id}>{buildChild(id)}</li>)}
+  </ul>
+)) as any);
+
+const CosmosTabs = createComponentImplementation(TabsApi, (({ props, buildChild }: any) => {
+  const tabs: { title: string; child: string }[] = props.tabs ?? [];
+  return (
+    <Tabs defaultValue="0">
+      <TabsList>
+        {tabs.map((t, i) => <TabsTrigger key={i} value={String(i)}>{t.title}</TabsTrigger>)}
+      </TabsList>
+      {tabs.map((t, i) => <TabsContent key={i} value={String(i)}>{buildChild(t.child)}</TabsContent>)}
+    </Tabs>
+  );
+}) as any);
+
+const CosmosModal = createComponentImplementation(ModalApi, (({ props, buildChild }: any) => {
+  const [open, setOpen] = React.useState(false);
+  return (
+    <>
+      <span onClickCapture={() => setOpen(true)}>{props.trigger ? buildChild(props.trigger) : null}</span>
+      <Dialog open={open} onOpenChange={setOpen}>
+        <DialogContent>
+          <DialogTitle className="sr-only">Dialog</DialogTitle>
+          <DialogDescription className="sr-only">Dialog content</DialogDescription>
+          {props.content ? buildChild(props.content) : null}
+        </DialogContent>
+      </Dialog>
+    </>
+  );
+}) as any);
+
+const CosmosChoicePicker = createComponentImplementation(ChoicePickerApi, (({ props }: any) => {
+  const selected: string[] = props.value ?? [];
+  const options: { label: string; value: string }[] = props.options ?? [];
+  const single = props.variant !== "multipleSelection";
+  return (
+    <fieldset className="flex flex-col gap-2">
+      {props.label && <legend className="text-sm font-medium">{props.label}</legend>}
+      {single ? (
+        <RadioGroup value={selected[0] ?? ""} onValueChange={(v) => props.setValue?.([v])} aria-label={props.label ?? "Choices"}>
+          {options.map((o) => (
+            <div key={o.value} className="flex items-center gap-2">
+              <RadioGroupItem value={o.value} id={`${o.value}-r`} />
+              <Label htmlFor={`${o.value}-r`}>{o.label}</Label>
+            </div>
+          ))}
+        </RadioGroup>
+      ) : (
+        options.map((o) => (
+          <div key={o.value} className="flex items-center gap-2">
+            <Checkbox
+              id={`${o.value}-c`}
+              checked={selected.includes(o.value)}
+              onCheckedChange={(c) => props.setValue?.(c === true ? [...selected, o.value] : selected.filter((x) => x !== o.value))}
+            />
+            <Label htmlFor={`${o.value}-c`}>{o.label}</Label>
+          </div>
+        ))
+      )}
+    </fieldset>
+  );
+}) as any);
+
+const CosmosSlider = createComponentImplementation(SliderApi, (({ props }: any) => (
+  <div className="flex flex-col gap-2">
+    {props.label && <Label>{props.label}</Label>}
+    <Slider
+      aria-label={props.label ?? "Value"}
+      min={props.min ?? 0}
+      max={props.max}
+      step={props.steps ? (props.max - (props.min ?? 0)) / props.steps : 1}
+      value={[props.value ?? 0]}
+      onValueChange={(v) => props.setValue?.(v[0])}
+    />
+  </div>
+)) as any);
+
+// ---- More Cosmos-only components ---------------------------------------------------
+const BadgeApi = {
+  name: "Badge",
+  schema: z.object({
+    text: CommonSchemas.DynamicString,
+    variant: z.enum(["default", "secondary", "outline", "success", "warning", "info", "destructive"]).default("default"),
+  }),
+};
+const CosmosBadge = createComponentImplementation(BadgeApi as any, (({ props }: any) => (
+  <Badge variant={props.variant}>{props.text}</Badge>
+)) as any);
+
+const ProgressApi = {
+  name: "Progress",
+  schema: z.object({
+    value: CommonSchemas.DynamicNumber,
+    label: CommonSchemas.DynamicString.describe("Accessible name describing what is progressing (required for screen readers)."),
+  }),
+};
+const CosmosProgress = createComponentImplementation(ProgressApi as any, (({ props }: any) => (
+  <Progress value={props.value ?? 0} aria-label={props.label} />
+)) as any);
+
+const SpinnerApi = {
+  name: "Spinner",
+  schema: z.object({ label: CommonSchemas.DynamicString.optional() }),
+};
+const CosmosSpinner = createComponentImplementation(SpinnerApi as any, (({ props }: any) => (
+  <Spinner label={props.label ?? "Loading"} />
+)) as any);
+
+const StepperApi = {
+  name: "Stepper",
+  schema: z.object({
+    steps: z.array(z.object({ title: z.string(), description: z.string().optional() })).min(2),
+    current: CommonSchemas.DynamicNumber.describe("Zero-based index of the current step."),
+  }),
+};
+const CosmosStepper = createComponentImplementation(StepperApi as any, (({ props }: any) => (
+  <Stepper
+    current={props.current ?? 0}
+    steps={(props.steps ?? []).map((s: any, i: number) => ({ id: String(i), title: s.title, description: s.description }))}
+  />
+)) as any);
+
+const EmptyStateApi = {
+  name: "EmptyState",
+  schema: z.object({
+    title: CommonSchemas.DynamicString,
+    text: CommonSchemas.DynamicString.optional(),
+    action: CommonSchemas.ComponentId.optional().describe("ID of a Button shown as the next step."),
+  }),
+};
+const CosmosEmptyState = createComponentImplementation(EmptyStateApi as any, (({ props, buildChild }: any) => (
+  <EmptyState title={props.title} description={props.text} actions={props.action ? buildChild(props.action) : undefined} />
 )) as any);
 
 export const cosmosComponents: ReactComponentImplementation[] = [
   CosmosColumn, CosmosRow, CosmosCard, CosmosText, CosmosDivider, CosmosButton, CosmosTextField,
-  CosmosCheckBox, CosmosHeading, CosmosBanner, CosmosStat,
+  CosmosCheckBox, CosmosHeading, CosmosBanner, CosmosStat, CosmosList, CosmosTabs, CosmosModal,
+  CosmosChoicePicker, CosmosSlider, CosmosBadge, CosmosProgress, CosmosSpinner, CosmosStepper, CosmosEmptyState,
 ];
 
 export const COSMOS_CATALOG_INSTRUCTIONS = `Cosmos Design System catalog. Components render with accessible, themeable Cosmos components.
