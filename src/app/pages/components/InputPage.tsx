@@ -413,14 +413,14 @@ export function InputPage() {
                   <label className="text-[11px] text-muted-foreground" style={{ fontWeight: 500 }}>Mission Name *</label>
                   <div className="relative">
                     <Rocket className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-primary/60" />
-                    <input className="w-full h-8 pl-8 pr-3 rounded-lg border border-border bg-card text-[12px] focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all" defaultValue="Cosmos v2 Launch" />
+                    <input className="w-full h-8 pl-8 pr-3 rounded-lg border border-border bg-card text-[12px] focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all" defaultValue="Cosmos v2 Launch" aria-label="Text input"/>
                   </div>
                 </div>
                 <div className="space-y-1.5">
                   <label className="text-[11px] text-muted-foreground" style={{ fontWeight: 500 }}>Commander Email</label>
                   <div className="relative">
                     <Mail className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground" />
-                    <input className="w-full h-8 pl-8 pr-8 rounded-lg border border-emerald-500/50 bg-emerald-500/5 text-[12px] focus:outline-none" defaultValue="cmdr@cosmos.dev" readOnly />
+                    <input className="w-full h-8 pl-8 pr-8 rounded-lg border border-emerald-500/50 bg-emerald-500/5 text-[12px] focus:outline-none" defaultValue="cmdr@cosmos.dev" readOnly aria-label="Text input"/>
                     <CheckCircle2 className="absolute right-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-emerald-500" />
                   </div>
                   <p className="flex items-center gap-1 text-[10px] text-emerald-500">
@@ -429,7 +429,7 @@ export function InputPage() {
                 </div>
                 <div className="space-y-1.5">
                   <label className="text-[11px] text-muted-foreground" style={{ fontWeight: 500 }}>Launch Date</label>
-                  <input className="w-full h-8 px-3 rounded-lg border border-border bg-card text-[12px] focus:outline-none" type="date" defaultValue="2026-06-15" />
+                  <input className="w-full h-8 px-3 rounded-lg border border-border bg-card text-[12px] focus:outline-none" type="date" defaultValue="2026-06-15" aria-label="Date"/>
                 </div>
               </div>
             </motion.div>
@@ -479,24 +479,24 @@ export function InputPage() {
       {/* ============================================================ */}
       <Showcase title="Basic Inputs" delay={0.05} code={`import { Input, Label, Textarea } from '@cosmos-ds/react';
 
-<Input placeholder="Type something..." />
-<Input type="email" placeholder="Email" />
-<Input type="password" placeholder="Password" />
-<Input disabled placeholder="Disabled" />
-<Textarea placeholder="Long text..." />
+<Input placeholder="Type something..." aria-label="Type something..."/>
+<Input type="email" placeholder="Email" aria-label="Email"/>
+<Input type="password" placeholder="Password" aria-label="Password"/>
+<Input disabled placeholder="Disabled" aria-label="Disabled"/>
+<Textarea placeholder="Long text..." aria-label="Long text..."/>
 <Label htmlFor="name">Full Name</Label>`}>
         <div className="grid sm:grid-cols-2 gap-5 max-w-2xl">
           <FormField label="Default" helperText="This is a standard text input.">
-            <Input placeholder="Type something..." />
+            <Input placeholder="Type something..." aria-label="Type something..."/>
           </FormField>
           <FormField label="Disabled" helperText="This input cannot be modified." disabled>
-            <Input placeholder="Disabled input" disabled />
+            <Input placeholder="Disabled input" disabled aria-label="Disabled input"/>
           </FormField>
           <FormField label="With Default Value">
-            <Input defaultValue="Hello Cosmos" />
+            <Input defaultValue="Hello Cosmos" aria-label="Text input"/>
           </FormField>
           <FormField label="Read Only" helperText="This value is not editable.">
-            <Input value="Cannot be changed" readOnly className="bg-muted/30" />
+            <Input value="Cannot be changed" readOnly className="bg-muted/30" aria-label="Text input"/>
           </FormField>
         </div>
       </Showcase>
@@ -504,18 +504,18 @@ export function InputPage() {
       {/* ============================================================ */}
       {/*  INPUT SIZES                                                  */}
       {/* ============================================================ */}
-      <Showcase title="Input Sizes" description="Three size variants for different density contexts." delay={0.07} code={`<Input className="h-8 text-[12px] px-2.5" placeholder="Small" />
-<Input placeholder="Default" />
-<Input className="h-11 text-[15px] px-4" placeholder="Large" />`}>
+      <Showcase title="Input Sizes" description="Three size variants for different density contexts." delay={0.07} code={`<Input className="h-8 text-[12px] px-2.5" placeholder="Small" aria-label="Small"/>
+<Input placeholder="Default" aria-label="Default"/>
+<Input className="h-11 text-[15px] px-4" placeholder="Large" aria-label="Large"/>`}>
         <div className="space-y-4 max-w-md">
           <FormField label="Small" helperText="Compact size for dense UIs and inline forms.">
-            <Input className="h-8 text-[12px] px-2.5 rounded-lg" placeholder="Small input" />
+            <Input className="h-8 text-[12px] px-2.5 rounded-lg" placeholder="Small input" aria-label="Small input"/>
           </FormField>
           <FormField label="Default (Medium)" helperText="Standard size for most use cases.">
-            <Input placeholder="Default input" />
+            <Input placeholder="Default input" aria-label="Default input"/>
           </FormField>
           <FormField label="Large" helperText="Larger touch target for prominent forms and mobile.">
-            <Input className="h-11 text-[15px] px-4 rounded-xl" placeholder="Large input" />
+            <Input className="h-11 text-[15px] px-4 rounded-xl" placeholder="Large input" aria-label="Large input"/>
           </FormField>
         </div>
       </Showcase>
@@ -523,21 +523,21 @@ export function InputPage() {
       {/* ============================================================ */}
       {/*  INPUT TYPES                                                  */}
       {/* ============================================================ */}
-      <Showcase title="Input Types" delay={0.09} code={`<Input type="email" placeholder="name@example.com" />
-<Input type="password" />
-<Input type="number" placeholder="0" />
-<Input type="date" />`}>
+      <Showcase title="Input Types" delay={0.09} code={`<Input type="email" placeholder="name@example.com" aria-label="name@example.com"/>
+<Input type="password" aria-label="Password"/>
+<Input type="number" placeholder="0" aria-label="0"/>
+<Input type="date" aria-label="Date"/>`}>
         <div className="grid sm:grid-cols-2 gap-5 max-w-2xl">
           <FormField label="Email" required helperText="We'll never share your email.">
             <div className="relative">
               <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-              <Input type="email" placeholder="name@cosmos.design" className="pl-9" />
+              <Input type="email" placeholder="name@cosmos.design" className="pl-9" aria-label="name@cosmos.design"/>
             </div>
           </FormField>
           <FormField label="Password" required>
             <div className="relative">
               <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-              <Input type={showPass ? 'text' : 'password'} placeholder="••••••••" className="pl-9 pr-10" />
+              <Input type={showPass ? 'text' : 'password'} placeholder="••••••••" className="pl-9 pr-10" aria-label="••••••••"/>
               <button onClick={() => setShowPass(!showPass)} className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors cursor-pointer">
                 <AnimatePresence mode="wait">
                   <motion.div key={showPass ? 'hide' : 'show'} initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 4 }}>
@@ -548,21 +548,21 @@ export function InputPage() {
             </div>
           </FormField>
           <FormField label="Number" helperText="Accepts numeric values only.">
-            <Input type="number" placeholder="0" />
+            <Input type="number" placeholder="0" aria-label="0"/>
           </FormField>
           <FormField label="Date">
-            <Input type="date" />
+            <Input type="date" aria-label="Date"/>
           </FormField>
           <FormField label="Phone" helperText="Include country code.">
             <div className="relative">
               <Phone className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-              <Input type="tel" placeholder="+1 (555) 000-0000" className="pl-9" />
+              <Input type="tel" placeholder="+1 (555) 000-0000" className="pl-9" aria-label="+1 (555) 000-0000"/>
             </div>
           </FormField>
           <FormField label="URL" optional>
             <div className="relative">
               <Globe className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-              <Input type="url" placeholder="https://cosmos.design" className="pl-9" />
+              <Input type="url" placeholder="https://cosmos.design" className="pl-9" aria-label="https://cosmos.design"/>
             </div>
           </FormField>
         </div>
@@ -572,30 +572,30 @@ export function InputPage() {
       {/*  HELPER TEXT VARIANTS                                         */}
       {/* ============================================================ */}
       <Showcase title="Helper Text & Descriptions" description="Provide contextual guidance below inputs with icons and semantic coloring." delay={0.11} code={`<FormField label="Username" helperText="Must be 3-20 characters.">
-  <Input placeholder="Choose a username" />
+  <Input placeholder="Choose a username" aria-label="Choose a username"/>
 </FormField>
 
 <FormField label="API Key" warning="Visible to all team members.">
-  <Input />
+  <Input aria-label="Text input"/>
 </FormField>`}>
         <div className="grid sm:grid-cols-2 gap-5 max-w-2xl">
           <FormField label="Default Helper" helperText="This is neutral helper text providing guidance.">
-            <Input placeholder="Standard field" />
+            <Input placeholder="Standard field" aria-label="Standard field"/>
           </FormField>
           <FormField label="Informational" helperText="Your display name will be visible to other users.">
-            <Input placeholder="Display name" />
+            <Input placeholder="Display name" aria-label="Display name"/>
           </FormField>
           <FormField label="Success State" success="Username is available!">
-            <Input value="cosmicdesigner" readOnly className="border-emerald-500 focus-visible:ring-emerald-500/30" />
+            <Input value="cosmicdesigner" readOnly className="border-emerald-500 focus-visible:ring-emerald-500/30" aria-label="Text input"/>
           </FormField>
           <FormField label="Warning State" warning="This API key will be visible to all team members.">
-            <Input value="sk_live_4eC39H..." readOnly className="border-amber-500 focus-visible:ring-amber-500/30 font-mono text-[12px]" />
+            <Input value="sk_live_4eC39H..." readOnly className="border-amber-500 focus-visible:ring-amber-500/30 font-mono text-[12px]" aria-label="Text input"/>
           </FormField>
           <FormField label="Error State" error="This field is required." required>
-            <Input placeholder="Enter your name" className="border-red-500 focus-visible:ring-red-500/30" aria-invalid />
+            <Input placeholder="Enter your name" className="border-red-500 focus-visible:ring-red-500/30" aria-invalid aria-label="Enter your name"/>
           </FormField>
           <FormField label="Error with Value" error="Email format is invalid. Expected: name@domain.com" required>
-            <Input value="invalid-email" readOnly className="border-red-500 focus-visible:ring-red-500/30" aria-invalid />
+            <Input value="invalid-email" readOnly className="border-red-500 focus-visible:ring-red-500/30" aria-invalid aria-label="Text input"/>
           </FormField>
         </div>
       </Showcase>
@@ -621,7 +621,7 @@ export function InputPage() {
   error={email && !isValid ? 'Please enter a valid email' : undefined}
   success={email && isValid ? 'Email looks good!' : undefined}
 >
-  <Input value={email} onChange={e => setEmail(e.target.value)} />
+  <Input value={email} onChange={e => setEmail(e.target.value)} aria-label="Text input"/>
 </FormField>`}>
         <div className="space-y-6 max-w-md">
           {/* Real-time email */}
@@ -637,8 +637,7 @@ export function InputPage() {
                 type="email" placeholder="name@cosmos.design" value={email}
                 onChange={e => setEmail(e.target.value)}
                 className={`pl-9 pr-10 ${email ? (isValidEmail ? 'border-emerald-500 focus-visible:ring-emerald-500/30' : 'border-red-500 focus-visible:ring-red-500/30') : ''}`}
-                aria-invalid={email ? !isValidEmail : undefined}
-              />
+                aria-invalid={email ? !isValidEmail : undefined} aria-label="name@cosmos.design"/>
               <AnimatePresence>
                 {email && (
                   <motion.span initial={{ scale: 0 }} animate={{ scale: 1 }} exit={{ scale: 0 }} className="absolute right-3 top-1/2 -translate-y-1/2">
@@ -662,8 +661,7 @@ export function InputPage() {
                 placeholder="username" value={username}
                 onChange={e => { setUsername(e.target.value); checkUsername(e.target.value); }}
                 className={`pl-9 pr-10 ${usernameAvailable === true ? 'border-emerald-500 focus-visible:ring-emerald-500/30' : usernameAvailable === false ? 'border-red-500 focus-visible:ring-red-500/30' : ''}`}
-                aria-invalid={usernameAvailable === false ? true : undefined}
-              />
+                aria-invalid={usernameAvailable === false ? true : undefined} aria-label="username"/>
               <AnimatePresence>
                 {usernameChecking && (
                   <motion.span initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="absolute right-3 top-1/2 -translate-y-1/2">
@@ -691,8 +689,7 @@ export function InputPage() {
                 placeholder="https://cosmos.design" value={url}
                 onChange={e => setUrl(e.target.value)}
                 className={`pl-9 ${url ? (isValidUrl ? 'border-emerald-500 focus-visible:ring-emerald-500/30' : 'border-red-500 focus-visible:ring-red-500/30') : ''}`}
-                aria-invalid={url ? !isValidUrl : undefined}
-              />
+                aria-invalid={url ? !isValidUrl : undefined} aria-label="https://cosmos.design"/>
             </div>
           </FormField>
 
@@ -720,43 +717,43 @@ export function InputPage() {
       {/* ============================================================ */}
       <Showcase title="With Icons & Addons" description="Inputs with leading/trailing icons, prefix/suffix addons, and inline actions." delay={0.17} code={`<div className="relative">
   <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4" />
-  <Input className="pl-9" placeholder="Search..." />
+  <Input className="pl-9" placeholder="Search..." aria-label="Search..."/>
 </div>`}>
         <div className="grid sm:grid-cols-2 gap-5 max-w-2xl">
           <FormField label="Search">
             <div className="relative">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-              <Input className="pl-9" placeholder="Search components..." />
+              <Input className="pl-9" placeholder="Search components..." aria-label="Search components..."/>
             </div>
           </FormField>
           <FormField label="Email">
             <div className="relative">
               <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-              <Input className="pl-9" placeholder="commander@cosmos.dev" />
+              <Input className="pl-9" placeholder="commander@cosmos.dev" aria-label="commander@cosmos.dev"/>
             </div>
           </FormField>
           <FormField label="Amount" helperText="Enter value in USD.">
             <div className="flex">
               <span className="inline-flex items-center px-3 rounded-l-md border border-r-0 border-border bg-muted text-[13px] text-muted-foreground">$</span>
-              <Input className="rounded-l-none" type="number" placeholder="0.00" />
+              <Input className="rounded-l-none" type="number" placeholder="0.00" aria-label="0.00"/>
             </div>
           </FormField>
           <FormField label="Website">
             <div className="flex">
               <span className="inline-flex items-center px-3 rounded-l-md border border-r-0 border-border bg-muted text-[12px] text-muted-foreground">https://</span>
-              <Input className="rounded-l-none rounded-r-none" placeholder="cosmos.design" />
+              <Input className="rounded-l-none rounded-r-none" placeholder="cosmos.design" aria-label="cosmos.design"/>
               <span className="inline-flex items-center px-3 rounded-r-md border border-l-0 border-border bg-muted text-[12px] text-muted-foreground">.com</span>
             </div>
           </FormField>
           <FormField label="Percentage">
             <div className="flex">
-              <Input className="rounded-r-none" type="number" placeholder="0" min={0} max={100} />
+              <Input className="rounded-r-none" type="number" placeholder="0" min={0} max={100} aria-label="0"/>
               <span className="inline-flex items-center px-3 rounded-r-md border border-l-0 border-border bg-muted text-[13px] text-muted-foreground">%</span>
             </div>
           </FormField>
           <FormField label="Copy to Clipboard">
             <div className="relative">
-              <Input value="npx @cosmos-ds/cli init" readOnly className="pr-10 font-mono text-[12px] bg-muted/30" />
+              <Input value="npx @cosmos-ds/cli init" readOnly className="pr-10 font-mono text-[12px] bg-muted/30" aria-label="Text input"/>
               <motion.button
                 whileTap={{ scale: 0.85 }}
                 onClick={() => { setCopied(true); setTimeout(() => setCopied(false), 1500); }}
@@ -777,29 +774,29 @@ export function InputPage() {
       {/*  LABEL VARIANTS                                               */}
       {/* ============================================================ */}
       <Showcase title="Label Variants" description="Required indicators, optional hints, and character counters." delay={0.2} code={`<FormField label="Email" required helperText="We'll send a verification link.">
-  <Input />
+  <Input aria-label="Text input"/>
 </FormField>
 <FormField label="Bio" optional characterCount={count} maxCharacters={160}>
-  <Textarea />
+  <Textarea aria-label="Text area"/>
 </FormField>`}>
         <div className="grid sm:grid-cols-2 gap-5 max-w-2xl">
           <FormField label="First Name" required helperText="As it appears on official documents.">
-            <Input placeholder="John" />
+            <Input placeholder="John" aria-label="John"/>
           </FormField>
           <FormField label="Middle Name" optional>
-            <Input placeholder="Optional" />
+            <Input placeholder="Optional" aria-label="Optional"/>
           </FormField>
           <FormField label="Short Bio" optional characterCount={bioCount} maxCharacters={maxBio}>
-            <Textarea placeholder="Tell us about yourself..." className="min-h-[60px]" maxLength={maxBio + 10} onChange={e => setBioCount(e.target.value.length)} />
+            <Textarea placeholder="Tell us about yourself..." className="min-h-[60px]" maxLength={maxBio + 10} onChange={e => setBioCount(e.target.value.length)} aria-label="Tell us about yourself..."/>
           </FormField>
           <div className="space-y-1.5">
             <div className="flex items-center gap-1.5">
               <Label>Organization</Label>
-              <button className="text-muted-foreground hover:text-foreground transition-colors cursor-pointer"><HelpCircle className="w-3.5 h-3.5" /></button>
+              <button className="text-muted-foreground hover:text-foreground transition-colors cursor-pointer" aria-label="Help"><HelpCircle className="w-3.5 h-3.5" /></button>
             </div>
             <div className="relative">
               <Building className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-              <Input placeholder="Acme Inc." className="pl-9" />
+              <Input placeholder="Acme Inc." className="pl-9" aria-label="Acme Inc."/>
             </div>
             <p className="flex items-center gap-1 text-[12px] text-muted-foreground"><Info className="w-3 h-3 flex-shrink-0" />Used for billing and team management.</p>
           </div>
@@ -823,8 +820,7 @@ export function InputPage() {
                   onFocus={() => setFloatFocused(p => ({ ...p, [key]: true }))}
                   onBlur={() => setFloatFocused(p => ({ ...p, [key]: false }))}
                   className="w-full px-3 pt-5 pb-2 rounded-xl border border-border bg-card text-[14px] focus:outline-none focus:ring-2 focus:ring-ring/30 focus:border-ring transition-all peer"
-                  placeholder=" "
-                />
+                  placeholder=" " aria-label=" "/>
                 <motion.label
                   animate={{ y: isFloatActive(key) ? -10 : 0, scale: isFloatActive(key) ? 0.8 : 1, color: floatFocused[key] ? '#818cf8' : '#94a3b8' }}
                   className="absolute left-3 top-3.5 text-[14px] text-muted-foreground origin-left pointer-events-none"
@@ -854,24 +850,24 @@ export function InputPage() {
             <FormField label="Email Address" required helperText="We'll send a verification link to this address.">
               <div className="relative">
                 <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-                <Input placeholder="name@cosmos.design" className="pl-9" />
+                <Input placeholder="name@cosmos.design" className="pl-9" aria-label="name@cosmos.design"/>
               </div>
             </FormField>
           </DoDontCard>
           <DoDontCard type="dont" title="Use vague or missing labels">
             <div className="space-y-1.5">
-              <Input placeholder="Enter here..." />
+              <Input placeholder="Enter here..." aria-label="Enter here..."/>
               <p className="text-[11px] text-muted-foreground">No label, unclear placeholder</p>
             </div>
           </DoDontCard>
           <DoDontCard type="do" title="Show inline validation with clear messages">
             <FormField label="Password" required error="Must be at least 8 characters with one uppercase letter.">
-              <Input type="password" value="abc" className="border-red-500 focus-visible:ring-red-500/30" aria-invalid readOnly />
+              <Input type="password" value="abc" className="border-red-500 focus-visible:ring-red-500/30" aria-invalid readOnly aria-label="Password"/>
             </FormField>
           </DoDontCard>
           <DoDontCard type="dont" title="Use generic error messages">
             <FormField label="Password" required error="Invalid input.">
-              <Input type="password" value="abc" className="border-red-500 focus-visible:ring-red-500/30" aria-invalid readOnly />
+              <Input type="password" value="abc" className="border-red-500 focus-visible:ring-red-500/30" aria-invalid readOnly aria-label="Password"/>
             </FormField>
           </DoDontCard>
         </div>
@@ -880,7 +876,7 @@ export function InputPage() {
       {/* ============================================================ */}
       {/*  SEARCH WITH SUGGESTIONS                                      */}
       {/* ============================================================ */}
-      <Showcase title="Search with Suggestions" description="Auto-complete search with animated dropdown." delay={0.27} code={`<Input value={search} onChange={e => setSearch(e.target.value)} />
+      <Showcase title="Search with Suggestions" description="Auto-complete search with animated dropdown." delay={0.27} code={`<Input value={search} onChange={e => setSearch(e.target.value)} aria-label="Text input"/>
 {suggestions.length > 0 && (
   <motion.div className="absolute top-full ...">
     {suggestions.map(s => <button>{s}</button>)}
@@ -891,7 +887,7 @@ export function InputPage() {
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
             <Input className="pl-9" placeholder="Search Cosmos components..." value={searchVal}
               onChange={e => { setSearchVal(e.target.value); setShowSuggestions(true); }}
-              onFocus={() => setShowSuggestions(true)} onBlur={() => setTimeout(() => setShowSuggestions(false), 200)} />
+              onFocus={() => setShowSuggestions(true)} onBlur={() => setTimeout(() => setShowSuggestions(false), 200)} aria-label="Search Cosmos components..."/>
             {searchVal && (
               <button onClick={() => setSearchVal('')} className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground cursor-pointer" aria-label="Close"><X className="w-3.5 h-3.5" /></button>
             )}
@@ -917,7 +913,7 @@ export function InputPage() {
       {/* ============================================================ */}
       <Showcase title="Tag Input" description="Add and remove tags with keyboard support." delay={0.29} code={`<div className="flex flex-wrap gap-1.5 p-2 border rounded-xl">
   {tags.map(tag => <span>{tag} <X /></span>)}
-  <input onKeyDown={e => e.key === 'Enter' && addTag()} />
+  <input onKeyDown={e => e.key === 'Enter' && addTag()} aria-label="Text input"/>
 </div>`}>
         <div className="max-w-md">
           <Label className="mb-2 block">Skills</Label>
@@ -943,7 +939,7 @@ export function InputPage() {
       {/*  OTP INPUT                                                    */}
       {/* ============================================================ */}
       <Showcase title="OTP / Verification Code" description="One-time password input with auto-advance and backspace support." delay={0.32} code={`{[0,1,2,3,4,5].map(i => (
-  <input key={i} maxLength={1} className="w-12 h-12 text-center ..." />
+  <input key={i} maxLength={1} className="w-12 h-12 text-center ..." aria-label="Text input"/>
 ))}`}>
         <div className="max-w-sm">
           <Label className="mb-3 block">Verification Code</Label>
@@ -968,21 +964,21 @@ export function InputPage() {
       {/*  TEXTAREA VARIANTS                                            */}
       {/* ============================================================ */}
       <Showcase title="Textarea" description="Multi-line inputs with character counter, error states, and helper text." delay={0.35} code={`<FormField label="Message" helperText="Markdown supported.">
-  <Textarea placeholder="Write your message..." className="min-h-[100px]" />
+  <Textarea placeholder="Write your message..." className="min-h-[100px]" aria-label="Write your message..."/>
 </FormField>`}>
         <div className="space-y-5 max-w-lg">
           <FormField label="Message" helperText="Markdown is supported.">
-            <Textarea placeholder="Write your message here..." className="min-h-[100px]" />
+            <Textarea placeholder="Write your message here..." className="min-h-[100px]" aria-label="Write your message here..."/>
           </FormField>
           <FormField label="Bio" optional characterCount={charCount} maxCharacters={maxChars}>
             <Textarea placeholder="Tell us about yourself..." className="min-h-[80px]" maxLength={maxChars + 10}
-              onChange={e => setCharCount(e.target.value.length)} />
+              onChange={e => setCharCount(e.target.value.length)} aria-label="Tell us about yourself..."/>
           </FormField>
           <FormField label="Error Textarea" required error="Description must be at least 20 characters.">
-            <Textarea placeholder="Project description..." className="min-h-[80px] border-red-500 focus-visible:ring-red-500/30" aria-invalid />
+            <Textarea placeholder="Project description..." className="min-h-[80px] border-red-500 focus-visible:ring-red-500/30" aria-invalid aria-label="Project description..."/>
           </FormField>
           <FormField label="Disabled Textarea" disabled helperText="Editing is currently disabled.">
-            <Textarea value="This content is locked and cannot be edited right now." disabled className="min-h-[60px]" />
+            <Textarea value="This content is locked and cannot be edited right now." disabled className="min-h-[60px]" aria-label="Text area"/>
           </FormField>
         </div>
       </Showcase>
@@ -991,13 +987,13 @@ export function InputPage() {
       {/*  INPUT WITH BUTTON                                            */}
       {/* ============================================================ */}
       <Showcase title="Input with Button" delay={0.38} code={`<div className="flex gap-2">
-  <Input placeholder="Enter your email" className="flex-1" />
+  <Input placeholder="Enter your email" className="flex-1" aria-label="Enter your email"/>
   <Button>Subscribe</Button>
 </div>`}>
         <div className="space-y-4 max-w-lg">
           <FormField label="Newsletter">
             <div className="flex gap-2">
-              <Input placeholder="Enter your email" className="flex-1" />
+              <Input placeholder="Enter your email" className="flex-1" aria-label="Enter your email"/>
               <Button>Subscribe</Button>
             </div>
           </FormField>
@@ -1005,7 +1001,7 @@ export function InputPage() {
             <div className="flex gap-2">
               <div className="relative flex-1">
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-                <Input className="pl-9" placeholder="Search..." />
+                <Input className="pl-9" placeholder="Search..." aria-label="Search..."/>
               </div>
               <Button variant="secondary">Go</Button>
             </div>
@@ -1014,7 +1010,7 @@ export function InputPage() {
             <div className="flex gap-2">
               <div className="relative flex-1">
                 <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-                <Input className="pl-9" placeholder="colleague@cosmos.dev" />
+                <Input className="pl-9" placeholder="colleague@cosmos.dev" aria-label="colleague@cosmos.dev"/>
               </div>
               <Button variant="outline">Send Invite</Button>
             </div>
@@ -1057,7 +1053,7 @@ export function InputPage() {
             <div className="relative">
               <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
               <Input type={showPass2 ? 'text' : 'password'} placeholder="Create a strong password" value={password}
-                onChange={e => setPassword(e.target.value)} className="pl-9 pr-10" />
+                onChange={e => setPassword(e.target.value)} className="pl-9 pr-10" aria-label="Create a strong password"/>
               <button onClick={() => setShowPass2(!showPass2)} className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors cursor-pointer">
                 {showPass2 ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
               </button>
@@ -1092,7 +1088,7 @@ export function InputPage() {
               <Input type="password" placeholder="Re-enter your password" value={confirmPass}
                 onChange={e => setConfirmPass(e.target.value)}
                 className={`pl-9 pr-10 ${confirmPass ? (confirmPass === password ? 'border-emerald-500 focus-visible:ring-emerald-500/30' : 'border-red-500 focus-visible:ring-red-500/30') : ''}`}
-                aria-invalid={confirmPass ? confirmPass !== password : undefined} />
+                aria-invalid={confirmPass ? confirmPass !== password : undefined} aria-label="Re-enter your password"/>
               <AnimatePresence>
                 {confirmPass && (
                   <motion.span initial={{ scale: 0 }} animate={{ scale: 1 }} exit={{ scale: 0 }} className="absolute right-3 top-1/2 -translate-y-1/2">
@@ -1111,15 +1107,14 @@ export function InputPage() {
       <Showcase title="Credit Card Input" description="Auto-formatting card number with type detection." delay={0.44} code={`<Input
   value={formatCardNumber(cardNumber)}
   onChange={e => setCardNumber(e.target.value.replace(/\\D/g, ''))}
-  placeholder="0000 0000 0000 0000"
-/>`}>
+  placeholder="0000 0000 0000 0000" aria-label="0000 0000 0000 0000"/>`}>
         <div className="space-y-5 max-w-md">
           <FormField label="Card Number" required helperText={cardType ? `Detected: ${cardType}` : 'Enter your card number.'}>
             <div className="relative">
               <CreditCard className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
               <Input placeholder="0000 0000 0000 0000" value={formatCardNumber(cardNumber)}
                 onChange={e => setCardNumber(e.target.value.replace(/\D/g, ''))}
-                className="pl-9 pr-20 font-mono tracking-wider" maxLength={19} />
+                className="pl-9 pr-20 font-mono tracking-wider" maxLength={19} aria-label="0000 0000 0000 0000"/>
               <AnimatePresence>
                 {cardType && (
                   <motion.span initial={{ opacity: 0, x: 4 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 4 }}
@@ -1131,11 +1126,11 @@ export function InputPage() {
           </FormField>
           <div className="grid grid-cols-2 gap-4">
             <FormField label="Expiry" required>
-              <Input placeholder="MM / YY" maxLength={7} />
+              <Input placeholder="MM / YY" maxLength={7} aria-label="MM / YY"/>
             </FormField>
             <FormField label="CVC" required helperText="3 digits on the back.">
               <div className="relative">
-                <Input placeholder="123" maxLength={4} type="password" className="pr-8" />
+                <Input placeholder="123" maxLength={4} type="password" className="pr-8" aria-label="123"/>
                 <Shield className="absolute right-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground" />
               </div>
             </FormField>
@@ -1147,44 +1142,44 @@ export function InputPage() {
       {/*  INPUT GROUPS                                                 */}
       {/* ============================================================ */}
       <Showcase title="Input Groups" description="Compound fields that combine multiple inputs into a single logical unit." delay={0.47} code={`<div className="grid grid-cols-2 gap-3">
-  <FormField label="First Name" required><Input /></FormField>
-  <FormField label="Last Name" required><Input /></FormField>
+  <FormField label="First Name" required><Input aria-label="Text input"/></FormField>
+  <FormField label="Last Name" required><Input aria-label="Text input"/></FormField>
 </div>`}>
         <div className="space-y-5 max-w-lg">
           <div className="grid grid-cols-2 gap-3">
-            <FormField label="First Name" required><Input placeholder="John" /></FormField>
-            <FormField label="Last Name" required><Input placeholder="Doe" /></FormField>
+            <FormField label="First Name" required><Input placeholder="John" aria-label="John"/></FormField>
+            <FormField label="Last Name" required><Input placeholder="Doe" aria-label="Doe"/></FormField>
           </div>
           <FormField label="Phone Number" helperText="Include your country code.">
             <div className="flex">
-              <select className="h-9 px-2.5 rounded-l-md border border-r-0 border-border bg-muted text-[13px] text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring/30 cursor-pointer appearance-none">
+              <select className="h-9 px-2.5 rounded-l-md border border-r-0 border-border bg-muted text-[13px] text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring/30 cursor-pointer appearance-none" aria-label="Select option">
                 <option>🇺🇸 +1</option><option>🇬🇧 +44</option><option>🇩🇪 +49</option><option>🇯🇵 +81</option>
               </select>
-              <Input className="rounded-l-none flex-1" placeholder="(555) 000-0000" type="tel" />
+              <Input className="rounded-l-none flex-1" placeholder="(555) 000-0000" type="tel" aria-label="(555) 000-0000"/>
             </div>
           </FormField>
           <div className="space-y-3">
             <Label>Address</Label>
             <div className="relative">
               <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-              <Input className="pl-9" placeholder="Street address" />
+              <Input className="pl-9" placeholder="Street address" aria-label="Street address"/>
             </div>
-            <Input placeholder="Apt, suite, unit (optional)" />
+            <Input placeholder="Apt, suite, unit (optional)" aria-label="Apt, suite, unit (optional)"/>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <Input placeholder="City" /><Input placeholder="State" /><Input placeholder="ZIP" />
+              <Input placeholder="City" aria-label="City"/><Input placeholder="State" aria-label="State"/><Input placeholder="ZIP" aria-label="ZIP"/>
             </div>
           </div>
           <FormField label="Date Range">
             <div className="flex items-center gap-2">
-              <div className="relative flex-1"><Calendar className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" /><Input type="date" className="pl-9" /></div>
+              <div className="relative flex-1"><Calendar className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" /><Input type="date" className="pl-9" aria-label="Date"/></div>
               <span className="text-[12px] text-muted-foreground">to</span>
-              <div className="relative flex-1"><Calendar className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" /><Input type="date" className="pl-9" /></div>
+              <div className="relative flex-1"><Calendar className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" /><Input type="date" className="pl-9" aria-label="Date"/></div>
             </div>
           </FormField>
           <FormField label="Meeting Time" helperText="Select time and timezone.">
             <div className="flex gap-2">
-              <div className="relative flex-1"><Clock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" /><Input type="time" className="pl-9" /></div>
-              <select className="h-9 px-3 rounded-md border border-border bg-card text-[13px] focus:outline-none focus:ring-2 focus:ring-ring/30 cursor-pointer">
+              <div className="relative flex-1"><Clock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" /><Input type="time" className="pl-9" aria-label="Time"/></div>
+              <select className="h-9 px-3 rounded-md border border-border bg-card text-[13px] focus:outline-none focus:ring-2 focus:ring-ring/30 cursor-pointer" aria-label="Select option">
                 <option>UTC-8 (PST)</option><option>UTC-5 (EST)</option><option>UTC+0 (GMT)</option><option>UTC+1 (CET)</option>
               </select>
             </div>
@@ -1196,28 +1191,28 @@ export function InputPage() {
       {/*  DISABLED & READ-ONLY STATES                                  */}
       {/* ============================================================ */}
       <Showcase title="Disabled & Read-Only States" description="Visual distinction between uneditable and informational fields." delay={0.5} code={`<FormField label="Disabled" disabled>
-  <Input placeholder="Cannot interact" disabled />
+  <Input placeholder="Cannot interact" disabled aria-label="Cannot interact"/>
 </FormField>
 <FormField label="Locked">
-  <Input value="locked@cosmos.dev" readOnly className="bg-muted/30" />
+  <Input value="locked@cosmos.dev" readOnly className="bg-muted/30" aria-label="Text input"/>
   <Lock className="..." />
 </FormField>`}>
         <div className="grid sm:grid-cols-2 gap-5 max-w-2xl">
           <FormField label="Disabled Field" disabled helperText="Not available right now.">
-            <Input placeholder="Cannot interact" disabled />
+            <Input placeholder="Cannot interact" disabled aria-label="Cannot interact"/>
           </FormField>
           <FormField label="Read-Only Field" helperText="For display purposes only.">
-            <Input value="cosmos-ds-pro" readOnly className="bg-muted/30" />
+            <Input value="cosmos-ds-pro" readOnly className="bg-muted/30" aria-label="Text input"/>
           </FormField>
           <FormField label="Locked (Admin Only)" helperText="Contact admin to change.">
             <div className="relative">
-              <Input value="alice@cosmos.dev" readOnly className="bg-muted/30 pr-10" />
+              <Input value="alice@cosmos.dev" readOnly className="bg-muted/30 pr-10" aria-label="Text input"/>
               <Lock className="absolute right-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground" />
             </div>
           </FormField>
           <FormField label="API Endpoint">
             <div className="relative">
-              <Input value="https://api.cosmos.dev/v1/components" readOnly className="bg-muted/30 font-mono text-[11px] pr-10" />
+              <Input value="https://api.cosmos.dev/v1/components" readOnly className="bg-muted/30 font-mono text-[11px] pr-10" aria-label="Text input"/>
               <motion.button whileTap={{ scale: 0.85 }} className="absolute right-2 top-1/2 -translate-y-1/2 p-1 rounded hover:bg-accent/50 transition-colors cursor-pointer">
                 <Copy className="w-3.5 h-3.5 text-muted-foreground" />
               </motion.button>
@@ -1231,10 +1226,10 @@ export function InputPage() {
       {/* ============================================================ */}
       <Showcase title="Composed Form: Space Mission Registration" description="A real-world form composing all input variants with Cosmos branding." delay={0.53} code={`<form className="space-y-5">
   <FormField label="Mission Name" required>
-    <Input />
+    <Input aria-label="Text input"/>
   </FormField>
   <FormField label="Commander Email" required>
-    <Input type="email" />
+    <Input type="email" aria-label="Email"/>
   </FormField>
   <Button className="w-full">Launch Mission</Button>
 </form>`}>
@@ -1268,40 +1263,40 @@ export function InputPage() {
             {/* Form body */}
             <div className="bg-card p-6 space-y-5">
               <div className="grid grid-cols-2 gap-3">
-                <FormField label="First Name" required><Input placeholder="John" /></FormField>
-                <FormField label="Last Name" required><Input placeholder="Doe" /></FormField>
+                <FormField label="First Name" required><Input placeholder="John" aria-label="John"/></FormField>
+                <FormField label="Last Name" required><Input placeholder="Doe" aria-label="Doe"/></FormField>
               </div>
 
               <FormField label="Email" required helperText="We'll send a verification link.">
                 <div className="relative">
                   <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-                  <Input type="email" placeholder="john@cosmos.design" className="pl-9" />
+                  <Input type="email" placeholder="john@cosmos.design" className="pl-9" aria-label="john@cosmos.design"/>
                 </div>
               </FormField>
 
               <FormField label="Username" required helperText="Your public profile URL.">
                 <div className="relative">
                   <AtSign className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-                  <Input placeholder="cosmicdesigner" className="pl-9" />
+                  <Input placeholder="cosmicdesigner" className="pl-9" aria-label="cosmicdesigner"/>
                 </div>
               </FormField>
 
               <FormField label="Password" required helperText="Min 8 characters, 1 uppercase, 1 symbol.">
                 <div className="relative">
                   <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-                  <Input type="password" placeholder="Create a strong password" className="pl-9" />
+                  <Input type="password" placeholder="Create a strong password" className="pl-9" aria-label="Create a strong password"/>
                 </div>
               </FormField>
 
               <FormField label="Organization" optional>
                 <div className="relative">
                   <Building className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-                  <Input placeholder="Cosmos Labs" className="pl-9" />
+                  <Input placeholder="Cosmos Labs" className="pl-9" aria-label="Cosmos Labs"/>
                 </div>
               </FormField>
 
               <div className="flex items-start gap-2 text-[12px] text-muted-foreground">
-                <input type="checkbox" className="mt-0.5 rounded border-border" />
+                <input type="checkbox" className="mt-0.5 rounded border-border" aria-label="Select row"/>
                 <span>I agree to the <a href="#" className="text-primary hover:underline">Terms of Service</a> and <a href="#" className="text-primary hover:underline">Privacy Policy</a></span>
               </div>
 

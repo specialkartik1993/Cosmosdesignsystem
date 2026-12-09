@@ -360,8 +360,8 @@ const {
             <p className="text-[11px] text-muted-foreground uppercase tracking-wider" style={{ fontWeight: 600 }}>Relative Range</p>
             <div className="flex items-center gap-2">
               <span className="text-[12px] text-muted-foreground">Last</span>
-              <input type="number" defaultValue={30} className="w-16 h-8 px-2 rounded-lg border border-border bg-card text-[13px] text-center focus:outline-none focus:ring-2 focus:ring-ring/30" style={{ fontWeight: 600 }} />
-              <select className="h-8 px-2 rounded-lg border border-border bg-card text-[12px] cursor-pointer">
+              <input type="number" defaultValue={30} className="w-16 h-8 px-2 rounded-lg border border-border bg-card text-[13px] text-center focus:outline-none focus:ring-2 focus:ring-ring/30" style={{ fontWeight: 600 }} aria-label="Number"/>
+              <select className="h-8 px-2 rounded-lg border border-border bg-card text-[12px] cursor-pointer" aria-label="Select option">
                 <option>days</option>
                 <option>weeks</option>
                 <option>months</option>
@@ -376,15 +376,15 @@ const {
             <div className="space-y-2">
               <div className="flex items-center gap-2">
                 <Calendar className="w-3.5 h-3.5 text-muted-foreground" />
-                <input type="date" defaultValue="2026-03-01" className="h-8 px-2 rounded-lg border border-border bg-card text-[12px] focus:outline-none focus:ring-2 focus:ring-ring/30" />
+                <input type="date" defaultValue="2026-03-01" className="h-8 px-2 rounded-lg border border-border bg-card text-[12px] focus:outline-none focus:ring-2 focus:ring-ring/30" aria-label="Date"/>
                 <Clock className="w-3.5 h-3.5 text-muted-foreground" />
-                <input type="time" defaultValue="09:00" className="h-8 px-2 rounded-lg border border-border bg-card text-[12px] focus:outline-none focus:ring-2 focus:ring-ring/30" />
+                <input type="time" defaultValue="09:00" className="h-8 px-2 rounded-lg border border-border bg-card text-[12px] focus:outline-none focus:ring-2 focus:ring-ring/30" aria-label="Time"/>
               </div>
               <div className="flex items-center gap-2">
                 <Calendar className="w-3.5 h-3.5 text-muted-foreground" />
-                <input type="date" defaultValue="2026-03-13" className="h-8 px-2 rounded-lg border border-border bg-card text-[12px] focus:outline-none focus:ring-2 focus:ring-ring/30" />
+                <input type="date" defaultValue="2026-03-13" className="h-8 px-2 rounded-lg border border-border bg-card text-[12px] focus:outline-none focus:ring-2 focus:ring-ring/30" aria-label="Date"/>
                 <Clock className="w-3.5 h-3.5 text-muted-foreground" />
-                <input type="time" defaultValue="17:00" className="h-8 px-2 rounded-lg border border-border bg-card text-[12px] focus:outline-none focus:ring-2 focus:ring-ring/30" />
+                <input type="time" defaultValue="17:00" className="h-8 px-2 rounded-lg border border-border bg-card text-[12px] focus:outline-none focus:ring-2 focus:ring-ring/30" aria-label="Time"/>
               </div>
             </div>
             <Badge variant="outline" className="text-[10px]">UTC-8 Pacific Time</Badge>

@@ -183,7 +183,7 @@ export function DrawerSheetPage() {
                     </div>
                     <div className="space-y-2">
                       <Label>Example Field</Label>
-                      <Input placeholder="Type something..." />
+                      <Input placeholder="Type something..." aria-label="Type something..."/>
                     </div>
                   </div>
                 </SheetContent>
@@ -200,7 +200,7 @@ export function DrawerSheetPage() {
         delay={0.15}
         code={`<Sheet>
   <SheetTrigger asChild>
-    <Button variant="ghost" size="icon"><Menu /></Button>
+    <Button variant="ghost" size="icon" aria-label="Open menu"><Menu /></Button>
   </SheetTrigger>
   <SheetContent side="left" className="w-72">
     <nav>...</nav>

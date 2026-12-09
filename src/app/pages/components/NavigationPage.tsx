@@ -108,8 +108,7 @@ export function NavigationPage() {
                   placeholder="Search..."
                   onFocus={() => setSearchFocused(true)}
                   onBlur={() => setSearchFocused(false)}
-                  className="w-full pl-8 pr-3 py-1.5 rounded-lg bg-muted/50 text-[12px] placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring/30 transition-all"
-                />
+                  className="w-full pl-8 pr-3 py-1.5 rounded-lg bg-muted/50 text-[12px] placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring/30 transition-all" aria-label="Search..."/>
               </motion.div>
               <div className="relative">
                 <motion.button whileTap={{ scale: 0.9 }} onClick={() => setShowNotif(!showNotif)} className="p-2 rounded-lg hover:bg-accent/50 transition-colors cursor-pointer relative">
@@ -208,7 +207,7 @@ export function NavigationPage() {
                 <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="px-3 py-2">
                   <div className="relative">
                     <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground" />
-                    <input className="w-full pl-8 pr-3 py-1.5 rounded-lg bg-muted/50 text-[12px] placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring/30 transition-all" placeholder="Search..." />
+                    <input className="w-full pl-8 pr-3 py-1.5 rounded-lg bg-muted/50 text-[12px] placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring/30 transition-all" placeholder="Search..." aria-label="Search..."/>
                   </div>
                 </motion.div>
               )}

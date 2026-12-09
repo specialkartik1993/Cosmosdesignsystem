@@ -180,8 +180,7 @@ export function FeedbackWidget({ component }: FeedbackWidgetProps) {
                     onChange={(e) => setComment(e.target.value)}
                     onKeyDown={(e) => e.key === 'Enter' && handleSubmitComment()}
                     placeholder="Tell us more..."
-                    className="flex-1 px-3 py-2 rounded-lg border border-border bg-background text-[12px] text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary/40 transition-colors"
-                  />
+                    className="flex-1 px-3 py-2 rounded-lg border border-border bg-background text-[12px] text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary/40 transition-colors" aria-label="Tell us more..."/>
                   <motion.button
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}

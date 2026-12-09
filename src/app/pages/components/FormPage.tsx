@@ -27,18 +27,18 @@ export function FormPage() {
   <div className="grid grid-cols-2 gap-3">
     <div className="space-y-2">
       <Label>First Name</Label>
-      <Input placeholder="Sarah" />
+      <Input placeholder="Sarah" aria-label="Sarah"/>
     </div>
     <div className="space-y-2">
       <Label>Last Name</Label>
-      <Input placeholder="Chen" />
+      <Input placeholder="Chen" aria-label="Chen"/>
     </div>
   </div>
   <div className="space-y-2">
     <Label>Email</Label>
     <div className="relative">
       <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4" />
-      <Input className="pl-9" type="email" placeholder="email@example.com" />
+      <Input className="pl-9" type="email" placeholder="email@example.com" aria-label="email@example.com"/>
     </div>
   </div>
   <div className="flex items-center gap-2">
@@ -54,18 +54,18 @@ export function FormPage() {
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-2">
               <Label>First Name</Label>
-              <Input placeholder="Sarah" />
+              <Input placeholder="Sarah" aria-label="Sarah"/>
             </div>
             <div className="space-y-2">
               <Label>Last Name</Label>
-              <Input placeholder="Chen" />
+              <Input placeholder="Chen" aria-label="Chen"/>
             </div>
           </div>
           <div className="space-y-2">
             <Label>Email</Label>
             <div className="relative">
               <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4" />
-              <Input className="pl-9" type="email" placeholder="email@example.com" />
+              <Input className="pl-9" type="email" placeholder="email@example.com" aria-label="email@example.com"/>
             </div>
           </div>
           <div className="flex items-center gap-2">
@@ -79,8 +79,8 @@ export function FormPage() {
       </Showcase>
 
       <Showcase title="Contact Form" delay={0.15} code={`<form onSubmit={handleSubmit}>
-  <Input placeholder="Your full name" />
-  <Input type="email" placeholder="you@example.com" />
+  <Input placeholder="Your full name" aria-label="Your full name"/>
+  <Input type="email" placeholder="you@example.com" aria-label="you@example.com"/>
   <Select>
     <SelectTrigger>
       <SelectValue placeholder="Select a topic" />
@@ -90,7 +90,7 @@ export function FormPage() {
       <SelectItem value="support">Technical Support</SelectItem>
     </SelectContent>
   </Select>
-  <Textarea placeholder="Tell us how we can help..." />
+  <Textarea placeholder="Tell us how we can help..." aria-label="Tell us how we can help..."/>
   <div className="flex items-center gap-3">
     <Switch id="copy" />
     <Label htmlFor="copy">Send me a copy</Label>
@@ -103,11 +103,11 @@ export function FormPage() {
         >
           <div className="space-y-2">
             <Label>Name</Label>
-            <Input placeholder="Your full name" />
+            <Input placeholder="Your full name" aria-label="Your full name"/>
           </div>
           <div className="space-y-2">
             <Label>Email</Label>
-            <Input type="email" placeholder="you@example.com" />
+            <Input type="email" placeholder="you@example.com" aria-label="you@example.com"/>
           </div>
           <div className="space-y-2">
             <Label>Subject</Label>
@@ -123,7 +123,7 @@ export function FormPage() {
           </div>
           <div className="space-y-2">
             <Label>Message</Label>
-            <Textarea placeholder="Tell us how we can help..." className="min-h-[120px]" />
+            <Textarea placeholder="Tell us how we can help..." className="min-h-[120px]" aria-label="Tell us how we can help..."/>
           </div>
           <div className="flex items-center gap-3">
             <Switch id="copy" />
@@ -142,11 +142,11 @@ export function FormPage() {
   </div>
   <div className="space-y-2">
     <Label>Display Name</Label>
-    <Input defaultValue="Sarah Chen" />
+    <Input defaultValue="Sarah Chen" aria-label="Text input"/>
   </div>
   <div className="space-y-2">
     <Label>Bio</Label>
-    <Textarea defaultValue="Principal Product Designer..." />
+    <Textarea defaultValue="Principal Product Designer..." aria-label="Text area"/>
   </div>
   <div className="flex gap-3">
     <Button variant="outline">Cancel</Button>
@@ -162,15 +162,15 @@ export function FormPage() {
             </div>
             <div className="space-y-2">
               <Label>Display Name</Label>
-              <Input defaultValue="Sarah Chen" />
+              <Input defaultValue="Sarah Chen" aria-label="Text input"/>
             </div>
             <div className="space-y-2">
               <Label>Bio</Label>
-              <Textarea defaultValue="Principal Product Designer, passionate about design systems." className="min-h-[80px]" />
+              <Textarea defaultValue="Principal Product Designer, passionate about design systems." className="min-h-[80px]" aria-label="Text area"/>
             </div>
             <div className="space-y-2">
               <Label>Website</Label>
-              <Input defaultValue="https://sarahchen.design" />
+              <Input defaultValue="https://sarahchen.design" aria-label="Text input"/>
             </div>
           </div>
           <div className="flex gap-3 pt-4 border-t border-border">

@@ -47,12 +47,12 @@ export function ButtonPage() {
       <Showcase title="Sizes" description="Choose the appropriate size for the context." delay={0.08} code={`<Button size="sm">Small</Button>
 <Button size="default">Default</Button>
 <Button size="lg">Large</Button>
-<Button size="icon"><Plus /></Button>`}>
+<Button size="icon" aria-label="Add"><Plus /></Button>`}>
         <div className="flex flex-wrap items-center gap-3">
           <Button size="sm">Small</Button>
           <Button size="default">Default</Button>
           <Button size="lg">Large</Button>
-          <Button size="icon"><Plus className="w-4 h-4" /></Button>
+          <Button size="icon" aria-label="Add"><Plus className="w-4 h-4" /></Button>
         </div>
       </Showcase>
 
@@ -235,11 +235,11 @@ export function ButtonPage() {
               </AnimatePresence>
             </Button>
           </motion.div>
-          <Button variant="ghost" size="icon"><RotateCcw className="w-4 h-4" /></Button>
+          <Button variant="ghost" size="icon" aria-label="Reset"><RotateCcw className="w-4 h-4" /></Button>
           <div className="flex items-center gap-1 bg-muted/50 rounded-xl p-1 border border-border">
-            <Button variant="ghost" size="icon" className="rounded-lg"><Eye className="w-4 h-4" /></Button>
-            <Button variant="ghost" size="icon" className="rounded-lg"><Bell className="w-4 h-4" /></Button>
-            <Button variant="ghost" size="icon" className="rounded-lg"><Settings className="w-4 h-4" /></Button>
+            <Button variant="ghost" size="icon" className="rounded-lg" aria-label="Show"><Eye className="w-4 h-4" /></Button>
+            <Button variant="ghost" size="icon" className="rounded-lg" aria-label="Notifications"><Bell className="w-4 h-4" /></Button>
+            <Button variant="ghost" size="icon" className="rounded-lg" aria-label="Settings"><Settings className="w-4 h-4" /></Button>
           </div>
         </div>
       </Showcase>
@@ -296,7 +296,7 @@ export function ButtonPage() {
           </div>
           <div className="inline-flex gap-1">
             <Button>Save</Button>
-            <Button variant="outline" size="icon"><ChevronDown className="w-4 h-4" /></Button>
+            <Button variant="outline" size="icon" aria-label="Expand"><ChevronDown className="w-4 h-4" /></Button>
           </div>
           <div className="inline-flex rounded-xl bg-muted p-1 gap-0.5">
             {['Day', 'Week', 'Month'].map((label, i) => (
@@ -364,15 +364,15 @@ export function ButtonPage() {
       </Showcase>
 
       <Showcase title="Icon-Only Group" description="Compact icon button toolbars." delay={0.32} code={`<div className="inline-flex gap-1 p-1 bg-muted/50 rounded-xl border border-border">
-  <Button variant="ghost" size="icon"><Bold /></Button>
-  <Button variant="ghost" size="icon"><Italic /></Button>
+  <Button variant="ghost" size="icon" aria-label="Bold"><Bold /></Button>
+  <Button variant="ghost" size="icon" aria-label="Italic"><Italic /></Button>
   ...
 </div>`}>
         <div className="flex flex-wrap gap-4">
           <div className="inline-flex gap-0.5 p-1 bg-muted/50 rounded-xl border border-border">
             {[Heart, Star, Bookmark, Share2, Bell, Copy].map((Icon, i) => (
               <motion.div key={i} whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.9 }}>
-                <Button variant="ghost" size="icon" className="h-8 w-8 rounded-lg">
+                <Button variant="ghost" size="icon" className="h-8 w-8 rounded-lg" aria-label="Action">
                   <Icon className="w-3.5 h-3.5" />
                 </Button>
               </motion.div>
@@ -386,7 +386,7 @@ export function ButtonPage() {
               { icon: Share2, color: 'hover:text-emerald-500 hover:bg-emerald-500/10' },
             ].map(({ icon: Icon, color }, i) => (
               <motion.div key={i} whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.85 }}>
-                <Button variant="ghost" size="icon" className={`h-9 w-9 rounded-xl transition-colors ${color}`}>
+                <Button variant="ghost" size="icon" className={`h-9 w-9 rounded-xl transition-colors ${color}`} aria-label="Action">
                   <Icon className="w-4 h-4" />
                 </Button>
               </motion.div>

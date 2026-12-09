@@ -146,8 +146,7 @@ export function Icons() {
               placeholder="Search icons..."
               value={search}
               onChange={(e) => { setSearch(e.target.value); setActiveCategory(null); }}
-              className="flex-1 bg-transparent outline-none text-[14px] placeholder:text-muted-foreground"
-            />
+              className="flex-1 bg-transparent outline-none text-[14px] placeholder:text-muted-foreground" aria-label="Search icons..."/>
             {search && (
               <button onClick={() => setSearch('')} className="text-muted-foreground hover:text-foreground cursor-pointer">
                 <LucideIcons.X className="w-3.5 h-3.5" />
@@ -163,8 +162,7 @@ export function Icons() {
             max={32}
             value={size}
             onChange={(e) => setSize(Number(e.target.value))}
-            className="w-20 accent-primary"
-          />
+            className="w-20 accent-primary" aria-label="Adjust value"/>
           <span className="text-[12px] font-mono w-8">{size}</span>
         </div>
         <div className="flex items-center gap-3">
@@ -176,8 +174,7 @@ export function Icons() {
             step={0.5}
             value={strokeWidth}
             onChange={(e) => setStrokeWidth(Number(e.target.value))}
-            className="w-20 accent-primary"
-          />
+            className="w-20 accent-primary" aria-label="Adjust value"/>
           <span className="text-[12px] font-mono w-8">{strokeWidth}</span>
         </div>
         {search && (

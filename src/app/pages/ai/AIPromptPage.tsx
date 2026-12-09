@@ -99,8 +99,7 @@ function SmartPromptInput() {
             }}
             placeholder="Ask anything, or type / for commands..."
             rows={1}
-            className="w-full bg-transparent text-[14px] outline-none resize-none placeholder:text-muted-foreground leading-relaxed"
-          />
+            className="w-full bg-transparent text-[14px] outline-none resize-none placeholder:text-muted-foreground leading-relaxed" aria-label="Ask anything, or type / for commands..."/>
         </div>
 
         {/* Suggestions dropdown */}
@@ -213,8 +212,7 @@ function SlashCommandPalette() {
             value={query}
             onChange={e => setQuery(e.target.value)}
             placeholder="Search commands..."
-            className="flex-1 bg-transparent text-[13px] outline-none placeholder:text-muted-foreground"
-          />
+            className="flex-1 bg-transparent text-[13px] outline-none placeholder:text-muted-foreground" aria-label="Search commands..."/>
         </div>
         <div className="max-h-[280px] overflow-y-auto py-1">
           {Object.entries(grouped).map(([category, cmds]) => (

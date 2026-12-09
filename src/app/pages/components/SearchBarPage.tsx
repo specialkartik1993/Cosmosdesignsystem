@@ -84,8 +84,7 @@ function BasicSearch() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search components..."
-            className="pl-10 pr-10 h-10"
-          />
+            className="pl-10 pr-10 h-10" aria-label="Search components..."/>
           <AnimatePresence>
             {query && (
               <motion.button
@@ -126,7 +125,7 @@ function SearchWithSuggestions() {
 
   return (
     <Showcase title="With Suggestions Dropdown" description="A search bar that shows recent searches, trending topics, and live filtered results." delay={0.08} code={`<div className="relative">
-  <input onFocus={() => setFocused(true)} onBlur={() => setFocused(false)} />
+  <input onFocus={() => setFocused(true)} onBlur={() => setFocused(false)} aria-label="Text input"/>
   {focused && (
     <div className="absolute top-full mt-1 w-full rounded-xl border ...">
       {query ? <FilteredResults /> : <RecentAndTrending />}
@@ -142,8 +141,7 @@ function SearchWithSuggestions() {
             onFocus={() => setFocused(true)}
             onBlur={() => setTimeout(() => setFocused(false), 200)}
             placeholder="Search..."
-            className="pl-10 pr-20 h-10"
-          />
+            className="pl-10 pr-20 h-10" aria-label="Search..."/>
           <div className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-1.5">
             <span className="text-[10px] text-muted-foreground border border-border rounded px-1.5 py-0.5">
               <Command className="w-2.5 h-2.5 inline" />K
@@ -168,8 +166,7 @@ function SearchWithSuggestions() {
                     return (
                       <button
                         key={item.path}
-                        className="w-full flex items-center gap-3 px-3 py-2 hover:bg-accent/50 transition-colors cursor-pointer text-left"
-                      >
+                        className="w-full flex items-center gap-3 px-3 py-2 hover:bg-accent/50 transition-colors cursor-pointer text-left">
                         <div className="w-7 h-7 rounded-lg bg-muted flex items-center justify-center flex-shrink-0">
                           <Icon className="w-3.5 h-3.5 text-muted-foreground" />
                         </div>
@@ -263,7 +260,7 @@ function SearchWithFilters() {
     <Showcase title="With Category Filters" description="Segmented filter chips above the search for scoping results to specific categories." delay={0.11} code={`<div className="flex gap-2 mb-3">
   {categories.map(c => <Chip key={c} active={c === activeCategory} onClick={() => set(c)} />)}
 </div>
-<input placeholder="Search..." />`}>
+<input placeholder="Search..." aria-label="Search..."/>`}>
       <div className="max-w-lg space-y-3">
         <div className="flex gap-2 overflow-x-auto pb-1">
           {categories.map((c) => (
@@ -287,8 +284,7 @@ function SearchWithFilters() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={`Search ${activeCategory === 'All' ? 'everything' : activeCategory.toLowerCase()}...`}
-            className="pl-10 h-10"
-          />
+            className="pl-10 h-10" aria-label="Text input"/>
         </div>
         <div className="rounded-xl border border-border overflow-hidden divide-y divide-border">
           {results.map((r) => (
@@ -319,7 +315,7 @@ function ExpandableSearch() {
 
   return (
     <Showcase title="Expandable Search" description="A compact icon-only button that expands into a full search input on click." delay={0.14} code={`<motion.div animate={{ width: expanded ? 320 : 40 }}>
-  {expanded ? <input autoFocus /> : <Search />}
+  {expanded ? <input autoFocus aria-label="Text input"/> : <Search />}
 </motion.div>`}>
       <div className="flex items-center gap-4">
         <motion.div
@@ -333,8 +329,7 @@ function ExpandableSearch() {
               <input
                 ref={inputRef}
                 placeholder="Search..."
-                className="flex-1 bg-transparent outline-none text-[13px]"
-              />
+                className="flex-1 bg-transparent outline-none text-[13px]" aria-label="Search..."/>
               <button
                 onClick={() => setExpanded(false)}
                 className="w-5 h-5 rounded-full bg-muted flex items-center justify-center hover:bg-foreground/10 transition-colors cursor-pointer flex-shrink-0" aria-label="Close">
@@ -361,7 +356,7 @@ function CommandStyleSearch() {
   return (
     <Showcase title="Command Palette Style" description="A rich search bar styled like a command palette with keyboard hints and grouped actions." delay={0.17} code={`<div className="rounded-xl border bg-card shadow-lg">
   <div className="flex items-center px-4 border-b">
-    <Search /> <input placeholder="Type a command or search..." />
+    <Search /> <input placeholder="Type a command or search..." aria-label="Type a command or search..."/>
   </div>
   <div className="py-2">
     <CommandGroup title="Actions" items={[...]} />
@@ -444,8 +439,8 @@ function SearchWithVoice() {
   return (
     <Showcase title="With Voice Input" description="Search bar with an optional microphone button for voice-to-text input." delay={0.2} code={`<div className="relative">
   <Search className="..." />
-  <input value={query} ... />
-  <button onClick={toggleVoice}>
+  <input value={query} ... aria-label="Text input"/>
+  <button onClick={toggleVoice} aria-label="Voice input">
     {listening ? <MicOff /> : <Mic />}
   </button>
 </div>`}>
@@ -456,14 +451,12 @@ function SearchWithVoice() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={listening ? 'Listening...' : 'Search or use voice...'}
-            className="pl-10 pr-12 h-10"
-          />
+            className="pl-10 pr-12 h-10" aria-label="Text input"/>
           <button
             onClick={handleVoice}
             className={`absolute right-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full flex items-center justify-center transition-all cursor-pointer ${
               listening ? 'bg-red-500 text-white animate-pulse' : 'bg-muted hover:bg-foreground/10'
-            }`}
-          >
+            }`} aria-label="Voice input">
             {listening ? <MicOff className="w-3 h-3" /> : <Mic className="w-3 h-3" />}
           </button>
         </div>
@@ -497,7 +490,7 @@ function InlineSearch() {
 
   return (
     <Showcase title="Inline Search with Button" description="A search bar paired with an action button for explicit submission." delay={0.23} code={`<div className="flex gap-2">
-  <Input placeholder="Search..." />
+  <Input placeholder="Search..." aria-label="Search..."/>
   <Button onClick={handleSearch}>
     {loading ? <Loader2 className="animate-spin" /> : <Search />}
     Search
@@ -512,8 +505,7 @@ function InlineSearch() {
               onChange={(e) => setQuery(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
               placeholder="Search documentation..."
-              className="pl-10 h-10"
-            />
+              className="pl-10 h-10" aria-label="Search documentation..."/>
           </div>
           <Button onClick={handleSearch} disabled={loading || !query.trim()} className="h-10 px-5">
             {loading ? <Loader2 className="w-4 h-4 animate-spin mr-1.5" /> : <Search className="w-4 h-4 mr-1.5" />}
@@ -548,7 +540,7 @@ function ComposedSearch() {
     <Showcase title="Composed: Full Search Experience" description="A production-ready search combining scope selector, live results, keyboard navigation hints, and search history." delay={0.26} code={`// Full search with scope selector, results, keyboard hints
 <div className="relative">
   <ScopeSelector scope={scope} onChange={setScope} />
-  <input value={query} onChange={setQuery} />
+  <input value={query} onChange={setQuery} aria-label="Text input"/>
   {focused && <ResultsDropdown results={results} />}
 </div>`}>
       <div className="max-w-lg relative">
@@ -603,8 +595,7 @@ function ComposedSearch() {
                 onFocus={() => setFocused(true)}
                 onBlur={() => setTimeout(() => { setFocused(false); setShowScopes(false); }, 200)}
                 placeholder={`Search ${activeScope?.label.toLowerCase()}...`}
-                className="w-full h-11 px-3 bg-transparent outline-none text-[13px]"
-              />
+                className="w-full h-11 px-3 bg-transparent outline-none text-[13px]" aria-label="Text input"/>
             </div>
 
             {/* Actions */}
@@ -616,7 +607,7 @@ function ComposedSearch() {
                   <X className="w-3 h-3" />
                 </button>
               )}
-              <button className="w-7 h-7 rounded-lg bg-muted flex items-center justify-center hover:bg-foreground/10 transition-colors cursor-pointer">
+              <button className="w-7 h-7 rounded-lg bg-muted flex items-center justify-center hover:bg-foreground/10 transition-colors cursor-pointer" aria-label="Filters">
                 <SlidersHorizontal className="w-3.5 h-3.5 text-muted-foreground" />
               </button>
             </div>

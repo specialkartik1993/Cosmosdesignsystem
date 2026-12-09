@@ -146,7 +146,7 @@ const { files, addFiles, removeFile, retryFile, clearAll,
             transition={{ duration: 0.2 }}
             className="relative flex flex-col items-center justify-center py-12 px-6 rounded-2xl border-2 border-dashed cursor-pointer group hover:border-primary/40 transition-colors"
           >
-            <input ref={fileInputRef} type="file" multiple className="hidden" onChange={e => addFiles(e.target.files)} />
+            <input ref={fileInputRef} type="file" multiple className="hidden" onChange={e => addFiles(e.target.files)} aria-label="Upload file"/>
             <motion.div animate={{ y: isDragOver ? -8 : 0 }} transition={{ type: 'spring', stiffness: 300 }}>
               <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary/15 transition-colors">
                 <CloudUpload className="w-8 h-8 text-primary" />
@@ -283,7 +283,7 @@ const { files, addFiles, removeFile, retryFile, clearAll,
                 onClick={() => avatarInputRef.current?.click()}
                 className="relative w-24 h-24 rounded-full bg-gradient-to-br from-primary/20 to-purple-500/20 flex items-center justify-center cursor-pointer group overflow-hidden"
               >
-                <input ref={avatarInputRef} type="file" accept="image/*" className="hidden" onChange={e => { if (e.target.files?.[0]) setAvatarFile(e.target.files[0].name); }} />
+                <input ref={avatarInputRef} type="file" accept="image/*" className="hidden" onChange={e => { if (e.target.files?.[0]) setAvatarFile(e.target.files[0].name); }} aria-label="Upload file"/>
                 {avatarFile ? (
                   <div className="w-full h-full bg-primary/20 flex items-center justify-center text-primary text-[20px]" style={{ fontWeight: 700 }}>
                     {avatarFile.charAt(0).toUpperCase()}

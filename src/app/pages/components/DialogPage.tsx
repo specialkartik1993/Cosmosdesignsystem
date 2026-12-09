@@ -27,7 +27,7 @@ export function DialogPage() {
     <div className="space-y-4 py-4">
       <div className="space-y-2">
         <Label>Name</Label>
-        <Input defaultValue="Sarah Chen" />
+        <Input defaultValue="Sarah Chen" aria-label="Text input"/>
       </div>
     </div>
     <DialogFooter>
@@ -49,7 +49,7 @@ export function DialogPage() {
               <div className="space-y-4 py-4">
                 <div className="space-y-2">
                   <Label>Name</Label>
-                  <Input defaultValue="Sarah Chen" />
+                  <Input defaultValue="Sarah Chen" aria-label="Text input"/>
                 </div>
               </div>
               <DialogFooter>
@@ -95,7 +95,7 @@ export function DialogPage() {
     </SheetHeader>
     <div className="space-y-4 mt-6">
       <Label>Display Name</Label>
-      <Input defaultValue="Sarah Chen" />
+      <Input defaultValue="Sarah Chen" aria-label="Text input"/>
       <Button className="w-full">Save</Button>
     </div>
   </SheetContent>
@@ -112,7 +112,7 @@ export function DialogPage() {
               </SheetHeader>
               <div className="space-y-4 mt-6">
                 <Label>Display Name</Label>
-                <Input defaultValue="Sarah Chen" />
+                <Input defaultValue="Sarah Chen" aria-label="Text input"/>
                 <Button className="w-full">Save</Button>
               </div>
             </SheetContent>

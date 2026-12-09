@@ -297,8 +297,7 @@ function ImportSnippet({ componentName }: { componentName: string }) {
   return (
     <button
       onClick={handleCopy}
-      className="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-muted/50 border border-border text-[11px] font-mono text-muted-foreground hover:text-foreground hover:bg-muted transition-all cursor-pointer flex-shrink-0"
-    >
+      className="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-muted/50 border border-border text-[11px] font-mono text-muted-foreground hover:text-foreground hover:bg-muted transition-all cursor-pointer flex-shrink-0">
       {copied ? <Check className="w-3 h-3 text-emerald-500" /> : <Copy className="w-3 h-3" />}
       <span className="max-w-[200px] truncate">{importText}</span>
     </button>

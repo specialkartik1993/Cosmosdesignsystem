@@ -114,7 +114,7 @@ function MessageBubble({ message, isStreaming = false }: { message: Message; isS
           </span>
           {!isUser && !isStreaming && (
             <div className="flex items-center gap-0.5">
-              <button onClick={handleCopy} className="p-1 rounded-md hover:bg-accent/50 transition-colors cursor-pointer">
+              <button onClick={handleCopy} className="p-1 rounded-md hover:bg-accent/50 transition-colors cursor-pointer" aria-label="Copy">
                 {copied ? <Check className="w-3 h-3 text-emerald-500" /> : <Copy className="w-3 h-3 text-muted-foreground" />}
               </button>
               <button className="p-1 rounded-md hover:bg-accent/50 transition-colors cursor-pointer" aria-label="Thumbs up">
@@ -235,7 +235,7 @@ function ChatWindow() {
       {/* Input */}
       <div className="border-t border-border p-3">
         <div className="flex items-end gap-2 bg-muted/30 rounded-xl border border-border/50 px-3 py-2">
-          <button className="p-1.5 rounded-lg hover:bg-accent/50 transition-colors cursor-pointer flex-shrink-0">
+          <button className="p-1.5 rounded-lg hover:bg-accent/50 transition-colors cursor-pointer flex-shrink-0" aria-label="Attach file">
             <Paperclip className="w-4 h-4 text-muted-foreground" />
           </button>
           <textarea
@@ -246,7 +246,7 @@ function ChatWindow() {
             rows={1}
             className="flex-1 bg-transparent text-[13px] outline-none resize-none placeholder:text-muted-foreground min-h-[24px] max-h-[120px]"
           />
-          <button className="p-1.5 rounded-lg hover:bg-accent/50 transition-colors cursor-pointer flex-shrink-0">
+          <button className="p-1.5 rounded-lg hover:bg-accent/50 transition-colors cursor-pointer flex-shrink-0" aria-label="Voice input">
             <Mic className="w-4 h-4 text-muted-foreground" />
           </button>
           <motion.button

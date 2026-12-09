@@ -278,14 +278,14 @@ const {
               </div>
               <div className="flex items-center justify-between px-3 py-2 border-t border-border bg-muted/10">
                 <div className="flex items-center gap-1">
-                  <button className="p-1.5 rounded-md hover:bg-accent/50 text-muted-foreground cursor-pointer"><AtSign className="w-3.5 h-3.5" /></button>
-                  <button className="p-1.5 rounded-md hover:bg-accent/50 text-muted-foreground cursor-pointer"><Hash className="w-3.5 h-3.5" /></button>
-                  <button className="p-1.5 rounded-md hover:bg-accent/50 text-muted-foreground cursor-pointer"><Smile className="w-3.5 h-3.5" /></button>
-                  <button className="p-1.5 rounded-md hover:bg-accent/50 text-muted-foreground cursor-pointer"><Paperclip className="w-3.5 h-3.5" /></button>
+                  <button className="p-1.5 rounded-md hover:bg-accent/50 text-muted-foreground cursor-pointer" aria-label="Mention"><AtSign className="w-3.5 h-3.5" /></button>
+                  <button className="p-1.5 rounded-md hover:bg-accent/50 text-muted-foreground cursor-pointer" aria-label="Hash"><Hash className="w-3.5 h-3.5" /></button>
+                  <button className="p-1.5 rounded-md hover:bg-accent/50 text-muted-foreground cursor-pointer" aria-label="Emoji"><Smile className="w-3.5 h-3.5" /></button>
+                  <button className="p-1.5 rounded-md hover:bg-accent/50 text-muted-foreground cursor-pointer" aria-label="Attach file"><Paperclip className="w-3.5 h-3.5" /></button>
                   <div className="w-px h-4 bg-border mx-1" />
                   <button className="p-1.5 rounded-md hover:bg-accent/50 text-muted-foreground cursor-pointer" aria-label="Bold"><Bold className="w-3.5 h-3.5" /></button>
                   <button className="p-1.5 rounded-md hover:bg-accent/50 text-muted-foreground cursor-pointer" aria-label="Italic"><Italic className="w-3.5 h-3.5" /></button>
-                  <button className="p-1.5 rounded-md hover:bg-accent/50 text-muted-foreground cursor-pointer"><Code className="w-3.5 h-3.5" /></button>
+                  <button className="p-1.5 rounded-md hover:bg-accent/50 text-muted-foreground cursor-pointer" aria-label="Code"><Code className="w-3.5 h-3.5" /></button>
                 </div>
                 <Button size="sm" className="h-7 gap-1.5 text-[11px]"><Send className="w-3 h-3" />Send</Button>
               </div>

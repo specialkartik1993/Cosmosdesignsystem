@@ -1156,8 +1156,7 @@ function App() {
                 background: "var(--figma-color-bg)",
                 color: "var(--figma-color-text)",
                 fontSize: 12,
-              }}
-            />
+              }} aria-label="Password"/>
           </div>
         )}
       </div>

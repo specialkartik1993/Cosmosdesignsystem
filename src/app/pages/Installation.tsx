@@ -722,8 +722,7 @@ import { useTheme } from '@cosmos-ds/react/hooks';`}
                 value={catalogSearch}
                 onChange={e => setCatalogSearch(e.target.value)}
                 placeholder="Filter components..."
-                className="w-full pl-9 pr-3 py-2 rounded-lg bg-muted/50 border border-border text-[13px] placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary/50"
-              />
+                className="w-full pl-9 pr-3 py-2 rounded-lg bg-muted/50 border border-border text-[13px] placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary/50" aria-label="Filter components..."/>
             </div>
           </div>
 

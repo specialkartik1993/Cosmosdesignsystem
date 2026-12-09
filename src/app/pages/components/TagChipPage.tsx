@@ -254,7 +254,7 @@ export function TagChipPage() {
       {/* Tag Input */}
       <Showcase title="Tag Input" description="A compound input that lets users type and add tags dynamically. Press Enter or click the button to add." delay={0.17} code={`<div className="flex flex-wrap gap-2">
   {tags.map(tag => <Tag key={tag} onRemove={() => remove(tag)} />)}
-  <input onKeyDown={e => e.key === 'Enter' && addTag()} />
+  <input onKeyDown={e => e.key === 'Enter' && addTag()} aria-label="Text input"/>
 </div>`}>
         <div className="rounded-xl border border-border p-3 bg-background max-w-md">
           <div className="flex flex-wrap gap-2 mb-2">
@@ -286,9 +286,8 @@ export function TagChipPage() {
               onChange={(e) => setTagInput(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && addTag()}
               placeholder="Type and press Enter..."
-              className="h-8 text-[13px]"
-            />
-            <Button size="sm" onClick={addTag} disabled={!tagInput.trim()}>
+              className="h-8 text-[13px]" aria-label="Type and press Enter..."/>
+            <Button size="sm" onClick={addTag} disabled={!tagInput.trim()} aria-label="Add">
               <Plus className="w-3.5 h-3.5" />
             </Button>
           </div>

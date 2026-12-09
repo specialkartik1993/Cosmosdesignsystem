@@ -412,8 +412,7 @@ export function AIPlayground() {
                       max={60}
                       value={config.streamSpeed}
                       onChange={e => setConfig(c => ({ ...c, streamSpeed: Number(e.target.value) }))}
-                      className="w-full accent-primary"
-                    />
+                      className="w-full accent-primary" aria-label="Adjust value"/>
                     <div className="flex justify-between text-[10px] text-muted-foreground mt-1">
                       <span>Fast (5ms)</span>
                       <span>Slow (60ms)</span>
@@ -653,7 +652,7 @@ export function AIPlayground() {
               {/* Input */}
               <div className="border-t border-border p-3">
                 <div className="flex items-end gap-2 bg-muted/30 rounded-xl border border-border/50 px-3 py-2">
-                  <button className="p-1.5 rounded-lg hover:bg-accent/50 transition-colors cursor-pointer flex-shrink-0">
+                  <button className="p-1.5 rounded-lg hover:bg-accent/50 transition-colors cursor-pointer flex-shrink-0" aria-label="Attach file">
                     <Paperclip className="w-4 h-4 text-muted-foreground" />
                   </button>
                   <textarea
@@ -744,7 +743,7 @@ export function AIPlayground() {
                   </div>
                   <div className="p-2 border-t border-border">
                     <div className="flex items-center gap-2 bg-muted/30 rounded-lg px-3 py-2">
-                      <input placeholder="Ask copilot..." className="flex-1 bg-transparent text-[12px] outline-none placeholder:text-muted-foreground" />
+                      <input placeholder="Ask copilot..." className="flex-1 bg-transparent text-[12px] outline-none placeholder:text-muted-foreground" aria-label="Ask copilot..."/>
                       <ArrowRight className="w-3.5 h-3.5 text-muted-foreground" />
                     </div>
                   </div>

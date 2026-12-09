@@ -284,7 +284,7 @@ function OverviewTab({ principles, passRate, passCount, warnCount, failCount, to
         </h2>
         <div className="rounded-2xl border border-border bg-card divide-y divide-border">
           {[
-            { title: 'Semantic HTML', desc: 'Use proper heading hierarchy, landmarks, and semantic elements. Never repurpose <div> when a <button>, <a>, or <input> is appropriate.' },
+            { title: 'Semantic HTML', desc: 'Use proper heading hierarchy, landmarks, and semantic elements. Never repurpose <div> when a <button>, <a>, or <input aria-label="Text input"> is appropriate.' },
             { title: 'Focus Management', desc: 'All interactive elements show visible focus indicators. Focus is trapped within modals and returned to triggers on close.' },
             { title: 'Keyboard Navigation', desc: 'Every interaction works with keyboard alone. Tab for focus movement, Enter/Space for activation, Arrow keys for composite widgets.' },
             { title: 'Screen Reader Support', desc: 'Radix UI provides ARIA attributes automatically. Custom components include aria-labels, roles, and live regions where needed.' },
@@ -581,15 +581,13 @@ function ContrastCheckerTab() {
                     type="color"
                     value={isValidFg ? fgColor : '#000000'}
                     onChange={e => setFgColor(e.target.value.toUpperCase())}
-                    className="w-10 h-10 rounded-lg border border-border cursor-pointer p-0.5"
-                  />
+                    className="w-10 h-10 rounded-lg border border-border cursor-pointer p-0.5" aria-label="Text input"/>
                   <input
                     type="text"
                     value={fgColor}
                     onChange={e => setFgColor(e.target.value.toUpperCase())}
                     className={`flex-1 px-3 py-2 rounded-lg border text-[13px] font-mono bg-transparent ${isValidFg ? 'border-border' : 'border-red-500'}`}
-                    placeholder="#000000"
-                  />
+                    placeholder="#000000" aria-label="#000000"/>
                 </div>
               </div>
 
@@ -611,15 +609,13 @@ function ContrastCheckerTab() {
                     type="color"
                     value={isValidBg ? bgColor : '#FFFFFF'}
                     onChange={e => setBgColor(e.target.value.toUpperCase())}
-                    className="w-10 h-10 rounded-lg border border-border cursor-pointer p-0.5"
-                  />
+                    className="w-10 h-10 rounded-lg border border-border cursor-pointer p-0.5" aria-label="Text input"/>
                   <input
                     type="text"
                     value={bgColor}
                     onChange={e => setBgColor(e.target.value.toUpperCase())}
                     className={`flex-1 px-3 py-2 rounded-lg border text-[13px] font-mono bg-transparent ${isValidBg ? 'border-border' : 'border-red-500'}`}
-                    placeholder="#FFFFFF"
-                  />
+                    placeholder="#FFFFFF" aria-label="#FFFFFF"/>
                 </div>
               </div>
             </div>

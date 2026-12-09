@@ -246,8 +246,7 @@ export function ErrorStatesPage() {
                 onChange={e => setFormData(p => ({ ...p, name: e.target.value }))}
                 onBlur={() => setFormTouched(p => ({ ...p, name: true }))}
                 className={`transition-colors ${formTouched.name && formErrors.name ? 'border-red-500 focus-visible:ring-red-500/20' : formTouched.name && !formErrors.name && formData.name ? 'border-emerald-500 focus-visible:ring-emerald-500/20' : ''}`}
-                disabled={formSuccess}
-              />
+                disabled={formSuccess} aria-label="Sarah Chen"/>
               <AnimatePresence mode="wait">
                 {formTouched.name && formErrors.name ? (
                   <motion.div key="error" initial={{ scale: 0 }} animate={{ scale: 1 }} exit={{ scale: 0 }} className="absolute right-3 top-1/2 -translate-y-1/2">
@@ -283,8 +282,7 @@ export function ErrorStatesPage() {
                 onChange={e => setFormData(p => ({ ...p, email: e.target.value }))}
                 onBlur={() => setFormTouched(p => ({ ...p, email: true }))}
                 className={`pl-9 transition-colors ${formTouched.email && formErrors.email ? 'border-red-500 focus-visible:ring-red-500/20' : formTouched.email && !formErrors.email && formData.email ? 'border-emerald-500 focus-visible:ring-emerald-500/20' : ''}`}
-                disabled={formSuccess}
-              />
+                disabled={formSuccess} aria-label="sarah@cosmos.design"/>
               <AnimatePresence mode="wait">
                 {formTouched.email && formErrors.email ? (
                   <motion.div key="error" initial={{ scale: 0 }} animate={{ scale: 1 }} exit={{ scale: 0 }} className="absolute right-3 top-1/2 -translate-y-1/2">
@@ -320,8 +318,7 @@ export function ErrorStatesPage() {
                 onChange={e => setFormData(p => ({ ...p, password: e.target.value }))}
                 onBlur={() => setFormTouched(p => ({ ...p, password: true }))}
                 className={`pl-9 pr-10 transition-colors ${formTouched.password && formErrors.password ? 'border-red-500 focus-visible:ring-red-500/20' : formTouched.password && !formErrors.password && formData.password ? 'border-emerald-500 focus-visible:ring-emerald-500/20' : ''}`}
-                disabled={formSuccess}
-              />
+                disabled={formSuccess} aria-label="Min. 8 characters"/>
               <button
                 type="button"
                 onClick={() => setShowPassword(p => !p)}
@@ -409,8 +406,7 @@ useEffect(() => {
               className={`pl-7 pr-10 transition-colors ${
                 usernameStatus === 'taken' ? 'border-red-500 focus-visible:ring-red-500/20' :
                 usernameStatus === 'available' ? 'border-emerald-500 focus-visible:ring-emerald-500/20' : ''
-              }`}
-            />
+              }`} aria-label="your-username"/>
             <AnimatePresence mode="wait">
               {usernameStatus === 'checking' && (
                 <motion.div key="load" initial={{ opacity: 0, scale: 0.5 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.5 }} className="absolute right-3 top-1/2 -translate-y-1/2">

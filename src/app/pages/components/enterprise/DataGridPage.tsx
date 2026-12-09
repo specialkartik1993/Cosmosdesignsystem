@@ -184,7 +184,7 @@ function Detail({row,onClose}:{row:Emp;onClose:()=>void}){
 function CEdit({value,onSave,onCancel,type}:{value:string;onSave:(v:string)=>void;onCancel:()=>void;type:string}){
   const[v,setV]=useState(value);const ref=useRef<HTMLInputElement>(null);
   useEffect(()=>{ref.current?.focus();ref.current?.select();},[]);
-  return<input ref={ref} value={v} onChange={e=>setV(e.target.value)} onKeyDown={e=>{if(e.key==='Enter')onSave(v);if(e.key==='Escape')onCancel();}} onBlur={()=>onSave(v)} className="w-full bg-primary/5 border border-primary/30 rounded px-1.5 py-0.5 text-[12px] outline-none focus:border-primary focus:ring-1 focus:ring-primary/20" type={type==='currency'||type==='number'?'number':'text'}/>;
+  return<input ref={ref} value={v} onChange={e=>setV(e.target.value)} onKeyDown={e=>{if(e.key==='Enter')onSave(v);if(e.key==='Escape')onCancel();}} onBlur={()=>onSave(v)} className="w-full bg-primary/5 border border-primary/30 rounded px-1.5 py-0.5 text-[12px] outline-none focus:border-primary focus:ring-1 focus:ring-primary/20" type={type==='currency'||type==='number'?'number':'text'} aria-label="Text input"/>;
 }
 
 /* ===== MAIN ===== */
@@ -292,7 +292,7 @@ export function DataGridPage() {
   const rRow=(row:Emp,i:number)=>{
     const iS=sel.has(row.id),iE=eR.has(row.id);
     return[<motion.tr key={row.id} initial={{opacity:0}} animate={{opacity:1}} transition={{delay:i*.008,duration:.15}} className={`border-b border-border/40 transition-colors group/r ${iS?'bg-primary/[0.06]':'hover:bg-muted/30'}`} onContextMenu={e=>{e.preventDefault();setCtx({x:e.clientX,y:e.clientY,row});}}>
-        <td className={`px-1.5 ${py} sticky left-0 z-[1] bg-card group-hover/r:bg-muted/30 ${iS?'!bg-primary/[0.06]':''} transition-colors`}><div className="flex items-center gap-0.5"><input type="checkbox" checked={iS} onChange={()=>tgSel(row.id)} className="rounded accent-primary cursor-pointer w-3.5 h-3.5"/><button onClick={()=>tgExp(row.id)} className="p-0.5 rounded hover:bg-accent/50 cursor-pointer"><motion.div animate={{rotate:iE?90:0}} transition={{duration:.15}}><ChevronRight className="w-3 h-3 text-muted-foreground"/></motion.div></button></div></td>
+        <td className={`px-1.5 ${py} sticky left-0 z-[1] bg-card group-hover/r:bg-muted/30 ${iS?'!bg-primary/[0.06]':''} transition-colors`}><div className="flex items-center gap-0.5"><input type="checkbox" checked={iS} onChange={()=>tgSel(row.id)} className="rounded accent-primary cursor-pointer w-3.5 h-3.5" aria-label="Select row"/><button onClick={()=>tgExp(row.id)} className="p-0.5 rounded hover:bg-accent/50 cursor-pointer"><motion.div animate={{rotate:iE?90:0}} transition={{duration:.15}}><ChevronRight className="w-3 h-3 text-muted-foreground"/></motion.div></button></div></td>
         {oc.l.map(c=><td key={c.key} className={`px-3 ${py} sticky z-[1] bg-card group-hover/r:bg-muted/30 ${iS?'!bg-primary/[0.06]':''} transition-colors border-r border-border/30`} style={{width:cw[c.key],minWidth:cw[c.key],left:po[c.key]??52}}>{rCell(row,c)}</td>)}
         {oc.c.map(c=><td key={c.key} className={`px-3 ${py}`} style={{width:cw[c.key],minWidth:cw[c.key]}}>{rCell(row,c)}</td>)}
         {oc.r.map(c=><td key={c.key} className={`px-3 ${py} sticky right-0 z-[1] bg-card group-hover/r:bg-muted/30 ${iS?'!bg-primary/[0.06]':''} transition-colors border-l border-border/30`} style={{width:cw[c.key],minWidth:cw[c.key]}}>{rCell(row,c)}</td>)}
@@ -355,7 +355,7 @@ const paged = pagination.paginate(sorted);
           </div>
           {/* Toolbar */}
           <div className="flex flex-wrap items-center gap-2">
-            <div className="relative flex-1 min-w-[180px] max-w-xs"><Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground"/><Input className="pl-8 h-8 text-[12px]" placeholder="Global search..." value={search} onChange={e=>{setSearch(e.target.value);setPg(0);}}/>{search&&<button onClick={()=>setSearch('')} className="absolute right-2 top-1/2 -translate-y-1/2 p-0.5 rounded hover:bg-accent/50 cursor-pointer" aria-label="Close"><X className="w-3 h-3 text-muted-foreground"/></button>}</div>
+            <div className="relative flex-1 min-w-[180px] max-w-xs"><Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground"/><Input className="pl-8 h-8 text-[12px]" placeholder="Global search..." value={search} onChange={e=>{setSearch(e.target.value);setPg(0);}} aria-label="Global search..."/>{search&&<button onClick={()=>setSearch('')} className="absolute right-2 top-1/2 -translate-y-1/2 p-0.5 rounded hover:bg-accent/50 cursor-pointer" aria-label="Close"><X className="w-3 h-3 text-muted-foreground"/></button>}</div>
             <Button variant="outline" size="sm" className="h-8 gap-1.5 text-[11px]" onClick={()=>setSF(!sF)}><ListFilter className="w-3 h-3"/>Quick Filters{sF&&<div className="w-1.5 h-1.5 rounded-full bg-primary"/>}</Button>
             <Button variant="outline" size="sm" className="h-8 gap-1.5 text-[11px]" onClick={()=>setSAF(!sAF)}><SlidersHorizontal className="w-3 h-3"/>Advanced{aF>0&&<span className="w-4 h-4 rounded-full bg-primary text-primary-foreground text-[9px] flex items-center justify-center" style={{fontWeight:700}}>{aF}</span>}</Button>
             <div className="relative">
@@ -369,7 +369,7 @@ const paged = pagination.paginate(sorted);
                 <div className="px-3 pt-2 mt-1 border-t border-border flex gap-2"><button onClick={()=>setVc(new Set(cols.map(c=>c.key)))} className="text-[10px] text-primary hover:underline cursor-pointer">All</button><button onClick={()=>setVc(new Set(['id','name','dept','status','salary','perf'] as CK[]))} className="text-[10px] text-muted-foreground hover:underline cursor-pointer">Minimal</button></div>
               </motion.div>)}</AnimatePresence>
             </div>
-            <select value={grp??''} onChange={e=>{setGrp((e.target.value||null) as CK|null);setEG(new Set());}} className="h-8 px-2 rounded-lg border border-border bg-card text-[11px] cursor-pointer"><option value="">No grouping</option>{cols.filter(c=>c.grp).map(c=><option key={c.key} value={c.key}>{c.label}</option>)}</select>
+            <select value={grp??''} onChange={e=>{setGrp((e.target.value||null) as CK|null);setEG(new Set());}} className="h-8 px-2 rounded-lg border border-border bg-card text-[11px] cursor-pointer" aria-label="Select option"><option value="">No grouping</option>{cols.filter(c=>c.grp).map(c=><option key={c.key} value={c.key}>{c.label}</option>)}</select>
             <button onClick={()=>setCompact(!compact)} className="h-8 px-2 rounded-lg border border-border bg-card text-muted-foreground hover:text-foreground transition-colors cursor-pointer">{compact?<Maximize2 className="w-3.5 h-3.5"/>:<Minimize2 className="w-3.5 h-3.5"/>}</button>
             <button onClick={()=>setHeat(!heat)} className={`h-8 px-2 rounded-lg border border-border bg-card transition-colors cursor-pointer ${heat?'text-primary border-primary/30':'text-muted-foreground hover:text-foreground'}`}><BarChart3 className="w-3.5 h-3.5"/></button>
             <button onClick={()=>setSAg(!sAg)} className={`h-8 px-2 rounded-lg border border-border bg-card transition-colors cursor-pointer ${sAg?'text-primary border-primary/30':'text-muted-foreground hover:text-foreground'}`}><Sigma className="w-3.5 h-3.5"/></button>
@@ -391,7 +391,7 @@ const paged = pagination.paginate(sorted);
             <table className="w-full text-left" style={{minWidth:oc.a.reduce((s,c)=>s+cw[c.key],0)+100}}>
               <thead>
                 <tr className="bg-muted/40 border-b border-border">
-                  <th className={`px-1.5 ${py} sticky left-0 z-[3] bg-muted/40 w-[52px]`}><input type="checkbox" checked={sel.size===paged.length&&paged.length>0} onChange={tgAll} className="rounded accent-primary cursor-pointer w-3.5 h-3.5"/></th>
+                  <th className={`px-1.5 ${py} sticky left-0 z-[3] bg-muted/40 w-[52px]`}><input type="checkbox" checked={sel.size===paged.length&&paged.length>0} onChange={tgAll} className="rounded accent-primary cursor-pointer w-3.5 h-3.5" aria-label="Select row"/></th>
                   {oc.l.map(c=>rHead(c,{left:po[c.key]??52}))}
                   {oc.c.map(c=>rHead(c))}
                   {oc.r.map(c=>rHead(c,{}))}
@@ -431,7 +431,7 @@ const paged = pagination.paginate(sorted);
               <span>Showing {Math.min(pg*pgSz+1,sorted.length)}-{Math.min((pg+1)*pgSz,sorted.length)} of {sorted.length}</span>
             </div>
             <div className="flex items-center gap-1">
-              <select value={pgSz} onChange={e=>{setPgSz(+e.target.value);setPg(0);}} className="h-7 px-2 rounded-md border border-border bg-card text-[10px] cursor-pointer mr-2">{[10,15,25,50,100].map(s=><option key={s} value={s}>{s}/page</option>)}</select>
+              <select value={pgSz} onChange={e=>{setPgSz(+e.target.value);setPg(0);}} className="h-7 px-2 rounded-md border border-border bg-card text-[10px] cursor-pointer mr-2" aria-label="Select option">{[10,15,25,50,100].map(s=><option key={s} value={s}>{s}/page</option>)}</select>
               <Button variant="ghost" size="icon" className="h-7 w-7" disabled={pg===0} onClick={()=>setPg(0)}><ChevronsLeft className="w-3 h-3"/></Button>
               <Button variant="ghost" size="icon" className="h-7 w-7" disabled={pg===0} onClick={()=>setPg(p=>p-1)}><ChevronLeft className="w-3 h-3"/></Button>
               {Array.from({length:Math.min(tP,7)},(_,i)=>{let p=i;if(tP>7){const s=Math.max(0,Math.min(pg-3,tP-7));p=s+i;}return<button key={p} onClick={()=>setPg(p)} className={`w-7 h-7 rounded-md text-[10px] cursor-pointer transition-all ${pg===p?'bg-primary text-primary-foreground shadow-sm':'hover:bg-accent/50 text-muted-foreground'}`} style={{fontWeight:pg===p?600:400}}>{p+1}</button>;})}

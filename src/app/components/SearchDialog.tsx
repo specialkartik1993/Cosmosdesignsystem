@@ -201,8 +201,7 @@ export function SearchDialog({ open, onClose }: SearchDialogProps) {
                 onChange={e => setQuery(e.target.value)}
                 onKeyDown={handleKeyDown}
                 placeholder="Search components, foundations, pages..."
-                className="flex-1 bg-transparent outline-none text-[14px] placeholder:text-muted-foreground"
-              />
+                className="flex-1 bg-transparent outline-none text-[14px] placeholder:text-muted-foreground" aria-label="Search components, foundations, pages..."/>
               <button
                 onClick={onClose}
                 className="text-[11px] text-muted-foreground border border-border rounded px-1.5 py-0.5 hover:bg-accent transition-colors cursor-pointer"

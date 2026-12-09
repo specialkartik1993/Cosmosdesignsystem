@@ -40,7 +40,7 @@ CardHeader.displayName = "CardHeader";
 
 function CardTitleBase({ className, ...props }: React.ComponentProps<"div">) {
   return (
-    <h4
+    <h3
       data-slot="card-title"
       className={cn("leading-none", className)}
       {...props}

@@ -65,7 +65,7 @@ export function TooltipPage() {
             ].map(({ icon: Icon, label }) => (
               <Tooltip key={label}>
                 <TooltipTrigger asChild>
-                  <button className="p-2.5 rounded-lg hover:bg-accent transition-colors cursor-pointer">
+                  <button className="p-2.5 rounded-lg hover:bg-accent transition-colors cursor-pointer" aria-label="Action">
                     <Icon className="w-4 h-4" />
                   </button>
                 </TooltipTrigger>

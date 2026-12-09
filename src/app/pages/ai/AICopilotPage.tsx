@@ -272,9 +272,8 @@ function CopilotPanel() {
                 <div className="flex items-center gap-2 bg-muted/30 rounded-lg px-3 py-2">
                   <input
                     placeholder="Ask copilot..."
-                    className="flex-1 bg-transparent text-[12px] outline-none placeholder:text-muted-foreground"
-                  />
-                  <button className="p-1 rounded hover:bg-accent/50 transition-colors cursor-pointer">
+                    className="flex-1 bg-transparent text-[12px] outline-none placeholder:text-muted-foreground" aria-label="Ask copilot..."/>
+                  <button className="p-1 rounded hover:bg-accent/50 transition-colors cursor-pointer" aria-label="Go">
                     <ArrowRight className="w-3.5 h-3.5 text-muted-foreground" />
                   </button>
                 </div>
@@ -383,8 +382,7 @@ function AICommandBar() {
             value={query}
             onChange={e => setQuery(e.target.value)}
             placeholder="Ask AI to help with..."
-            className="flex-1 bg-transparent text-[13px] outline-none placeholder:text-muted-foreground"
-          />
+            className="flex-1 bg-transparent text-[13px] outline-none placeholder:text-muted-foreground" aria-label="Ask AI to help with..."/>
           <kbd className="text-[10px] text-muted-foreground border border-border rounded px-1.5 py-0.5">⌘K</kbd>
         </div>
         <div className="py-1 max-h-[260px] overflow-y-auto">

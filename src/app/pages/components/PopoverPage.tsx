@@ -25,11 +25,11 @@ export function PopoverPage() {
     <div className="grid grid-cols-2 gap-2">
       <div>
         <Label>Width</Label>
-        <Input defaultValue="100%" />
+        <Input defaultValue="100%" aria-label="Text input"/>
       </div>
       <div>
         <Label>Height</Label>
-        <Input defaultValue="auto" />
+        <Input defaultValue="auto" aria-label="Text input"/>
       </div>
     </div>
   </PopoverContent>
@@ -44,11 +44,11 @@ export function PopoverPage() {
               <div className="grid grid-cols-2 gap-2">
                 <div>
                   <Label>Width</Label>
-                  <Input defaultValue="100%" />
+                  <Input defaultValue="100%" aria-label="Text input"/>
                 </div>
                 <div>
                   <Label>Height</Label>
-                  <Input defaultValue="auto" />
+                  <Input defaultValue="auto" aria-label="Text input"/>
                 </div>
               </div>
             </PopoverContent>

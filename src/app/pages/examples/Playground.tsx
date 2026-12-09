@@ -179,15 +179,14 @@ const components: ComponentDef[] = [
         type={props.type}
         placeholder={props.placeholder}
         disabled={props.disabled}
-        className="max-w-xs"
-      />
+        className="max-w-xs" aria-label="Text input"/>
     ),
     generateCode: (props) => {
       const parts: string[] = [];
       if (props.type !== 'text') parts.push(`type="${props.type}"`);
       parts.push(`placeholder="${props.placeholder}"`);
       if (props.disabled) parts.push('disabled');
-      return `<Input ${parts.join(' ')} />`; 
+      return `<Input ${parts.join(' ')} aria-label="Text input"/>`; 
     },
   },
   {
@@ -273,11 +272,11 @@ const components: ComponentDef[] = [
             <div className="space-y-4 py-4">
               <div className="space-y-2">
                 <Label>Name</Label>
-                <Input defaultValue="Sarah Chen" />
+                <Input defaultValue="Sarah Chen" aria-label="Text input"/>
               </div>
               <div className="space-y-2">
                 <Label>Email</Label>
-                <Input defaultValue="sarah@cosmos.design" />
+                <Input defaultValue="sarah@cosmos.design" aria-label="Text input"/>
               </div>
             </div>
           )}
@@ -293,7 +292,7 @@ const components: ComponentDef[] = [
     generateCode: (props) => {
       let code = `<Dialog>\n  <DialogTrigger asChild>\n    <Button${props.style === 'destructive' ? ' variant="destructive"' : ''}>Open Dialog</Button>\n  </DialogTrigger>\n  <DialogContent>\n    <DialogHeader>\n      <DialogTitle>${props.title}</DialogTitle>\n      <DialogDescription>${props.description}</DialogDescription>\n    </DialogHeader>`;
       if (props.hasForm && props.style !== 'destructive') {
-        code += `\n    <div className="space-y-4 py-4">\n      <div className="space-y-2">\n        <Label>Name</Label>\n        <Input defaultValue="Sarah Chen" />\n      </div>\n    </div>`;
+        code += `\n    <div className="space-y-4 py-4">\n      <div className="space-y-2">\n        <Label>Name</Label>\n        <Input defaultValue="Sarah Chen" aria-label="Text input"/>\n      </div>\n    </div>`;
       }
       code += `\n    <DialogFooter>\n      <Button variant="outline">Cancel</Button>\n      <Button${props.style === 'destructive' ? ' variant="destructive"' : ''}>${props.style === 'destructive' ? 'Delete' : 'Save Changes'}</Button>\n    </DialogFooter>\n  </DialogContent>\n</Dialog>`;
       return code;
@@ -854,8 +853,7 @@ function PropControl({ prop, value, onChange }: { prop: PropDef; value: any; onC
         <Input
           value={value}
           onChange={(e) => onChange(e.target.value)}
-          className="text-[13px]"
-        />
+          className="text-[13px]" aria-label="Text input"/>
       </div>
     );
   }

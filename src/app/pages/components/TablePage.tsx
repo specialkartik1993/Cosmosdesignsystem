@@ -296,8 +296,7 @@ function CellEditor({ value, onSave, onCancel, type }: { value: string; onSave: 
       onKeyDown={e => { if (e.key === 'Enter') onSave(v); if (e.key === 'Escape') onCancel(); }}
       onBlur={() => onSave(v)}
       className="w-full bg-primary/5 border border-primary/30 rounded px-1.5 py-0.5 text-[12px] outline-none focus:border-primary focus:ring-1 focus:ring-primary/20"
-      type={type === 'currency' || type === 'number' ? 'number' : 'text'}
-    />
+      type={type === 'currency' || type === 'number' ? 'number' : 'text'} aria-label="Text input"/>
   );
 }
 
@@ -550,7 +549,7 @@ export function TablePage() {
         onContextMenu={e => { e.preventDefault(); setCtx({ x: e.clientX, y: e.clientY, row }); }}>
         <td className={`px-1.5 ${py} sticky left-0 z-[1] bg-card group-hover/r:bg-muted/30 ${iS ? '!bg-primary/[0.06]' : ''} transition-colors`}>
           <div className="flex items-center gap-0.5">
-            <input type="checkbox" checked={iS} onChange={() => toggleSelect(row.id)} className="rounded accent-primary cursor-pointer w-3.5 h-3.5" />
+            <input type="checkbox" checked={iS} onChange={() => toggleSelect(row.id)} className="rounded accent-primary cursor-pointer w-3.5 h-3.5" aria-label="Select row"/>
             <button onClick={() => toggleExpand(row.id)} className="p-0.5 rounded hover:bg-accent/50 cursor-pointer">
               <motion.div animate={{ rotate: iE ? 90 : 0 }} transition={{ duration: 0.15 }}><ChevronRight className="w-3 h-3 text-muted-foreground" /></motion.div>
             </button>
@@ -662,7 +661,7 @@ const paged     = paging.paginate(sorted);
           <div className="flex flex-wrap items-center gap-2">
             <div className="relative flex-1 min-w-[180px] max-w-xs">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground" />
-              <Input className="pl-8 h-8 text-[12px]" placeholder="Search all columns..." value={search} onChange={e => { setSearch(e.target.value); setPage(0); }} />
+              <Input className="pl-8 h-8 text-[12px]" placeholder="Search all columns..." value={search} onChange={e => { setSearch(e.target.value); setPage(0); }} aria-label="Search all columns..."/>
               {search && <button onClick={() => setSearch('')} className="absolute right-2 top-1/2 -translate-y-1/2 p-0.5 rounded hover:bg-accent/50 cursor-pointer" aria-label="Close"><X className="w-3 h-3 text-muted-foreground" /></button>}
             </div>
             <Button variant="outline" size="sm" className="h-8 gap-1.5 text-[11px]" onClick={() => setShowFloatingFilters(!showFloatingFilters)}>
@@ -757,14 +756,14 @@ const paged     = paging.paginate(sorted);
                   {colFilters.map((f, i) => (
                     <motion.div key={i} initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} className="flex items-center gap-2 flex-wrap">
                       {i > 0 && <span className="text-[10px] text-muted-foreground px-2 py-0.5 rounded bg-muted" style={{ fontWeight: 600 }}>AND</span>}
-                      <select value={f.col} onChange={e => setColFilters(p => p.map((x, j) => j === i ? { ...x, col: e.target.value as ColumnKey } : x))} className="h-7 px-2 rounded-md border border-border bg-card text-[10px] cursor-pointer">
+                      <select value={f.col} onChange={e => setColFilters(p => p.map((x, j) => j === i ? { ...x, col: e.target.value as ColumnKey } : x))} className="h-7 px-2 rounded-md border border-border bg-card text-[10px] cursor-pointer" aria-label="Select option">
                         {cols.map(c => <option key={c.key} value={c.key}>{c.label}</option>)}
                       </select>
-                      <select value={f.op} onChange={e => setColFilters(p => p.map((x, j) => j === i ? { ...x, op: e.target.value as FilterOp } : x))} className="h-7 px-2 rounded-md border border-border bg-card text-[10px] cursor-pointer">
+                      <select value={f.op} onChange={e => setColFilters(p => p.map((x, j) => j === i ? { ...x, op: e.target.value as FilterOp } : x))} className="h-7 px-2 rounded-md border border-border bg-card text-[10px] cursor-pointer" aria-label="Select option">
                         {filterOps.map(op => <option key={op.v} value={op.v}>{op.l}</option>)}
                       </select>
                       {f.op !== 'empty' && f.op !== 'notEmpty' && (
-                        <input value={f.val} onChange={e => setColFilters(p => p.map((x, j) => j === i ? { ...x, val: e.target.value } : x))} placeholder="Value..." className="h-7 px-2 rounded-md border border-border bg-card text-[10px] w-32" />
+                        <input value={f.val} onChange={e => setColFilters(p => p.map((x, j) => j === i ? { ...x, val: e.target.value } : x))} placeholder="Value..." className="h-7 px-2 rounded-md border border-border bg-card text-[10px] w-32" aria-label="Value..."/>
                       )}
                       <button onClick={() => setColFilters(p => p.filter((_, j) => j !== i))} className="p-1 rounded hover:bg-accent/50 cursor-pointer" aria-label="Close"><X className="w-3 h-3 text-muted-foreground" /></button>
                     </motion.div>
@@ -803,7 +802,7 @@ const paged     = paging.paginate(sorted);
                 <thead>
                   <tr className="bg-muted/40 border-b border-border">
                     <th className={`px-1.5 ${py} sticky left-0 z-[3] bg-muted/40 w-[44px]`}>
-                      <input type="checkbox" checked={selected.size === paginated.length && paginated.length > 0} onChange={toggleAll} className="rounded accent-primary cursor-pointer w-3.5 h-3.5" />
+                      <input type="checkbox" checked={selected.size === paginated.length && paginated.length > 0} onChange={toggleAll} className="rounded accent-primary cursor-pointer w-3.5 h-3.5" aria-label="Select row"/>
                     </th>
                     {orderedCols.l.map(c => renderHead(c, { left: pinOffsets[c.key] ?? 44 }))}
                     {orderedCols.c.map(c => renderHead(c))}
@@ -813,9 +812,9 @@ const paged     = paging.paginate(sorted);
                   {showFloatingFilters && (
                     <tr className="bg-muted/20 border-b border-border/50">
                       <th className="px-1.5 py-1 sticky left-0 z-[3] bg-muted/20" />
-                      {orderedCols.l.map(c => <th key={c.key} className="px-2 py-1 sticky z-[3] bg-muted/20 border-r border-border/30" style={{ left: pinOffsets[c.key] ?? 44 }}><input value={floatingFilters[c.key] || ''} onChange={e => setFloatingFilters(p => ({ ...p, [c.key]: e.target.value }))} placeholder="Filter..." className="w-full bg-background/80 border border-border/60 rounded-md px-2 py-1 text-[10px] outline-none focus:border-primary/50 placeholder:text-muted-foreground" /></th>)}
-                      {orderedCols.c.map(c => <th key={c.key} className="px-2 py-1"><input value={floatingFilters[c.key] || ''} onChange={e => setFloatingFilters(p => ({ ...p, [c.key]: e.target.value }))} placeholder="Filter..." className="w-full bg-background/80 border border-border/60 rounded-md px-2 py-1 text-[10px] outline-none focus:border-primary/50 placeholder:text-muted-foreground" /></th>)}
-                      {orderedCols.r.map(c => <th key={c.key} className="px-2 py-1 sticky right-0 z-[3] bg-muted/20 border-l border-border/30"><input value={floatingFilters[c.key] || ''} onChange={e => setFloatingFilters(p => ({ ...p, [c.key]: e.target.value }))} placeholder="Filter..." className="w-full bg-background/80 border border-border/60 rounded-md px-2 py-1 text-[10px] outline-none focus:border-primary/50 placeholder:text-muted-foreground" /></th>)}
+                      {orderedCols.l.map(c => <th key={c.key} className="px-2 py-1 sticky z-[3] bg-muted/20 border-r border-border/30" style={{ left: pinOffsets[c.key] ?? 44 }}><input value={floatingFilters[c.key] || ''} onChange={e => setFloatingFilters(p => ({ ...p, [c.key]: e.target.value }))} placeholder="Filter..." className="w-full bg-background/80 border border-border/60 rounded-md px-2 py-1 text-[10px] outline-none focus:border-primary/50 placeholder:text-muted-foreground" aria-label="Filter..."/></th>)}
+                      {orderedCols.c.map(c => <th key={c.key} className="px-2 py-1"><input value={floatingFilters[c.key] || ''} onChange={e => setFloatingFilters(p => ({ ...p, [c.key]: e.target.value }))} placeholder="Filter..." className="w-full bg-background/80 border border-border/60 rounded-md px-2 py-1 text-[10px] outline-none focus:border-primary/50 placeholder:text-muted-foreground" aria-label="Filter..."/></th>)}
+                      {orderedCols.r.map(c => <th key={c.key} className="px-2 py-1 sticky right-0 z-[3] bg-muted/20 border-l border-border/30"><input value={floatingFilters[c.key] || ''} onChange={e => setFloatingFilters(p => ({ ...p, [c.key]: e.target.value }))} placeholder="Filter..." className="w-full bg-background/80 border border-border/60 rounded-md px-2 py-1 text-[10px] outline-none focus:border-primary/50 placeholder:text-muted-foreground" aria-label="Filter..."/></th>)}
                       <th className="px-2 py-1 w-10" />
                     </tr>
                   )}
@@ -871,7 +870,7 @@ const paged     = paging.paginate(sorted);
               <span>Showing {Math.min(page * pageSize + 1, sorted.length)}–{Math.min((page + 1) * pageSize, sorted.length)} of {sorted.length}</span>
             </div>
             <div className="flex items-center gap-1">
-              <select value={pageSize} onChange={e => { setPageSize(+e.target.value); setPage(0); }} className="h-7 px-2 rounded-md border border-border bg-card text-[10px] cursor-pointer mr-2">
+              <select value={pageSize} onChange={e => { setPageSize(+e.target.value); setPage(0); }} className="h-7 px-2 rounded-md border border-border bg-card text-[10px] cursor-pointer mr-2" aria-label="Select option">
                 {[5, 10, 15, 25].map(s => <option key={s} value={s}>{s}/page</option>)}
               </select>
               <Button variant="ghost" size="icon" className="h-7 w-7" disabled={page === 0} onClick={() => setPage(0)}><ChevronsLeft className="w-3 h-3" /></Button>
