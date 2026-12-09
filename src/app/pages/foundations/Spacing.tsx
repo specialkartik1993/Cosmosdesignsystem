@@ -107,8 +107,8 @@ export function Spacing() {
                 <div className="col-span-12 h-8 rounded-lg bg-blue-500/20 border border-blue-500/30 flex items-center justify-center text-[11px] font-mono text-blue-600 dark:text-blue-400">12</div>
               </div>
               <div className="grid grid-cols-12 gap-2">
-                <div className="col-span-6 h-8 rounded-lg bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center text-[11px] font-mono text-emerald-600 dark:text-emerald-400">6</div>
-                <div className="col-span-6 h-8 rounded-lg bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center text-[11px] font-mono text-emerald-600 dark:text-emerald-400">6</div>
+                <div className="col-span-6 h-8 rounded-lg bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center text-[11px] font-mono text-emerald-700 dark:text-emerald-400">6</div>
+                <div className="col-span-6 h-8 rounded-lg bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center text-[11px] font-mono text-emerald-700 dark:text-emerald-400">6</div>
               </div>
               <div className="grid grid-cols-12 gap-2">
                 <div className="col-span-4 h-8 rounded-lg bg-purple-500/20 border border-purple-500/30 flex items-center justify-center text-[11px] font-mono text-purple-600 dark:text-purple-400">4</div>

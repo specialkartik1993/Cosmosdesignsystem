@@ -28,7 +28,7 @@ const ICON_MAP = {
 };
 
 const COLOR_MAP = {
-  success: { bg: 'bg-emerald-500/10', text: 'text-emerald-600 dark:text-emerald-400', border: 'border-emerald-500/20', icon: 'text-emerald-500' },
+  success: { bg: 'bg-emerald-500/10', text: 'text-emerald-700 dark:text-emerald-400', border: 'border-emerald-500/20', icon: 'text-emerald-500' },
   error: { bg: 'bg-red-500/10', text: 'text-red-600 dark:text-red-400', border: 'border-red-500/20', icon: 'text-red-500' },
   warning: { bg: 'bg-amber-500/10', text: 'text-amber-600 dark:text-amber-400', border: 'border-amber-500/20', icon: 'text-amber-500' },
   info: { bg: 'bg-blue-500/10', text: 'text-blue-600 dark:text-blue-400', border: 'border-blue-500/20', icon: 'text-blue-500' },
@@ -126,7 +126,7 @@ function WithActions() {
     <Showcase title="With Actions" description="Notifications with dismiss buttons and action callbacks like Undo, Retry, or Save." delay={0.08} code={`<div className="...">
   <Icon /> <div><h4>Title</h4><p>Message</p></div>
   <button>Undo</button>
-  <button onClick={dismiss}><X /></button>
+  <button onClick={dismiss} aria-label="Close"><X /></button>
 </div>`}>
       <div className="space-y-3 max-w-lg">
         <AnimatePresence>
@@ -159,8 +159,7 @@ function WithActions() {
                 </div>
                 <button
                   onClick={() => setDismissed(prev => [...prev, n.id])}
-                  className="w-6 h-6 rounded-full flex items-center justify-center hover:bg-foreground/10 transition-colors cursor-pointer flex-shrink-0"
-                >
+                  className="w-6 h-6 rounded-full flex items-center justify-center hover:bg-foreground/10 transition-colors cursor-pointer flex-shrink-0" aria-label="Close">
                   <X className="w-3.5 h-3.5 text-muted-foreground" />
                 </button>
               </motion.div>
@@ -202,7 +201,7 @@ function ToastStack() {
 }`}>
       <div>
         <div className="flex flex-wrap gap-2 mb-4">
-          <Button size="sm" variant="outline" onClick={() => addToast('success')} className="text-emerald-600 dark:text-emerald-400 border-emerald-500/20 hover:bg-emerald-500/10">
+          <Button size="sm" variant="outline" onClick={() => addToast('success')} className="text-emerald-700 dark:text-emerald-400 border-emerald-500/20 hover:bg-emerald-500/10">
             <CheckCircle2 className="w-3.5 h-3.5 mr-1.5" /> Success
           </Button>
           <Button size="sm" variant="outline" onClick={() => addToast('error')} className="text-red-600 dark:text-red-400 border-red-500/20 hover:bg-red-500/10">
@@ -237,8 +236,7 @@ function ToastStack() {
                     </div>
                     <button
                       onClick={() => setToasts(prev => prev.filter(t => t.id !== toast.id))}
-                      className="w-5 h-5 rounded-full flex items-center justify-center hover:bg-foreground/10 transition-colors cursor-pointer"
-                    >
+                      className="w-5 h-5 rounded-full flex items-center justify-center hover:bg-foreground/10 transition-colors cursor-pointer" aria-label="Close">
                       <X className="w-3 h-3" />
                     </button>
                   </motion.div>
@@ -247,7 +245,7 @@ function ToastStack() {
             </AnimatePresence>
           </div>
           {toasts.length === 0 && (
-            <div className="absolute inset-0 flex items-center justify-center text-[13px] text-muted-foreground/50">
+            <div className="absolute inset-0 flex items-center justify-center text-[13px] text-muted-foreground">
               Click a button to trigger a toast
             </div>
           )}
@@ -303,13 +301,12 @@ function AutoDismiss() {
               <div className="flex items-start gap-3">
                 <CheckCircle2 className="w-5 h-5 text-emerald-500 mt-0.5" />
                 <div className="flex-1">
-                  <h4 className="text-[13px] text-emerald-600 dark:text-emerald-400" style={{ fontWeight: 600 }}>Auto-save complete</h4>
+                  <h4 className="text-[13px] text-emerald-700 dark:text-emerald-400" style={{ fontWeight: 600 }}>Auto-save complete</h4>
                   <p className="text-[12px] text-muted-foreground mt-0.5">Your changes have been saved automatically.</p>
                 </div>
                 <button
                   onClick={() => { setActive(false); if (intervalRef.current) clearInterval(intervalRef.current); }}
-                  className="w-5 h-5 rounded-full flex items-center justify-center hover:bg-foreground/10 transition-colors cursor-pointer"
-                >
+                  className="w-5 h-5 rounded-full flex items-center justify-center hover:bg-foreground/10 transition-colors cursor-pointer" aria-label="Close">
                   <X className="w-3 h-3" />
                 </button>
               </div>
@@ -423,12 +420,11 @@ function NotificationCenter() {
                         {!n.read && <span className="w-2 h-2 rounded-full bg-primary flex-shrink-0" />}
                       </div>
                       <p className="text-[11px] text-muted-foreground mt-0.5 line-clamp-1">{n.message}</p>
-                      <p className="text-[10px] text-muted-foreground/60 mt-1">{n.time}</p>
+                      <p className="text-[10px] text-muted-foreground mt-1">{n.time}</p>
                     </div>
                     <button
                       onClick={(e) => { e.stopPropagation(); removeNotification(n.id); }}
-                      className="w-6 h-6 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 hover:bg-foreground/10 transition-all cursor-pointer flex-shrink-0"
-                    >
+                      className="w-6 h-6 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 hover:bg-foreground/10 transition-all cursor-pointer flex-shrink-0" aria-label="Close">
                       <X className="w-3 h-3" />
                     </button>
                   </motion.div>
@@ -437,7 +433,7 @@ function NotificationCenter() {
             </AnimatePresence>
             {filtered.length === 0 && (
               <div className="py-12 text-center">
-                <BellOff className="w-6 h-6 text-muted-foreground/30 mx-auto mb-2" />
+                <BellOff className="w-6 h-6 text-muted-foreground mx-auto mb-2" />
                 <p className="text-[13px] text-muted-foreground">
                   {filter === 'unread' ? 'No unread notifications' : 'No notifications'}
                 </p>
@@ -463,7 +459,7 @@ function InlineNotification() {
   return (
     <Showcase title="Inline Notification" description="A subtle inline notification that sits within content flow, with a dismiss option." delay={0.2} code={`<div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-blue-500/10 ...">
   <Info /> <span>Tip: Use ⌘K for quick search</span>
-  <button onClick={dismiss}><X /></button>
+  <button onClick={dismiss} aria-label="Close"><X /></button>
 </div>`}>
       <div className="max-w-lg space-y-3">
         <AnimatePresence>
@@ -481,8 +477,7 @@ function InlineNotification() {
                 </p>
                 <button
                   onClick={() => setVisible(false)}
-                  className="w-5 h-5 rounded-full flex items-center justify-center hover:bg-blue-500/20 transition-colors cursor-pointer"
-                >
+                  className="w-5 h-5 rounded-full flex items-center justify-center hover:bg-blue-500/20 transition-colors cursor-pointer" aria-label="Close">
                   <X className="w-3 h-3 text-blue-500" />
                 </button>
               </div>
@@ -504,7 +499,7 @@ function BannerNotification() {
     <Showcase title="Banner Notification" description="A full-width banner notification typically used for system-wide announcements." delay={0.23} code={`<div className="w-full bg-gradient-to-r from-primary/10 via-purple-500/10 to-pink-500/10 ...">
   <Sparkles /> <span>Cosmos v1.1 is here!</span>
   <button>Learn more</button>
-  <button onClick={dismiss}><X /></button>
+  <button onClick={dismiss} aria-label="Close"><X /></button>
 </div>`}>
       <AnimatePresence>
         {visible && (
@@ -525,8 +520,7 @@ function BannerNotification() {
               </button>
               <button
                 onClick={() => setVisible(false)}
-                className="w-6 h-6 rounded-full flex items-center justify-center hover:bg-foreground/10 transition-colors cursor-pointer flex-shrink-0"
-              >
+                className="w-6 h-6 rounded-full flex items-center justify-center hover:bg-foreground/10 transition-colors cursor-pointer flex-shrink-0" aria-label="Close">
                 <X className="w-3.5 h-3.5 text-muted-foreground" />
               </button>
             </div>

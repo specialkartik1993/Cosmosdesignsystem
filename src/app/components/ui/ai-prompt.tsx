@@ -120,7 +120,7 @@ export function PromptInput({
               <span key={i} className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-muted text-[10px]" style={{ fontWeight: 500 }}>
                 <Paperclip className="w-3 h-3" />
                 {att.name}
-                <button onClick={() => removeAttachment(i)} className="p-0.5 rounded hover:bg-accent cursor-pointer">
+                <button onClick={() => removeAttachment(i)} className="p-0.5 rounded hover:bg-accent cursor-pointer" aria-label="Close">
                   <X className="w-2.5 h-2.5" />
                 </button>
               </span>
@@ -142,7 +142,7 @@ export function PromptInput({
           placeholder={placeholder}
           disabled={disabled}
           rows={1}
-          className="w-full px-4 py-3 bg-transparent resize-none outline-none text-[14px] placeholder:text-muted-foreground/50 min-h-[44px] max-h-[160px]"
+          className="w-full px-4 py-3 bg-transparent resize-none outline-none text-[14px] placeholder:text-muted-foreground min-h-[44px] max-h-[160px]"
         />
 
         {/* Bottom bar */}

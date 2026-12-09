@@ -524,8 +524,7 @@ export default function App() {
                 <code className="flex-1 text-[13px] text-emerald-400 font-mono">{pm.cmd}</code>
                 <button
                   onClick={() => navigator.clipboard.writeText(pm.cmd)}
-                  className="opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
-                >
+                  className="opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer" aria-label="Copy code">
                   <Copy className="w-3.5 h-3.5 text-muted-foreground hover:text-foreground" />
                 </button>
               </div>
@@ -723,7 +722,7 @@ import { useTheme } from '@cosmos-ds/react/hooks';`}
                 value={catalogSearch}
                 onChange={e => setCatalogSearch(e.target.value)}
                 placeholder="Filter components..."
-                className="w-full pl-9 pr-3 py-2 rounded-lg bg-muted/50 border border-border text-[13px] placeholder:text-muted-foreground/50 focus:outline-none focus:ring-1 focus:ring-primary/50"
+                className="w-full pl-9 pr-3 py-2 rounded-lg bg-muted/50 border border-border text-[13px] placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary/50"
               />
             </div>
           </div>
@@ -859,7 +858,7 @@ export default defineConfig({
                 <div key={item.label} className="p-4 rounded-xl bg-card border border-border text-center">
                   <p className={`text-[20px] font-mono ${item.color}`} style={{ fontWeight: 700 }}>{item.size}</p>
                   <p className="text-[13px] text-muted-foreground mt-1" style={{ fontWeight: 500 }}>{item.label}</p>
-                  <p className="text-[11px] text-muted-foreground/60">{item.note}</p>
+                  <p className="text-[11px] text-muted-foreground">{item.note}</p>
                 </div>
               ))}
             </div>
@@ -1016,7 +1015,7 @@ import type {
                 <div key={pkg.label} className="p-4 rounded-xl bg-card border border-border">
                   <div className="flex items-center justify-between mb-2">
                     <code className="text-[12px] font-mono text-foreground" style={{ fontWeight: 600 }}>{pkg.label}</code>
-                    <span className="text-[11px] text-muted-foreground/60">{pkg.note}</span>
+                    <span className="text-[11px] text-muted-foreground">{pkg.note}</span>
                   </div>
                   <div className="flex items-center gap-4">
                     <div>

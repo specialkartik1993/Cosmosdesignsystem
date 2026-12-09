@@ -140,14 +140,12 @@ export function ChatBubble({ message, avatar, showActions = true, onCopy, onFeed
               <>
                 <button
                   onClick={() => onFeedback(message.id, "up")}
-                  className={cn("p-1 rounded hover:bg-accent/50 cursor-pointer", message.feedback === "up" && "text-emerald-500")}
-                >
+                  className={cn("p-1 rounded hover:bg-accent/50 cursor-pointer", message.feedback === "up" && "text-emerald-500")} aria-label="Thumbs up">
                   <ThumbsUp className="w-3 h-3" />
                 </button>
                 <button
                   onClick={() => onFeedback(message.id, "down")}
-                  className={cn("p-1 rounded hover:bg-accent/50 cursor-pointer", message.feedback === "down" && "text-red-500")}
-                >
+                  className={cn("p-1 rounded hover:bg-accent/50 cursor-pointer", message.feedback === "down" && "text-red-500")} aria-label="Thumbs down">
                   <ThumbsDown className="w-3 h-3" />
                 </button>
               </>
@@ -234,7 +232,7 @@ export function ChatInput({
         placeholder={placeholder}
         disabled={disabled}
         rows={1}
-        className="flex-1 bg-transparent resize-none outline-none text-[13px] placeholder:text-muted-foreground/50 min-h-[24px] max-h-[120px]"
+        className="flex-1 bg-transparent resize-none outline-none text-[13px] placeholder:text-muted-foreground min-h-[24px] max-h-[120px]"
       />
       {showVoice && !value && (
         <button className="p-2 rounded-lg hover:bg-accent/50 text-muted-foreground cursor-pointer flex-shrink-0">

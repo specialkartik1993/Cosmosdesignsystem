@@ -421,7 +421,7 @@ function TrustedByMarquee() {
           className="flex items-center gap-12 w-max"
         >
           {doubled.map((name, i) => (
-            <div key={`${name}-${i}`} className="flex items-center gap-2.5 text-muted-foreground/40 hover:text-muted-foreground/70 transition-colors flex-shrink-0">
+            <div key={`${name}-${i}`} className="flex items-center gap-2.5 text-muted-foreground hover:text-muted-foreground transition-colors flex-shrink-0">
               <CosmosLogoMark size={14} className="opacity-40" />
               <span className="text-[15px] tracking-tight whitespace-nowrap" style={{ fontWeight: 600 }}>{name}</span>
             </div>
@@ -556,7 +556,7 @@ function AtomicRevealInner() {
                     </div>
                     <span className="text-[13px] text-muted-foreground">{level.desc}</span>
                   </div>
-                  <ArrowUpRight className="w-5 h-5 text-muted-foreground/30 group-hover:text-primary group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                  <ArrowUpRight className="w-5 h-5 text-muted-foreground group-hover:text-primary group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
                 </div>
                 <div className="flex flex-wrap gap-1.5">
                   {level.items.map((item, j) => (
@@ -636,7 +636,7 @@ function LivePreviewInner() {
           </p>
           <div className="flex gap-2">
             <span className="px-2 py-0.5 rounded-full text-[10px] bg-primary/10 text-primary" style={{ fontWeight: 500 }}>Design</span>
-            <span className="px-2 py-0.5 rounded-full text-[10px] bg-emerald-500/10 text-emerald-600 dark:text-emerald-400" style={{ fontWeight: 500 }}>Tokens</span>
+            <span className="px-2 py-0.5 rounded-full text-[10px] bg-emerald-500/10 text-emerald-700 dark:text-emerald-400" style={{ fontWeight: 500 }}>Tokens</span>
           </div>
         </motion.div>
 
@@ -821,7 +821,7 @@ function RoadmapRevealInner() {
                 <span className="text-[11px] text-muted-foreground font-mono">{item.date}</span>
                 <span className={`px-2 py-0.5 rounded-full text-[10px] ${
                   item.status === 'released'
-                    ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400'
+                    ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400'
                     : item.status === 'upcoming'
                     ? 'bg-primary/10 text-primary'
                     : 'bg-muted text-muted-foreground'

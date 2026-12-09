@@ -220,7 +220,7 @@ export function StatusIndicatorPage() {
         <div className="space-y-4">
           {/* Service status badges */}
           <div className="flex flex-wrap gap-2">
-            <Badge variant="outline" className="bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20">
+            <Badge variant="outline" className="bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/20">
               <CheckCircle2 className="w-3 h-3 mr-1" /> Operational
             </Badge>
             <Badge variant="outline" className="bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20">

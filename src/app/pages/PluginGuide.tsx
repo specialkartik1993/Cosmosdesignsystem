@@ -164,7 +164,7 @@ function TableOfContents() {
               href={`#${s.id}`}
               className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-[12px] text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-all group"
             >
-              <span className="text-[10px] text-muted-foreground/50 font-mono w-5" style={{ fontWeight: 600 }}>
+              <span className="text-[10px] text-muted-foreground font-mono w-5" style={{ fontWeight: 600 }}>
                 {String(i + 1).padStart(2, '0')}
               </span>
               <Icon className="w-3.5 h-3.5 group-hover:text-primary transition-colors flex-shrink-0" />
@@ -1255,13 +1255,13 @@ mkdir -p src/components src/hooks src/styles dist`}
                   {item.type === 'folder' ? (
                     <FolderOpen className="w-3 h-3 text-amber-500/70 flex-shrink-0" />
                   ) : (
-                    <FileText className="w-3 h-3 text-muted-foreground/50 flex-shrink-0" />
+                    <FileText className="w-3 h-3 text-muted-foreground flex-shrink-0" />
                   )}
                   <span className={item.type === 'folder' ? '' : 'text-muted-foreground'} style={{ fontWeight: item.type === 'folder' ? 600 : 400 }}>
                     {item.name}
                   </span>
                   {item.desc && (
-                    <span className="text-[9px] text-muted-foreground/50 ml-2">
+                    <span className="text-[9px] text-muted-foreground ml-2">
                       {item.desc}
                     </span>
                   )}
@@ -1483,7 +1483,7 @@ mkdir -p src/components src/hooks src/styles dist`}
               <div className="space-y-1.5">
                 {group.tests.map(test => (
                   <div key={test} className="flex items-center gap-2 text-[11px]">
-                    <CircleDot className="w-3 h-3 text-muted-foreground/50 flex-shrink-0" />
+                    <CircleDot className="w-3 h-3 text-muted-foreground flex-shrink-0" />
                     <span className="text-muted-foreground">{test}</span>
                   </div>
                 ))}
@@ -1548,7 +1548,7 @@ mkdir -p src/components src/hooks src/styles dist`}
                       <div className="px-5 pb-4 border-t border-border/50 pt-3 space-y-2">
                         {phase.items.map((item, ii) => (
                           <div key={ii} className="flex items-start gap-3 text-[12px]">
-                            <CircleDot className={`w-3.5 h-3.5 flex-shrink-0 mt-0.5 ${item.critical ? 'text-primary' : 'text-muted-foreground/40'}`} />
+                            <CircleDot className={`w-3.5 h-3.5 flex-shrink-0 mt-0.5 ${item.critical ? 'text-primary' : 'text-muted-foreground'}`} />
                             <span className="text-foreground/80">{item.task}</span>
                             {item.critical && (
                               <span className="px-1.5 py-0.5 rounded text-[9px] bg-red-500/10 text-red-500 flex-shrink-0" style={{ fontWeight: 600 }}>required</span>

@@ -48,7 +48,7 @@ export function TooltipPage() {
       <Showcase title="Tooltip on Icons" delay={0.15} code={`<TooltipProvider>
   <Tooltip>
     <TooltipTrigger asChild>
-      <button className="p-2.5 rounded-lg hover:bg-accent">
+      <button className="p-2.5 rounded-lg hover:bg-accent" aria-label="Copy code">
         <Copy className="w-4 h-4" />
       </button>
     </TooltipTrigger>

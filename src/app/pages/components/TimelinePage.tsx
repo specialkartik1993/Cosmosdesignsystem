@@ -338,7 +338,7 @@ export function TimelinePage() {
                       <p className="text-[12px] text-muted-foreground font-mono truncate">{event.desc}</p>
                       <div className="flex items-center gap-2 mt-0.5">
                         <span className="text-[11px] text-muted-foreground">{event.user}</span>
-                        <span className="text-[11px] text-muted-foreground/50">&middot;</span>
+                        <span className="text-[11px] text-muted-foreground">&middot;</span>
                         <span className="text-[11px] text-muted-foreground">{event.time}</span>
                       </div>
                     </button>

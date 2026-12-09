@@ -142,7 +142,7 @@ function CopilotPanel() {
                   <span className="text-[12px]" style={{ fontWeight: 600 }}>Copilot</span>
                   <div className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
                 </div>
-                <button onClick={() => setIsOpen(false)} className="p-1 rounded hover:bg-accent/50 transition-colors cursor-pointer">
+                <button onClick={() => setIsOpen(false)} className="p-1 rounded hover:bg-accent/50 transition-colors cursor-pointer" aria-label="Close">
                   <X className="w-3.5 h-3.5 text-muted-foreground" />
                 </button>
               </div>
@@ -260,7 +260,7 @@ function CopilotPanel() {
                     <div className="mt-3 p-2.5 rounded-lg bg-emerald-500/5 border border-emerald-500/20">
                       <div className="flex items-center gap-2">
                         <CheckCircle2 className="w-4 h-4 text-emerald-500" />
-                        <span className="text-[12px] text-emerald-600 dark:text-emerald-400" style={{ fontWeight: 600 }}>3/4 checks passed</span>
+                        <span className="text-[12px] text-emerald-700 dark:text-emerald-400" style={{ fontWeight: 600 }}>3/4 checks passed</span>
                       </div>
                     </div>
                   </div>
@@ -272,7 +272,7 @@ function CopilotPanel() {
                 <div className="flex items-center gap-2 bg-muted/30 rounded-lg px-3 py-2">
                   <input
                     placeholder="Ask copilot..."
-                    className="flex-1 bg-transparent text-[12px] outline-none placeholder:text-muted-foreground/50"
+                    className="flex-1 bg-transparent text-[12px] outline-none placeholder:text-muted-foreground"
                   />
                   <button className="p-1 rounded hover:bg-accent/50 transition-colors cursor-pointer">
                     <ArrowRight className="w-3.5 h-3.5 text-muted-foreground" />
@@ -383,7 +383,7 @@ function AICommandBar() {
             value={query}
             onChange={e => setQuery(e.target.value)}
             placeholder="Ask AI to help with..."
-            className="flex-1 bg-transparent text-[13px] outline-none placeholder:text-muted-foreground/50"
+            className="flex-1 bg-transparent text-[13px] outline-none placeholder:text-muted-foreground"
           />
           <kbd className="text-[10px] text-muted-foreground border border-border rounded px-1.5 py-0.5">⌘K</kbd>
         </div>

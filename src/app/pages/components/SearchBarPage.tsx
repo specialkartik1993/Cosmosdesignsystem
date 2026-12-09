@@ -145,7 +145,7 @@ function SearchWithSuggestions() {
             className="pl-10 pr-20 h-10"
           />
           <div className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-1.5">
-            <span className="text-[10px] text-muted-foreground/50 border border-border rounded px-1.5 py-0.5">
+            <span className="text-[10px] text-muted-foreground border border-border rounded px-1.5 py-0.5">
               <Command className="w-2.5 h-2.5 inline" />K
             </span>
           </div>
@@ -184,7 +184,7 @@ function SearchWithSuggestions() {
                 </div>
               ) : query.trim() && filtered.length === 0 ? (
                 <div className="py-6 text-center">
-                  <Search className="w-5 h-5 text-muted-foreground/40 mx-auto mb-2" />
+                  <Search className="w-5 h-5 text-muted-foreground mx-auto mb-2" />
                   <p className="text-[13px] text-muted-foreground">No results for "{query}"</p>
                 </div>
               ) : (
@@ -337,16 +337,14 @@ function ExpandableSearch() {
               />
               <button
                 onClick={() => setExpanded(false)}
-                className="w-5 h-5 rounded-full bg-muted flex items-center justify-center hover:bg-foreground/10 transition-colors cursor-pointer flex-shrink-0"
-              >
+                className="w-5 h-5 rounded-full bg-muted flex items-center justify-center hover:bg-foreground/10 transition-colors cursor-pointer flex-shrink-0" aria-label="Close">
                 <X className="w-3 h-3" />
               </button>
             </motion.div>
           ) : (
             <button
               onClick={() => setExpanded(true)}
-              className="w-10 h-10 flex items-center justify-center hover:bg-accent/50 transition-colors cursor-pointer"
-            >
+              className="w-10 h-10 flex items-center justify-center hover:bg-accent/50 transition-colors cursor-pointer" aria-label="Search">
               <Search className="w-4 h-4 text-muted-foreground" />
             </button>
           )}
@@ -373,7 +371,7 @@ function CommandStyleSearch() {
         <div className="rounded-xl border border-border bg-card shadow-lg overflow-hidden">
           <div className="flex items-center gap-2 px-4 py-3 border-b border-border">
             <Search className="w-4 h-4 text-muted-foreground" />
-            <span className="flex-1 text-[14px] text-muted-foreground/60">Type a command or search...</span>
+            <span className="flex-1 text-[14px] text-muted-foreground">Type a command or search...</span>
             <span className="text-[10px] text-muted-foreground border border-border rounded px-1.5 py-0.5">ESC</span>
           </div>
           <div className="py-2 max-h-[260px] overflow-y-auto">
@@ -614,8 +612,7 @@ function ComposedSearch() {
               {query && (
                 <button
                   onClick={() => setQuery('')}
-                  className="w-5 h-5 rounded-full bg-muted flex items-center justify-center hover:bg-foreground/10 transition-colors cursor-pointer"
-                >
+                  className="w-5 h-5 rounded-full bg-muted flex items-center justify-center hover:bg-foreground/10 transition-colors cursor-pointer" aria-label="Close">
                   <X className="w-3 h-3" />
                 </button>
               )}
@@ -658,9 +655,9 @@ function ComposedSearch() {
                 </div>
               ) : (
                 <div className="py-8 text-center">
-                  <Search className="w-5 h-5 text-muted-foreground/40 mx-auto mb-2" />
+                  <Search className="w-5 h-5 text-muted-foreground mx-auto mb-2" />
                   <p className="text-[13px] text-muted-foreground">No results for "{query}"</p>
-                  <p className="text-[11px] text-muted-foreground/60 mt-1">Try a different search term</p>
+                  <p className="text-[11px] text-muted-foreground mt-1">Try a different search term</p>
                 </div>
               )}
               <div className="border-t border-border px-4 py-2 bg-muted/30 flex items-center justify-between">

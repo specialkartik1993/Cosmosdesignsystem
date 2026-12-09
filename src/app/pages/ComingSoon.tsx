@@ -188,7 +188,7 @@ export function ComingSoon() {
           className="flex items-center justify-center gap-1.5 text-[12px] text-muted-foreground mb-6"
         >
           <span>{meta.category}</span>
-          <span className="text-muted-foreground/40">/</span>
+          <span className="text-muted-foreground">/</span>
           <span className="text-foreground" style={{ fontWeight: 600 }}>{meta.title}</span>
         </motion.div>
 
@@ -328,9 +328,9 @@ export function ComingSoon() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.65 }}
-          className="mt-8 text-[11px] text-muted-foreground/50 flex items-center justify-center gap-1.5"
+          className="mt-8 text-[11px] text-muted-foreground flex items-center justify-center gap-1.5"
         >
-          <CosmosLogoMark size={12} className="text-muted-foreground/40" />
+          <CosmosLogoMark size={12} className="text-muted-foreground" />
           Star the repo to get notified when this ships
         </motion.p>
       </motion.div>

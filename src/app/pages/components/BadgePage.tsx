@@ -40,7 +40,7 @@ export function BadgePage() {
         </div>
       </Showcase>
 
-      <Showcase title="Status Badges" description="Semantic color coding for different states with dot indicators." delay={0.11} code={`<span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[12px] bg-emerald-500/10 text-emerald-600 border border-emerald-500/20">
+      <Showcase title="Status Badges" description="Semantic color coding for different states with dot indicators." delay={0.11} code={`<span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[12px] bg-emerald-500/10 text-emerald-700 border border-emerald-500/20">
   <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" /> Active
 </span>`}>
         <div className="flex flex-wrap gap-3">
@@ -187,11 +187,11 @@ export function BadgePage() {
       </Showcase>
 
       <Showcase title="Version & Priority Badges" delay={0.26} code={`<span className="px-2 py-0.5 rounded text-[11px] font-mono bg-primary/10 text-primary">v1.1.0</span>
-<span className="px-2 py-0.5 rounded text-[11px] bg-emerald-500/10 text-emerald-600">Stable</span>
+<span className="px-2 py-0.5 rounded text-[11px] bg-emerald-500/10 text-emerald-700">Stable</span>
 <span className="px-2 py-0.5 rounded text-[11px] bg-amber-500/10 text-amber-600">Beta</span>`}>
         <div className="flex flex-wrap gap-3">
           <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-mono bg-primary/10 text-primary font-semibold">v1.1.0</span>
-          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] bg-emerald-500/10 text-emerald-600 font-semibold">Stable</span>
+          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] bg-emerald-500/10 text-emerald-700 font-semibold">Stable</span>
           <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] bg-amber-500/10 text-amber-600 font-semibold">Beta</span>
           <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] bg-red-500/10 text-red-600 font-semibold">Deprecated</span>
           <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] bg-purple-500/10 text-purple-600 font-semibold">Experimental</span>

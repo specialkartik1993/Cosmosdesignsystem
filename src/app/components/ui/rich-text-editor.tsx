@@ -143,7 +143,7 @@ export function RichTextEditorContent({
       className={cn(
         "px-4 py-3 text-[14px] leading-relaxed outline-none focus:ring-0",
         "prose prose-sm dark:prose-invert max-w-none",
-        "[&:empty]:before:content-[attr(data-placeholder)] [&:empty]:before:text-muted-foreground/50",
+        "[&:empty]:before:content-[attr(data-placeholder)] [&:empty]:before:text-muted-foreground",
         readOnly && "cursor-default",
         className
       )}

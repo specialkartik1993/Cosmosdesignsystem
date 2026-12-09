@@ -283,8 +283,8 @@ const {
                   <button className="p-1.5 rounded-md hover:bg-accent/50 text-muted-foreground cursor-pointer"><Smile className="w-3.5 h-3.5" /></button>
                   <button className="p-1.5 rounded-md hover:bg-accent/50 text-muted-foreground cursor-pointer"><Paperclip className="w-3.5 h-3.5" /></button>
                   <div className="w-px h-4 bg-border mx-1" />
-                  <button className="p-1.5 rounded-md hover:bg-accent/50 text-muted-foreground cursor-pointer"><Bold className="w-3.5 h-3.5" /></button>
-                  <button className="p-1.5 rounded-md hover:bg-accent/50 text-muted-foreground cursor-pointer"><Italic className="w-3.5 h-3.5" /></button>
+                  <button className="p-1.5 rounded-md hover:bg-accent/50 text-muted-foreground cursor-pointer" aria-label="Bold"><Bold className="w-3.5 h-3.5" /></button>
+                  <button className="p-1.5 rounded-md hover:bg-accent/50 text-muted-foreground cursor-pointer" aria-label="Italic"><Italic className="w-3.5 h-3.5" /></button>
                   <button className="p-1.5 rounded-md hover:bg-accent/50 text-muted-foreground cursor-pointer"><Code className="w-3.5 h-3.5" /></button>
                 </div>
                 <Button size="sm" className="h-7 gap-1.5 text-[11px]"><Send className="w-3 h-3" />Send</Button>
@@ -314,8 +314,8 @@ const {
               <div className="flex items-center justify-between px-3 py-2 border-t border-border bg-muted/10 text-[10px] text-muted-foreground">
                 <span>Last edited 2 min ago</span>
                 <div className="flex items-center gap-1">
-                  <button className="p-1 rounded hover:bg-accent/50 cursor-pointer"><Copy className="w-3 h-3" /></button>
-                  <button className="p-1 rounded hover:bg-accent/50 cursor-pointer"><MoreHorizontal className="w-3 h-3" /></button>
+                  <button className="p-1 rounded hover:bg-accent/50 cursor-pointer" aria-label="Copy code"><Copy className="w-3 h-3" /></button>
+                  <button className="p-1 rounded hover:bg-accent/50 cursor-pointer" aria-label="More options"><MoreHorizontal className="w-3 h-3" /></button>
                 </div>
               </div>
             </div>

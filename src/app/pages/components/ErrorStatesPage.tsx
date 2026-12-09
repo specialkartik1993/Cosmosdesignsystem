@@ -198,7 +198,7 @@ export function ErrorStatesPage() {
               >
                 <CheckCircle2 className="w-5 h-5 text-emerald-500 flex-shrink-0" />
                 <div>
-                  <p className="text-[13px] text-emerald-600 dark:text-emerald-400" style={{ fontWeight: 600 }}>
+                  <p className="text-[13px] text-emerald-700 dark:text-emerald-400" style={{ fontWeight: 600 }}>
                     Account created successfully!
                   </p>
                   <p className="text-[12px] text-emerald-500/70 mt-0.5">Resetting form in a moment...</p>
@@ -351,7 +351,7 @@ export function ErrorStatesPage() {
                   <p className={`text-[11px] ${strengthColors[passwordStrength]} transition-colors`} style={{ fontWeight: 500 }}>
                     {strengthLabels[passwordStrength]}
                     {passwordStrength > 0 && passwordStrength < 4 && (
-                      <span className="text-muted-foreground/60 ml-1">
+                      <span className="text-muted-foreground ml-1">
                         {passwordStrength === 1 && '— Add uppercase, numbers & symbols'}
                         {passwordStrength === 2 && '— Add an uppercase letter'}
                         {passwordStrength === 3 && '— Add numbers & symbols for max strength'}
@@ -484,7 +484,7 @@ useEffect(() => {
           <p className="font-semibold">{error.title}</p>
           <p className="text-muted-foreground">{error.message}</p>
         </div>
-        <button onClick={() => dismiss(error.id)}>
+        <button onClick={() => dismiss(error.id)} aria-label="Close">
           <X className="w-4 h-4" />
         </button>
       </div>
@@ -529,8 +529,7 @@ useEffect(() => {
                     </div>
                     <button
                       onClick={() => setVisibleErrors(p => p.filter(e => e.id !== error.id))}
-                      className="text-muted-foreground hover:text-foreground transition-colors cursor-pointer p-1 rounded-md hover:bg-accent/50"
-                    >
+                      className="text-muted-foreground hover:text-foreground transition-colors cursor-pointer p-1 rounded-md hover:bg-accent/50" aria-label="Close">
                       <X className="w-3.5 h-3.5" />
                     </button>
                   </div>
@@ -700,9 +699,9 @@ useEffect(() => {
                     >
                       <CheckCircle2 className="w-7 h-7 text-emerald-500" />
                     </motion.div>
-                    <h3 className="text-[16px] mb-1 text-emerald-600 dark:text-emerald-400" style={{ fontWeight: 700 }}>Connected!</h3>
+                    <h3 className="text-[16px] mb-1 text-emerald-700 dark:text-emerald-400" style={{ fontWeight: 700 }}>Connected!</h3>
                     <p className="text-[13px] text-muted-foreground mb-1">Connection restored successfully</p>
-                    <p className="text-[11px] text-muted-foreground/60 mb-5">All services are operational</p>
+                    <p className="text-[11px] text-muted-foreground mb-5">All services are operational</p>
                     <Button variant="outline" size="sm" onClick={resetRetryDemo}>
                       <RotateCcw className="w-3 h-3 mr-1.5" /> Reset Demo
                     </Button>
@@ -712,7 +711,7 @@ useEffect(() => {
                     <PulsingErrorIcon className="mx-auto mb-4" />
                     <h3 className="text-[16px] mb-1" style={{ fontWeight: 700 }}>Connection Lost</h3>
                     <p className="text-[13px] text-muted-foreground mb-1">Unable to reach the server</p>
-                    <p className="text-[11px] text-muted-foreground/60 mb-5">
+                    <p className="text-[11px] text-muted-foreground mb-5">
                       {retryCount > 0
                         ? `Attempt ${retryCount} of 3. ${retryCount >= 2 ? 'Next retry will reconnect' : 'Try again'}`
                         : 'Check your internet connection and try again'}
@@ -744,7 +743,7 @@ useEffect(() => {
               </motion.div>
               <h3 className="text-[16px] mb-1" style={{ fontWeight: 700 }}>500 Server Error</h3>
               <p className="text-[13px] text-muted-foreground mb-1">Something went wrong on our end</p>
-              <p className="text-[11px] text-muted-foreground/60 mb-5">Our team has been notified and is working on a fix</p>
+              <p className="text-[11px] text-muted-foreground mb-5">Our team has been notified and is working on a fix</p>
               <div className="flex gap-2 justify-center">
                 <Button variant="outline" size="sm"><Home className="w-3.5 h-3.5 mr-1.5" /> Go Home</Button>
                 <Button variant="ghost" size="sm"><Mail className="w-3.5 h-3.5 mr-1.5" /> Contact Support</Button>
@@ -883,10 +882,10 @@ useEffect(() => {
                       <CheckCircle2 className="w-5 h-5 text-emerald-500" />
                     </motion.div>
                     <div className="flex-1 min-w-0">
-                      <h3 className="text-[14px] text-emerald-600 dark:text-emerald-400 mb-0.5" style={{ fontWeight: 600 }}>Component Recovered</h3>
+                      <h3 className="text-[14px] text-emerald-700 dark:text-emerald-400 mb-0.5" style={{ fontWeight: 600 }}>Component Recovered</h3>
                       <p className="text-[12px] text-muted-foreground mb-3">The component has been re-mounted successfully. Rendering normally.</p>
                       <div className="p-3 rounded-lg bg-emerald-500/5 border border-emerald-500/10">
-                        <div className="flex items-center gap-2 text-[11px] text-emerald-600 dark:text-emerald-400">
+                        <div className="flex items-center gap-2 text-[11px] text-emerald-700 dark:text-emerald-400">
                           <CheckCircle2 className="w-3 h-3" />
                           <span>UserList rendered 24 items</span>
                         </div>
@@ -1038,7 +1037,7 @@ function AccessDeniedCard() {
         <AnimatePresence mode="wait">
           {requested ? (
             <motion.div key="done" initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }}>
-              <Button variant="outline" size="sm" className="text-[12px] border-emerald-500/30 text-emerald-600 dark:text-emerald-400" disabled>
+              <Button variant="outline" size="sm" className="text-[12px] border-emerald-500/30 text-emerald-700 dark:text-emerald-400" disabled>
                 <CheckCircle2 className="w-3 h-3 mr-1.5" /> Request Sent
               </Button>
             </motion.div>

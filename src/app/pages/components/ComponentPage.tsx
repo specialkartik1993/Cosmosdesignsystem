@@ -206,7 +206,7 @@ export function ComponentPage({ title, description, children, badge, aiMeta }: C
             <span className="text-[13px] flex-1 text-left" style={{ fontWeight: 600 }}>
               AI Compatibility
             </span>
-            <span className="text-[11px] px-1.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 mr-2" style={{ fontWeight: 600 }}>
+            <span className="text-[11px] px-1.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 mr-2" style={{ fontWeight: 600 }}>
               {activeCount}/{Object.keys(meta).length} capabilities
             </span>
             <motion.div
@@ -243,7 +243,7 @@ export function ComponentPage({ title, description, children, badge, aiMeta }: C
                           data-ai-active={active}
                         >
                           <div className={`w-7 h-7 rounded-md flex items-center justify-center flex-shrink-0 ${
-                            active ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400' : 'bg-muted text-muted-foreground'
+                            active ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400' : 'bg-muted text-muted-foreground'
                           }`}>
                             <Icon className="w-3.5 h-3.5" />
                           </div>

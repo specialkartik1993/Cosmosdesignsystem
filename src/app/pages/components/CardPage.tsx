@@ -126,7 +126,7 @@ export function CardPage() {
             </motion.button>
             <button className="flex items-center gap-1.5 text-[13px] text-muted-foreground hover:text-foreground transition-colors cursor-pointer"><MessageSquare className="w-4 h-4" /> 8</button>
             <button className="flex items-center gap-1.5 text-[13px] text-muted-foreground hover:text-foreground transition-colors cursor-pointer"><Share2 className="w-4 h-4" /> Share</button>
-            <button className="ml-auto text-muted-foreground hover:text-foreground transition-colors cursor-pointer"><MoreHorizontal className="w-4 h-4" /></button>
+            <button className="ml-auto text-muted-foreground hover:text-foreground transition-colors cursor-pointer" aria-label="More options"><MoreHorizontal className="w-4 h-4" /></button>
           </CardFooter>
         </Card>
       </Showcase>

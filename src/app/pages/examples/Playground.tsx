@@ -525,7 +525,7 @@ export function Playground() {
               <h1 className="text-[clamp(1.5rem,3vw,2rem)] tracking-tight" style={{ fontWeight: 700 }}>
                 Component Playground
               </h1>
-              <span className="px-2 py-0.5 rounded-full text-[10px] bg-emerald-500/10 text-emerald-600 dark:text-emerald-400" style={{ fontWeight: 600 }}>
+              <span className="px-2 py-0.5 rounded-full text-[10px] bg-emerald-500/10 text-emerald-700 dark:text-emerald-400" style={{ fontWeight: 600 }}>
                 Interactive
               </span>
             </div>

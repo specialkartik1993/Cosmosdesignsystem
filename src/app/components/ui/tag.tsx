@@ -41,7 +41,7 @@ export interface TagProps extends Omit<React.HTMLAttributes<HTMLSpanElement>, "c
 const TAG_COLORS: Record<TagColor, { bg: string; text: string; border: string; dot: string; solid: string }> = {
   default: { bg: "bg-primary/10", text: "text-primary", border: "border-primary/20", dot: "bg-primary", solid: "bg-primary text-primary-foreground" },
   blue:    { bg: "bg-blue-500/10", text: "text-blue-600 dark:text-blue-400", border: "border-blue-500/20", dot: "bg-blue-500", solid: "bg-blue-500 text-white" },
-  emerald: { bg: "bg-emerald-500/10", text: "text-emerald-600 dark:text-emerald-400", border: "border-emerald-500/20", dot: "bg-emerald-500", solid: "bg-emerald-500 text-white" },
+  emerald: { bg: "bg-emerald-500/10", text: "text-emerald-700 dark:text-emerald-400", border: "border-emerald-500/20", dot: "bg-emerald-500", solid: "bg-emerald-500 text-white" },
   amber:   { bg: "bg-amber-500/10", text: "text-amber-600 dark:text-amber-400", border: "border-amber-500/20", dot: "bg-amber-500", solid: "bg-amber-500 text-white" },
   red:     { bg: "bg-red-500/10", text: "text-red-600 dark:text-red-400", border: "border-red-500/20", dot: "bg-red-500", solid: "bg-red-500 text-white" },
   purple:  { bg: "bg-purple-500/10", text: "text-purple-600 dark:text-purple-400", border: "border-purple-500/20", dot: "bg-purple-500", solid: "bg-purple-500 text-white" },
@@ -176,7 +176,7 @@ function TagInput({
           if (e.key === "Backspace" && !input && value.length) removeTag(value[value.length - 1]);
         }}
         placeholder={value.length === 0 ? placeholder : ""}
-        className="flex-1 min-w-[80px] bg-transparent text-[12px] outline-none placeholder:text-muted-foreground/50"
+        className="flex-1 min-w-[80px] bg-transparent text-[12px] outline-none placeholder:text-muted-foreground"
       />
     </div>
   );

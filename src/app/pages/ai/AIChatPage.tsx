@@ -117,13 +117,13 @@ function MessageBubble({ message, isStreaming = false }: { message: Message; isS
               <button onClick={handleCopy} className="p-1 rounded-md hover:bg-accent/50 transition-colors cursor-pointer">
                 {copied ? <Check className="w-3 h-3 text-emerald-500" /> : <Copy className="w-3 h-3 text-muted-foreground" />}
               </button>
-              <button className="p-1 rounded-md hover:bg-accent/50 transition-colors cursor-pointer">
+              <button className="p-1 rounded-md hover:bg-accent/50 transition-colors cursor-pointer" aria-label="Thumbs up">
                 <ThumbsUp className="w-3 h-3 text-muted-foreground hover:text-emerald-500" />
               </button>
-              <button className="p-1 rounded-md hover:bg-accent/50 transition-colors cursor-pointer">
+              <button className="p-1 rounded-md hover:bg-accent/50 transition-colors cursor-pointer" aria-label="Thumbs down">
                 <ThumbsDown className="w-3 h-3 text-muted-foreground hover:text-red-500" />
               </button>
-              <button className="p-1 rounded-md hover:bg-accent/50 transition-colors cursor-pointer">
+              <button className="p-1 rounded-md hover:bg-accent/50 transition-colors cursor-pointer" aria-label="Reset">
                 <RotateCcw className="w-3 h-3 text-muted-foreground" />
               </button>
             </div>
@@ -194,11 +194,11 @@ function ChatWindow() {
           </div>
           <div>
             <div className="text-[13px]" style={{ fontWeight: 600 }}>Cosmic AI</div>
-            <div className="text-[11px] text-emerald-500">Online</div>
+            <div className="text-[11px] text-emerald-700">Online</div>
           </div>
         </div>
         <div className="flex items-center gap-1">
-          <button className="p-2 rounded-lg hover:bg-accent/50 transition-colors cursor-pointer">
+          <button className="p-2 rounded-lg hover:bg-accent/50 transition-colors cursor-pointer" aria-label="More options">
             <MoreHorizontal className="w-4 h-4 text-muted-foreground" />
           </button>
         </div>
@@ -244,7 +244,7 @@ function ChatWindow() {
             onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); handleSend(); } }}
             placeholder="Type your message..."
             rows={1}
-            className="flex-1 bg-transparent text-[13px] outline-none resize-none placeholder:text-muted-foreground/50 min-h-[24px] max-h-[120px]"
+            className="flex-1 bg-transparent text-[13px] outline-none resize-none placeholder:text-muted-foreground min-h-[24px] max-h-[120px]"
           />
           <button className="p-1.5 rounded-lg hover:bg-accent/50 transition-colors cursor-pointer flex-shrink-0">
             <Mic className="w-4 h-4 text-muted-foreground" />

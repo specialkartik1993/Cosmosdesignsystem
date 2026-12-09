@@ -223,15 +223,15 @@ function SidebarContent({ onNavClick }: { onNavClick?: () => void }) {
                               className={({ isActive }) =>
                                 `group/item block px-2.5 py-1.5 rounded-md text-[13px] transition-all duration-200 ${
                                   isActive
-                                    ? 'text-muted-foreground/70 bg-muted/30'
-                                    : 'text-muted-foreground/50 hover:text-muted-foreground/70 hover:bg-muted/20'
+                                    ? 'text-muted-foreground bg-muted/30'
+                                    : 'text-muted-foreground hover:text-muted-foreground hover:bg-muted/20'
                                 }`
                               }
                               style={{ fontWeight: 400 }}
                             >
                               <span className="flex items-center">
                                 {item.label}
-                                <span className="ml-auto px-1.5 py-0.5 text-[9px] rounded-full bg-muted/60 text-muted-foreground/50" style={{ fontWeight: 600 }}>
+                                <span className="ml-auto px-1.5 py-0.5 text-[9px] rounded-full bg-muted/60 text-muted-foreground" style={{ fontWeight: 600 }}>
                                   SOON
                                 </span>
                               </span>
@@ -267,7 +267,7 @@ function SidebarContent({ onNavClick }: { onNavClick?: () => void }) {
                                 {'badge' in item && (item as any).badge && (
                                   <span className={`ml-2 px-1.5 py-0.5 text-[9px] rounded-full ${
                                     (item as any).badge === 'NEW'
-                                      ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400'
+                                      ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400'
                                       : 'bg-primary/10 text-primary'
                                   }`} style={{ fontWeight: 700 }}>
                                     {(item as any).badge}
@@ -399,8 +399,7 @@ export function Layout() {
                 if (window.innerWidth >= 1024) setSidebarOpen(!sidebarOpen);
                 else setMobileOpen(!mobileOpen);
               }}
-              className="p-2 rounded-lg hover:bg-accent/50 transition-colors cursor-pointer"
-            >
+              className="p-2 rounded-lg hover:bg-accent/50 transition-colors cursor-pointer" aria-label="Open menu">
               <Menu className="w-4.5 h-4.5" />
             </button>
             <AnimatePresence>
@@ -463,6 +462,7 @@ export function Layout() {
             )}
             <button
               onClick={toggleTheme}
+              aria-label={theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'}
               className="p-2 rounded-lg hover:bg-accent/50 transition-all duration-300 cursor-pointer"
             >
               <AnimatePresence mode="wait" initial={false}>

@@ -127,7 +127,7 @@ function DoDontCard({ type, title, children }: { type: 'do' | 'dont'; title: str
     <div className={`rounded-2xl border overflow-hidden ${isDo ? 'border-emerald-500/30' : 'border-red-500/30'}`}>
       <div className={`px-4 py-2 flex items-center gap-2 ${isDo ? 'bg-emerald-500/10' : 'bg-red-500/10'}`}>
         {isDo ? <CheckCircle2 className="w-4 h-4 text-emerald-500" /> : <XCircle className="w-4 h-4 text-red-500" />}
-        <span className={`text-[12px] ${isDo ? 'text-emerald-600 dark:text-emerald-400' : 'text-red-600 dark:text-red-400'}`} style={{ fontWeight: 600 }}>
+        <span className={`text-[12px] ${isDo ? 'text-emerald-700 dark:text-emerald-400' : 'text-red-600 dark:text-red-400'}`} style={{ fontWeight: 600 }}>
           {isDo ? 'DO' : "DON'T"}: {title}
         </span>
       </div>
@@ -213,7 +213,7 @@ function getPasswordStrength(pw: string) {
   if (/[^a-zA-Z0-9]/.test(pw)) score++;
   const levels = ['Very Weak', 'Weak', 'Fair', 'Strong', 'Very Strong'] as const;
   const colors = ['bg-red-500', 'bg-orange-500', 'bg-amber-500', 'bg-emerald-500', 'bg-emerald-600'];
-  const textColors = ['text-red-500', 'text-orange-500', 'text-amber-500', 'text-emerald-500', 'text-emerald-600'];
+  const textColors = ['text-red-500', 'text-orange-500', 'text-amber-500', 'text-emerald-500', 'text-emerald-700'];
   const idx = Math.min(score, 4);
   return { score: idx + 1, total: 5, label: levels[idx], color: colors[idx], textColor: textColors[idx] };
 }
@@ -419,7 +419,7 @@ export function InputPage() {
                 <div className="space-y-1.5">
                   <label className="text-[11px] text-muted-foreground" style={{ fontWeight: 500 }}>Commander Email</label>
                   <div className="relative">
-                    <Mail className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground/60" />
+                    <Mail className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground" />
                     <input className="w-full h-8 pl-8 pr-8 rounded-lg border border-emerald-500/50 bg-emerald-500/5 text-[12px] focus:outline-none" defaultValue="cmdr@cosmos.dev" readOnly />
                     <CheckCircle2 className="absolute right-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-emerald-500" />
                   </div>
@@ -861,7 +861,7 @@ export function InputPage() {
           <DoDontCard type="dont" title="Use vague or missing labels">
             <div className="space-y-1.5">
               <Input placeholder="Enter here..." />
-              <p className="text-[11px] text-muted-foreground/50">No label, unclear placeholder</p>
+              <p className="text-[11px] text-muted-foreground">No label, unclear placeholder</p>
             </div>
           </DoDontCard>
           <DoDontCard type="do" title="Show inline validation with clear messages">
@@ -893,7 +893,7 @@ export function InputPage() {
               onChange={e => { setSearchVal(e.target.value); setShowSuggestions(true); }}
               onFocus={() => setShowSuggestions(true)} onBlur={() => setTimeout(() => setShowSuggestions(false), 200)} />
             {searchVal && (
-              <button onClick={() => setSearchVal('')} className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground cursor-pointer"><X className="w-3.5 h-3.5" /></button>
+              <button onClick={() => setSearchVal('')} className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground cursor-pointer" aria-label="Close"><X className="w-3.5 h-3.5" /></button>
             )}
             <AnimatePresence>
               {showSuggestions && filteredSuggestions.length > 0 && (
@@ -927,13 +927,13 @@ export function InputPage() {
                 <motion.span key={tag} initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.8, opacity: 0 }}
                   className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-primary/10 text-primary text-[11px]" style={{ fontWeight: 500 }}>
                   {tag}
-                  <button onClick={() => setTags(tags.filter(t => t !== tag))} className="cursor-pointer hover:text-destructive"><X className="w-2.5 h-2.5" /></button>
+                  <button onClick={() => setTags(tags.filter(t => t !== tag))} className="cursor-pointer hover:text-destructive" aria-label="Close"><X className="w-2.5 h-2.5" /></button>
                 </motion.span>
               ))}
             </AnimatePresence>
             <input value={tagInput} onChange={e => setTagInput(e.target.value)}
               onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); addTag(); } }}
-              placeholder={tags.length === 0 ? 'Add a tag...' : ''} className="flex-1 min-w-[80px] bg-transparent outline-none text-[13px] placeholder:text-muted-foreground/60" />
+              placeholder={tags.length === 0 ? 'Add a tag...' : ''} className="flex-1 min-w-[80px] bg-transparent outline-none text-[13px] placeholder:text-muted-foreground" />
           </div>
           <p className="flex items-center gap-1 text-[11px] text-muted-foreground mt-1.5"><Info className="w-3 h-3" />Press Enter to add. Click × to remove.</p>
         </div>
@@ -1212,7 +1212,7 @@ export function InputPage() {
           <FormField label="Locked (Admin Only)" helperText="Contact admin to change.">
             <div className="relative">
               <Input value="alice@cosmos.dev" readOnly className="bg-muted/30 pr-10" />
-              <Lock className="absolute right-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground/50" />
+              <Lock className="absolute right-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground" />
             </div>
           </FormField>
           <FormField label="API Endpoint">

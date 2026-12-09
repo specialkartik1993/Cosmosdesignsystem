@@ -210,13 +210,13 @@ export function CalendarMonth({
       {/* Month header */}
       <div className="flex items-center justify-between mb-3">
         {showNavigation ? (
-          <button onClick={() => onMonthChange(-1)} className="p-1 rounded-lg hover:bg-accent/50 cursor-pointer">
+          <button onClick={() => onMonthChange(-1)} className="p-1 rounded-lg hover:bg-accent/50 cursor-pointer" aria-label="Previous">
             <ChevronLeft className="w-4 h-4 text-muted-foreground" />
           </button>
         ) : <div />}
         <span className="text-[13px]" style={{ fontWeight: 600 }}>{MONTHS[month]} {year}</span>
         {showNavigation ? (
-          <button onClick={() => onMonthChange(1)} className="p-1 rounded-lg hover:bg-accent/50 cursor-pointer">
+          <button onClick={() => onMonthChange(1)} className="p-1 rounded-lg hover:bg-accent/50 cursor-pointer" aria-label="Next">
             <ChevronRight className="w-4 h-4 text-muted-foreground" />
           </button>
         ) : <div />}

@@ -97,7 +97,7 @@ const cols: ColDef[] = [
 
 /* ===== STYLES ===== */
 const statusColors: Record<string, { bg: string; tx: string; dt: string }> = {
-  Active: { bg: 'bg-emerald-500/10', tx: 'text-emerald-600 dark:text-emerald-400', dt: 'bg-emerald-500' },
+  Active: { bg: 'bg-emerald-500/10', tx: 'text-emerald-700 dark:text-emerald-400', dt: 'bg-emerald-500' },
   Away: { bg: 'bg-amber-500/10', tx: 'text-amber-600 dark:text-amber-400', dt: 'bg-amber-500' },
   Inactive: { bg: 'bg-slate-500/10', tx: 'text-slate-600 dark:text-slate-400', dt: 'bg-slate-400' },
   'On Leave': { bg: 'bg-blue-500/10', tx: 'text-blue-600 dark:text-blue-400', dt: 'bg-blue-500' },
@@ -163,7 +163,7 @@ function RatingStars({ value }: { value: number }) {
   return (
     <div className="flex items-center gap-0.5">
       {[1, 2, 3, 4, 5].map(s => (
-        <Star key={s} className={`w-3 h-3 ${s <= Math.round(value) ? 'fill-amber-400 text-amber-400' : 'text-muted-foreground/30'}`} />
+        <Star key={s} className={`w-3 h-3 ${s <= Math.round(value) ? 'fill-amber-400 text-amber-400' : 'text-muted-foreground'}`} />
       ))}
       <span className="ml-1 text-[10px] text-muted-foreground tabular-nums">{value}</span>
     </div>
@@ -265,7 +265,7 @@ function DetailPanel({ row, onClose }: { row: Employee; onClose: () => void }) {
                 <p className="text-[10px] text-muted-foreground mt-0.5">{row.email} &middot; {row.phone}</p>
               </div>
             </div>
-            <button onClick={onClose} className="p-1.5 rounded-lg hover:bg-accent/50 cursor-pointer"><X className="w-4 h-4 text-muted-foreground" /></button>
+            <button onClick={onClose} className="p-1.5 rounded-lg hover:bg-accent/50 cursor-pointer" aria-label="Close"><X className="w-4 h-4 text-muted-foreground" /></button>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
             {metrics.map(x => (
@@ -508,7 +508,7 @@ export function TablePage() {
         return w(<span className={`${ts} tabular-nums ${hcl} ${hcl ? 'px-1.5 py-0.5 rounded' : ''}`} style={{ fontWeight: 600 }}>{formatSalary(row.salary)}</span>);
       }
       case 'startDate': return w(<span className={`${ts} text-muted-foreground tabular-nums`}>{formatDate(row.startDate)}</span>);
-      case 'location': return w(<span className={`${ts} flex items-center gap-1.5`}><MapPin className="w-3 h-3 text-muted-foreground/50 flex-shrink-0" />{row.location}</span>);
+      case 'location': return w(<span className={`${ts} flex items-center gap-1.5`}><MapPin className="w-3 h-3 text-muted-foreground flex-shrink-0" />{row.location}</span>);
       case 'rating': return w(<RatingStars value={row.rating} />);
       case 'projects': return w(<MiniBar value={row.projects} max={30} color="bg-primary" />);
       default: return w(<span className={ts}>{String(row[col.key])}</span>);
@@ -531,7 +531,7 @@ export function TablePage() {
             {!si?.dir && <ArrowUpDown className="w-3 h-3 opacity-0 group-hover/h:opacity-40 transition-opacity" />}
             {sx >= 0 && sorts.filter(s => s.dir).length > 1 && <span className="w-3.5 h-3.5 rounded-full bg-primary/20 text-primary text-[8px] flex items-center justify-center" style={{ fontWeight: 700 }}>{sx + 1}</span>}
           </button>
-          <button onClick={e => { e.stopPropagation(); setHeaderMenu(headerMenu === col.key ? null : col.key); }} className="p-0.5 rounded opacity-0 group-hover/h:opacity-100 hover:bg-accent/50 transition-all cursor-pointer"><MoreVertical className="w-3 h-3 text-muted-foreground" /></button>
+          <button onClick={e => { e.stopPropagation(); setHeaderMenu(headerMenu === col.key ? null : col.key); }} className="p-0.5 rounded opacity-0 group-hover/h:opacity-100 hover:bg-accent/50 transition-all cursor-pointer" aria-label="More options"><MoreVertical className="w-3 h-3 text-muted-foreground" /></button>
           <div className="absolute right-0 top-0 bottom-0 w-1 cursor-col-resize hover:bg-primary/40 transition-colors" onMouseDown={e => doResize(e, col.key)} />
           <AnimatePresence>
             {headerMenu === col.key && <HeaderMenu col={col} onClose={() => setHeaderMenu(null)} onSort={d => handleSort(col.key, d)} onPin={d => setPins(p => ({ ...p, [col.key]: d }))} onHide={() => setVisibleCols(p => { const n = new Set(p); n.delete(col.key); return n; })} pinDir={pins[col.key] || null} sortDir={si?.dir || null} />}
@@ -552,7 +552,7 @@ export function TablePage() {
           <div className="flex items-center gap-0.5">
             <input type="checkbox" checked={iS} onChange={() => toggleSelect(row.id)} className="rounded accent-primary cursor-pointer w-3.5 h-3.5" />
             <button onClick={() => toggleExpand(row.id)} className="p-0.5 rounded hover:bg-accent/50 cursor-pointer">
-              <motion.div animate={{ rotate: iE ? 90 : 0 }} transition={{ duration: 0.15 }}><ChevronRight className="w-3 h-3 text-muted-foreground/50" /></motion.div>
+              <motion.div animate={{ rotate: iE ? 90 : 0 }} transition={{ duration: 0.15 }}><ChevronRight className="w-3 h-3 text-muted-foreground" /></motion.div>
             </button>
           </div>
         </td>
@@ -560,7 +560,7 @@ export function TablePage() {
         {orderedCols.c.map(c => <td key={c.key} className={`px-3 ${py}`} style={{ width: colWidths[c.key], minWidth: colWidths[c.key] }}>{renderCell(row, c)}</td>)}
         {orderedCols.r.map(c => <td key={c.key} className={`px-3 ${py} sticky right-0 z-[1] bg-card group-hover/r:bg-muted/30 ${iS ? '!bg-primary/[0.06]' : ''} transition-colors border-l border-border/30`} style={{ width: colWidths[c.key], minWidth: colWidths[c.key] }}>{renderCell(row, c)}</td>)}
         <td className={`px-2 ${py}`}>
-          <button onClick={e => { e.preventDefault(); setCtx({ x: e.clientX, y: e.clientY, row }); }} className="p-1 rounded hover:bg-accent/50 cursor-pointer opacity-0 group-hover/r:opacity-100"><MoreVertical className="w-3.5 h-3.5 text-muted-foreground" /></button>
+          <button onClick={e => { e.preventDefault(); setCtx({ x: e.clientX, y: e.clientY, row }); }} className="p-1 rounded hover:bg-accent/50 cursor-pointer opacity-0 group-hover/r:opacity-100" aria-label="More options"><MoreVertical className="w-3.5 h-3.5 text-muted-foreground" /></button>
         </td>
       </motion.tr>,
       <AnimatePresence key={`${row.id}-det`}>{iE && <DetailPanel row={row} onClose={() => toggleExpand(row.id)} />}</AnimatePresence>,
@@ -663,7 +663,7 @@ const paged     = paging.paginate(sorted);
             <div className="relative flex-1 min-w-[180px] max-w-xs">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground" />
               <Input className="pl-8 h-8 text-[12px]" placeholder="Search all columns..." value={search} onChange={e => { setSearch(e.target.value); setPage(0); }} />
-              {search && <button onClick={() => setSearch('')} className="absolute right-2 top-1/2 -translate-y-1/2 p-0.5 rounded hover:bg-accent/50 cursor-pointer"><X className="w-3 h-3 text-muted-foreground" /></button>}
+              {search && <button onClick={() => setSearch('')} className="absolute right-2 top-1/2 -translate-y-1/2 p-0.5 rounded hover:bg-accent/50 cursor-pointer" aria-label="Close"><X className="w-3 h-3 text-muted-foreground" /></button>}
             </div>
             <Button variant="outline" size="sm" className="h-8 gap-1.5 text-[11px]" onClick={() => setShowFloatingFilters(!showFloatingFilters)}>
               <ListFilter className="w-3 h-3" />Quick Filters{showFloatingFilters && <div className="w-1.5 h-1.5 rounded-full bg-primary" />}
@@ -766,7 +766,7 @@ const paged     = paging.paginate(sorted);
                       {f.op !== 'empty' && f.op !== 'notEmpty' && (
                         <input value={f.val} onChange={e => setColFilters(p => p.map((x, j) => j === i ? { ...x, val: e.target.value } : x))} placeholder="Value..." className="h-7 px-2 rounded-md border border-border bg-card text-[10px] w-32" />
                       )}
-                      <button onClick={() => setColFilters(p => p.filter((_, j) => j !== i))} className="p-1 rounded hover:bg-accent/50 cursor-pointer"><X className="w-3 h-3 text-muted-foreground" /></button>
+                      <button onClick={() => setColFilters(p => p.filter((_, j) => j !== i))} className="p-1 rounded hover:bg-accent/50 cursor-pointer" aria-label="Close"><X className="w-3 h-3 text-muted-foreground" /></button>
                     </motion.div>
                   ))}
                   {colFilters.length === 0 && <p className="text-[11px] text-muted-foreground py-2">No filters applied. Click "Add Rule" to build a filter chain.</p>}
@@ -813,9 +813,9 @@ const paged     = paging.paginate(sorted);
                   {showFloatingFilters && (
                     <tr className="bg-muted/20 border-b border-border/50">
                       <th className="px-1.5 py-1 sticky left-0 z-[3] bg-muted/20" />
-                      {orderedCols.l.map(c => <th key={c.key} className="px-2 py-1 sticky z-[3] bg-muted/20 border-r border-border/30" style={{ left: pinOffsets[c.key] ?? 44 }}><input value={floatingFilters[c.key] || ''} onChange={e => setFloatingFilters(p => ({ ...p, [c.key]: e.target.value }))} placeholder="Filter..." className="w-full bg-background/80 border border-border/60 rounded-md px-2 py-1 text-[10px] outline-none focus:border-primary/50 placeholder:text-muted-foreground/40" /></th>)}
-                      {orderedCols.c.map(c => <th key={c.key} className="px-2 py-1"><input value={floatingFilters[c.key] || ''} onChange={e => setFloatingFilters(p => ({ ...p, [c.key]: e.target.value }))} placeholder="Filter..." className="w-full bg-background/80 border border-border/60 rounded-md px-2 py-1 text-[10px] outline-none focus:border-primary/50 placeholder:text-muted-foreground/40" /></th>)}
-                      {orderedCols.r.map(c => <th key={c.key} className="px-2 py-1 sticky right-0 z-[3] bg-muted/20 border-l border-border/30"><input value={floatingFilters[c.key] || ''} onChange={e => setFloatingFilters(p => ({ ...p, [c.key]: e.target.value }))} placeholder="Filter..." className="w-full bg-background/80 border border-border/60 rounded-md px-2 py-1 text-[10px] outline-none focus:border-primary/50 placeholder:text-muted-foreground/40" /></th>)}
+                      {orderedCols.l.map(c => <th key={c.key} className="px-2 py-1 sticky z-[3] bg-muted/20 border-r border-border/30" style={{ left: pinOffsets[c.key] ?? 44 }}><input value={floatingFilters[c.key] || ''} onChange={e => setFloatingFilters(p => ({ ...p, [c.key]: e.target.value }))} placeholder="Filter..." className="w-full bg-background/80 border border-border/60 rounded-md px-2 py-1 text-[10px] outline-none focus:border-primary/50 placeholder:text-muted-foreground" /></th>)}
+                      {orderedCols.c.map(c => <th key={c.key} className="px-2 py-1"><input value={floatingFilters[c.key] || ''} onChange={e => setFloatingFilters(p => ({ ...p, [c.key]: e.target.value }))} placeholder="Filter..." className="w-full bg-background/80 border border-border/60 rounded-md px-2 py-1 text-[10px] outline-none focus:border-primary/50 placeholder:text-muted-foreground" /></th>)}
+                      {orderedCols.r.map(c => <th key={c.key} className="px-2 py-1 sticky right-0 z-[3] bg-muted/20 border-l border-border/30"><input value={floatingFilters[c.key] || ''} onChange={e => setFloatingFilters(p => ({ ...p, [c.key]: e.target.value }))} placeholder="Filter..." className="w-full bg-background/80 border border-border/60 rounded-md px-2 py-1 text-[10px] outline-none focus:border-primary/50 placeholder:text-muted-foreground" /></th>)}
                       <th className="px-2 py-1 w-10" />
                     </tr>
                   )}
@@ -824,7 +824,7 @@ const paged     = paging.paginate(sorted);
                   {paginated.length === 0 ? (
                     <tr><td colSpan={orderedCols.a.length + 2} className="text-center py-16">
                       <div className="flex flex-col items-center gap-3">
-                        <div className="w-12 h-12 rounded-2xl bg-muted/30 flex items-center justify-center"><Search className="w-6 h-6 text-muted-foreground/30" /></div>
+                        <div className="w-12 h-12 rounded-2xl bg-muted/30 flex items-center justify-center"><Search className="w-6 h-6 text-muted-foreground" /></div>
                         <p className="text-[13px]" style={{ fontWeight: 600 }}>No results found</p>
                         <p className="text-[11px] text-muted-foreground">Try adjusting your search or filters</p>
                         <Button variant="outline" size="sm" className="text-[11px] mt-2" onClick={() => { setSearch(''); setColFilters([]); setFloatingFilters({}); setStatusFilter('all'); setDeptFilter('all'); }}><RefreshCcw className="w-3 h-3 mr-1.5" />Reset All</Button>

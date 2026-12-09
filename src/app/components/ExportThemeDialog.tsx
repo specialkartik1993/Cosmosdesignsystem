@@ -69,8 +69,7 @@ export function ExportThemeDialog({
               </div>
               <button
                 onClick={onClose}
-                className="p-2 rounded-lg hover:bg-accent/50 transition-colors cursor-pointer"
-              >
+                className="p-2 rounded-lg hover:bg-accent/50 transition-colors cursor-pointer" aria-label="Close">
                 <X className="w-4 h-4" />
               </button>
             </div>

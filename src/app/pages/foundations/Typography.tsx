@@ -556,7 +556,7 @@ export function Typography() {
                                 ? 'Bold'
                                 : 'Extrabold'}
                     </span>
-                    <span className="text-[10px] text-muted-foreground/60 block font-mono">
+                    <span className="text-[10px] text-muted-foreground block font-mono">
                       {w}
                     </span>
                   </div>
@@ -594,7 +594,7 @@ export function Typography() {
                               ? 'Semibold'
                               : 'Bold'}
                     </span>
-                    <span className="text-[10px] text-muted-foreground/60 block font-mono">
+                    <span className="text-[10px] text-muted-foreground block font-mono">
                       {w}
                     </span>
                   </div>

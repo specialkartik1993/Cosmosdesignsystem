@@ -346,7 +346,7 @@ export function DataTableRatingStars({ value, max = 5, className }: DataTableRat
         <svg
           key={i}
           viewBox="0 0 24 24"
-          className={cn("w-3 h-3", i < Math.round(value) ? "fill-amber-400 text-amber-400" : "text-muted-foreground/30")}
+          className={cn("w-3 h-3", i < Math.round(value) ? "fill-amber-400 text-amber-400" : "text-muted-foreground")}
           fill={i < Math.round(value) ? "currentColor" : "none"}
           stroke="currentColor"
           strokeWidth="2"
@@ -410,7 +410,7 @@ export function DataTableFilterBuilder({ filters, columns, onChange }: DataTable
             <input value={f.value} onChange={(e) => updateFilter(i, { value: e.target.value })}
               placeholder="Value..." className="h-7 px-2 rounded-md border border-border bg-card text-[10px] w-32" />
           )}
-          <button onClick={() => removeFilter(i)} className="p-1 rounded hover:bg-accent/50 cursor-pointer">
+          <button onClick={() => removeFilter(i)} className="p-1 rounded hover:bg-accent/50 cursor-pointer" aria-label="Close">
             <X className="w-3 h-3 text-muted-foreground" />
           </button>
         </motion.div>
@@ -437,7 +437,7 @@ export function DataTableEmptyState({ onReset, className }: DataTableEmptyStateP
   return (
     <div className={cn("flex flex-col items-center gap-3 py-16", className)}>
       <div className="w-12 h-12 rounded-2xl bg-muted/30 flex items-center justify-center">
-        <Search className="w-6 h-6 text-muted-foreground/30" />
+        <Search className="w-6 h-6 text-muted-foreground" />
       </div>
       <p className="text-[13px]" style={{ fontWeight: 600 }}>No results found</p>
       <p className="text-[11px] text-muted-foreground">Try adjusting your search or filters</p>

@@ -80,7 +80,7 @@ export function AlertPage() {
       <div className="flex items-start gap-3">
         <Icon className="w-5 h-5" />
         <p className="flex-1">{alert.message}</p>
-        <button onClick={() => removeAlert(alert.id)}>
+        <button onClick={() => removeAlert(alert.id)} aria-label="Close">
           <X className="w-4 h-4" />
         </button>
       </div>
@@ -105,7 +105,7 @@ export function AlertPage() {
                   <div className="flex items-start gap-3">
                     <Icon className={`w-5 h-5 ${config.iconColor} flex-shrink-0 mt-0.5`} />
                     <p className="text-[13px] flex-1">{alert.message}</p>
-                    <button onClick={() => removeAlert(alert.id)} className="text-muted-foreground hover:text-foreground transition-colors cursor-pointer">
+                    <button onClick={() => removeAlert(alert.id)} className="text-muted-foreground hover:text-foreground transition-colors cursor-pointer" aria-label="Close">
                       <X className="w-4 h-4" />
                     </button>
                   </div>

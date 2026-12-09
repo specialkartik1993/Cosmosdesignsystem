@@ -242,11 +242,11 @@ export function AIResponse({
               {onFeedback && (
                 <>
                   <button onClick={() => onFeedback("up")}
-                    className={cn("p-1.5 rounded-lg hover:bg-accent/50 cursor-pointer", feedback === "up" && "text-emerald-500 bg-emerald-500/10")}>
+                    className={cn("p-1.5 rounded-lg hover:bg-accent/50 cursor-pointer", feedback === "up" && "text-emerald-500 bg-emerald-500/10")} aria-label="Thumbs up">
                     <ThumbsUp className="w-3.5 h-3.5" />
                   </button>
                   <button onClick={() => onFeedback("down")}
-                    className={cn("p-1.5 rounded-lg hover:bg-accent/50 cursor-pointer", feedback === "down" && "text-red-500 bg-red-500/10")}>
+                    className={cn("p-1.5 rounded-lg hover:bg-accent/50 cursor-pointer", feedback === "down" && "text-red-500 bg-red-500/10")} aria-label="Thumbs down">
                     <ThumbsDown className="w-3.5 h-3.5" />
                   </button>
                 </>

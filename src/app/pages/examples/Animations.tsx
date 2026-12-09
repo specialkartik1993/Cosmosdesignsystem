@@ -134,8 +134,7 @@ export function Animations() {
                 <span className="text-[13px]" style={{ fontWeight: 500 }}>List Item {i + 1}</span>
                 <button
                   onClick={() => setItems(items.filter(x => x !== item))}
-                  className="p-1 rounded-lg hover:bg-destructive/10 text-muted-foreground hover:text-destructive transition-colors cursor-pointer"
-                >
+                  className="p-1 rounded-lg hover:bg-destructive/10 text-muted-foreground hover:text-destructive transition-colors cursor-pointer" aria-label="Close">
                   <X className="w-4 h-4" />
                 </button>
               </motion.div>

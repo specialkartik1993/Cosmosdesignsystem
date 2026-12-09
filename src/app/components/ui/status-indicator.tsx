@@ -40,7 +40,7 @@ const STATUS_HEX: Record<StatusType, string> = {
 };
 
 const STATUS_TEXT: Record<StatusType, string> = {
-  online: "text-emerald-600 dark:text-emerald-400",
+  online: "text-emerald-700 dark:text-emerald-400",
   offline: "text-zinc-500 dark:text-zinc-400",
   warning: "text-amber-600 dark:text-amber-400",
   error: "text-red-600 dark:text-red-400",

@@ -132,7 +132,7 @@ export function ErrorState({
         <h3 className={s.title} style={{ fontWeight: 700 }}>{displayTitle}</h3>
         <p className={cn(s.message, "text-muted-foreground leading-relaxed")}>{displayMessage}</p>
         {code && (
-          <p className="text-[10px] text-muted-foreground/60 font-mono mt-2">Error code: {code}</p>
+          <p className="text-[10px] text-muted-foreground font-mono mt-2">Error code: {code}</p>
         )}
       </div>
 

@@ -261,7 +261,7 @@ function AIResponseCard() {
 // ---- Confidence Indicator ----
 function ConfidenceIndicator() {
   const levels = [
-    { label: 'High Confidence', value: 95, color: 'bg-emerald-500', textColor: 'text-emerald-600 dark:text-emerald-400', icon: CheckCircle2, desc: 'Strongly supported by multiple sources' },
+    { label: 'High Confidence', value: 95, color: 'bg-emerald-500', textColor: 'text-emerald-700 dark:text-emerald-400', icon: CheckCircle2, desc: 'Strongly supported by multiple sources' },
     { label: 'Medium Confidence', value: 72, color: 'bg-amber-500', textColor: 'text-amber-600 dark:text-amber-400', icon: AlertTriangle, desc: 'Based on limited or older sources' },
     { label: 'Low Confidence', value: 35, color: 'bg-red-500', textColor: 'text-red-600 dark:text-red-400', icon: AlertTriangle, desc: 'May need verification' },
   ];
@@ -322,7 +322,7 @@ function FollowUpSuggestions() {
             <s.icon className="w-4 h-4 text-primary" />
           </div>
           <span className="text-[13px] flex-1">{s.text}</span>
-          <ArrowRight className="w-3.5 h-3.5 text-muted-foreground/30 group-hover:text-primary transition-colors" />
+          <ArrowRight className="w-3.5 h-3.5 text-muted-foreground group-hover:text-primary transition-colors" />
         </motion.button>
       ))}
     </div>

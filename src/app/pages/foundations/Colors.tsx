@@ -70,7 +70,7 @@ function CopyableColor({ color, label }: { color: string; label: string }) {
       <span className="text-[11px] text-muted-foreground block leading-tight">
         {label}
       </span>
-      <span className="text-[10px] text-muted-foreground/60 font-mono">
+      <span className="text-[10px] text-muted-foreground font-mono">
         {color}
       </span>
     </button>

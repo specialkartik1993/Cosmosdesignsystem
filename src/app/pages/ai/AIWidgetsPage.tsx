@@ -46,7 +46,7 @@ function AIStatusDot({ status }: { status: 'online' | 'thinking' | 'streaming' |
 
 function AIStatusBadge({ status }: { status: 'ready' | 'thinking' | 'streaming' | 'error' | 'rate-limited' }) {
   const config = {
-    ready: { bg: 'bg-emerald-500/10', text: 'text-emerald-600 dark:text-emerald-400', icon: CheckCircle2, label: 'Ready' },
+    ready: { bg: 'bg-emerald-500/10', text: 'text-emerald-700 dark:text-emerald-400', icon: CheckCircle2, label: 'Ready' },
     thinking: { bg: 'bg-amber-500/10', text: 'text-amber-600 dark:text-amber-400', icon: Brain, label: 'Thinking...' },
     streaming: { bg: 'bg-blue-500/10', text: 'text-blue-600 dark:text-blue-400', icon: Activity, label: 'Streaming' },
     error: { bg: 'bg-red-500/10', text: 'text-red-600 dark:text-red-400', icon: AlertCircle, label: 'Error' },
@@ -113,7 +113,7 @@ function TokenBadge({ model, tokens }: { model: string; tokens: number }) {
 // 3. CONFIDENCE DISPLAYS
 // ================================================================
 function ConfidenceBadge({ score }: { score: number }) {
-  const color = score >= 85 ? 'text-emerald-600 dark:text-emerald-400 bg-emerald-500/10' :
+  const color = score >= 85 ? 'text-emerald-700 dark:text-emerald-400 bg-emerald-500/10' :
                 score >= 60 ? 'text-amber-600 dark:text-amber-400 bg-amber-500/10' :
                 'text-red-600 dark:text-red-400 bg-red-500/10';
   const label = score >= 85 ? 'High' : score >= 60 ? 'Medium' : 'Low';
@@ -351,7 +351,7 @@ function CitationChip({ title, icon: Icon, url }: { title: string; icon: any; ur
     >
       <Icon className="w-3 h-3 text-muted-foreground group-hover:text-primary transition-colors" />
       <span style={{ fontWeight: 500 }}>{title}</span>
-      <ExternalLink className="w-2.5 h-2.5 text-muted-foreground/40 group-hover:text-primary/60" />
+      <ExternalLink className="w-2.5 h-2.5 text-muted-foreground group-hover:text-primary/60" />
     </a>
   );
 }
@@ -377,7 +377,7 @@ function PromptChip({ text, icon: Icon, onClick }: { text: string; icon?: any; o
     >
       {Icon && <Icon className="w-3.5 h-3.5 text-primary flex-shrink-0" />}
       <span className="text-[12px] flex-1">{text}</span>
-      <ArrowRight className="w-3 h-3 text-muted-foreground/30 group-hover:text-primary transition-colors" />
+      <ArrowRight className="w-3 h-3 text-muted-foreground group-hover:text-primary transition-colors" />
     </motion.button>
   );
 }

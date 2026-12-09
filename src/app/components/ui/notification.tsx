@@ -42,7 +42,7 @@ const ICONS: Record<NotificationType, React.ComponentType<{ className?: string }
 };
 
 const COLORS: Record<NotificationType, { bg: string; text: string; border: string; icon: string; bgHex: string; borderHex: string }> = {
-  success: { bg: "bg-emerald-500/10", text: "text-emerald-600 dark:text-emerald-400", border: "border-emerald-500/20", icon: "text-emerald-500", bgHex: "rgba(16,185,129,0.1)", borderHex: "rgba(16,185,129,0.2)" },
+  success: { bg: "bg-emerald-500/10", text: "text-emerald-700 dark:text-emerald-400", border: "border-emerald-500/20", icon: "text-emerald-500", bgHex: "rgba(16,185,129,0.1)", borderHex: "rgba(16,185,129,0.2)" },
   error:   { bg: "bg-red-500/10", text: "text-red-600 dark:text-red-400", border: "border-red-500/20", icon: "text-red-500", bgHex: "rgba(239,68,68,0.1)", borderHex: "rgba(239,68,68,0.2)" },
   warning: { bg: "bg-amber-500/10", text: "text-amber-600 dark:text-amber-400", border: "border-amber-500/20", icon: "text-amber-500", bgHex: "rgba(245,158,11,0.1)", borderHex: "rgba(245,158,11,0.2)" },
   info:    { bg: "bg-blue-500/10", text: "text-blue-600 dark:text-blue-400", border: "border-blue-500/20", icon: "text-blue-500", bgHex: "rgba(59,130,246,0.1)", borderHex: "rgba(59,130,246,0.2)" },
@@ -101,8 +101,7 @@ export function Notification({ id, type, title, message, time, read, avatar, act
       {dismissible && (
         <button
           onClick={(e) => { e.stopPropagation(); onDismiss?.(id); }}
-          className="p-1 rounded-lg hover:bg-accent/50 opacity-0 group-hover:opacity-100 transition-all cursor-pointer flex-shrink-0"
-        >
+          className="p-1 rounded-lg hover:bg-accent/50 opacity-0 group-hover:opacity-100 transition-all cursor-pointer flex-shrink-0" aria-label="Close">
           <X className="w-3.5 h-3.5 text-muted-foreground" />
         </button>
       )}
@@ -215,7 +214,7 @@ export function InlineNotification({ type, title, message, dismissible, onDismis
         )}
       </div>
       {dismissible && (
-        <button onClick={() => { setVisible(false); onDismiss?.(); }} className="p-1 rounded hover:bg-black/5 dark:hover:bg-white/5 cursor-pointer">
+        <button onClick={() => { setVisible(false); onDismiss?.(); }} className="p-1 rounded hover:bg-black/5 dark:hover:bg-white/5 cursor-pointer" aria-label="Close">
           <X className="w-3.5 h-3.5 text-muted-foreground" />
         </button>
       )}

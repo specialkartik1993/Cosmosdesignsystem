@@ -237,7 +237,7 @@ const communityStats = [
 ];
 
 const statusColors: Record<string, string> = {
-  stable: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400',
+  stable: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400',
   beta: 'bg-amber-500/10 text-amber-600 dark:text-amber-400',
   planned: 'bg-muted text-muted-foreground',
 };
@@ -429,7 +429,7 @@ function PluginUIPreview() {
           <span className="px-1.5 py-0.5 rounded text-[9px] bg-primary/10 text-primary" style={{ fontWeight: 600 }}>v2.4.1</span>
         </div>
         <div className="flex items-center gap-1.5">
-          <button className="w-6 h-6 rounded-md hover:bg-muted flex items-center justify-center transition-colors">
+          <button className="w-6 h-6 rounded-md hover:bg-muted flex items-center justify-center transition-colors" aria-label="Settings">
             <Settings className="w-3.5 h-3.5 text-muted-foreground" />
           </button>
         </div>
@@ -465,7 +465,7 @@ function PluginUIPreview() {
               {/* Connected repo */}
               <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-emerald-500/5 border border-emerald-500/15 mb-4">
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
-                <span className="text-[11px] text-emerald-600 dark:text-emerald-400 flex-1" style={{ fontWeight: 500 }}>
+                <span className="text-[11px] text-emerald-700 dark:text-emerald-400 flex-1" style={{ fontWeight: 500 }}>
                   Connected to <span className="font-mono">cosmos-ds/cosmos</span> · main
                 </span>
                 <span className="text-[10px] text-emerald-500/60">2m ago</span>
@@ -1299,7 +1299,7 @@ function PluginScaffolding() {
               <CosmosLogoMark size={11} className="text-white" />
             </div>
             <span className="text-[12px]" style={{ fontWeight: 600 }}>cosmos-figma-plugin</span>
-            <span className="px-1.5 py-0.5 rounded text-[9px] bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-mono" style={{ fontWeight: 600 }}>
+            <span className="px-1.5 py-0.5 rounded text-[9px] bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 font-mono" style={{ fontWeight: 600 }}>
               6 files
             </span>
           </div>
@@ -1341,7 +1341,7 @@ function PluginScaffolding() {
                     {item.type === 'folder' ? (
                       <FolderOpen className="w-3 h-3 text-amber-500/70" />
                     ) : (
-                      <FileText className="w-3 h-3 text-muted-foreground/50" />
+                      <FileText className="w-3 h-3 text-muted-foreground" />
                     )}
                     <span className={`${item.type === 'folder' ? '' : 'text-muted-foreground'} ${(item as any).highlight ? 'text-foreground' : ''}`}
                       style={{ fontWeight: item.type === 'folder' ? 600 : 400 }}
@@ -1658,7 +1658,7 @@ function PluginCLI() {
                   <div className="flex items-center gap-2 mb-1">
                     <code className="text-[12px] font-mono text-primary" style={{ fontWeight: 600 }}>{cmd.name}</code>
                     {cmd.name === 'create' && (
-                      <span className="px-1.5 py-0.5 rounded text-[9px] bg-emerald-500/10 text-emerald-600 dark:text-emerald-400" style={{ fontWeight: 600 }}>recommended</span>
+                      <span className="px-1.5 py-0.5 rounded text-[9px] bg-emerald-500/10 text-emerald-700 dark:text-emerald-400" style={{ fontWeight: 600 }}>recommended</span>
                     )}
                   </div>
                   <p className="text-[11px] text-muted-foreground leading-relaxed">{cmd.desc}</p>
@@ -1974,7 +1974,7 @@ export function FigmaIntegration() {
 
                 {i < pipelineSteps.length - 1 && (
                   <div className="flex justify-center py-2 md:hidden">
-                    <ArrowDown className="w-4 h-4 text-muted-foreground/40" />
+                    <ArrowDown className="w-4 h-4 text-muted-foreground" />
                   </div>
                 )}
               </motion.div>

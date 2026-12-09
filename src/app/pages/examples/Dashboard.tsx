@@ -56,7 +56,7 @@ const CATEGORY_BG: Record<string, string> = {
   components: 'bg-cyan-500/10 text-cyan-600 dark:text-cyan-400',
   enterprise: 'bg-amber-500/10 text-amber-600 dark:text-amber-400',
   interactions: 'bg-pink-500/10 text-pink-600 dark:text-pink-400',
-  ai: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400',
+  ai: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400',
   examples: 'bg-orange-500/10 text-orange-600 dark:text-orange-400',
 };
 
@@ -170,7 +170,7 @@ export function Dashboard() {
             <h1 className="text-[clamp(1.25rem,3vw,1.75rem)] tracking-tight" style={{ fontWeight: 700 }}>
               Analytics Dashboard
             </h1>
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20" style={{ fontWeight: 600 }}>
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20" style={{ fontWeight: 600 }}>
               <Activity className="w-3 h-3" />
               Live
             </span>
@@ -184,7 +184,7 @@ export function Dashboard() {
             <div className="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-muted/50 border border-border text-[11px] text-muted-foreground">
               <div className={`w-1.5 h-1.5 rounded-full ${health.status === 'ok' ? 'bg-emerald-500' : 'bg-amber-500'} animate-pulse`} />
               <span>{health.latencyMs}ms</span>
-              <span className="text-muted-foreground/50">v{health.version}</span>
+              <span className="text-muted-foreground">v{health.version}</span>
             </div>
           )}
           <Button
@@ -541,11 +541,11 @@ export function Dashboard() {
                             {item.feedbackTotal > 0 ? (
                               <span className="inline-flex items-center gap-1">
                                 <span className="text-emerald-500">{item.feedbackUp}</span>
-                                <span className="text-muted-foreground/40">/</span>
+                                <span className="text-muted-foreground">/</span>
                                 <span className="text-red-400">{item.feedbackDown}</span>
                               </span>
                             ) : (
-                              <span className="text-muted-foreground/40">—</span>
+                              <span className="text-muted-foreground">—</span>
                             )}
                           </td>
                           <td className="py-2.5 text-right font-mono" style={{ fontWeight: 600 }}>
@@ -741,7 +741,7 @@ export function Dashboard() {
           </span>
         </div>
         {summary && (
-          <span className="text-muted-foreground/60">
+          <span className="text-muted-foreground">
             {summary.timestamp && new Date(summary.timestamp).toLocaleString()}
           </span>
         )}
@@ -756,7 +756,7 @@ export function Dashboard() {
 function EmptyPanel({ message }: { message: string }) {
   return (
     <div className="py-10 text-center">
-      <BarChart3 className="w-8 h-8 mx-auto mb-2 text-muted-foreground/20" />
+      <BarChart3 className="w-8 h-8 mx-auto mb-2 text-muted-foreground" />
       <p className="text-[13px] text-muted-foreground">{message}</p>
     </div>
   );

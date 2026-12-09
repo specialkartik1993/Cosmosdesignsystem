@@ -70,8 +70,7 @@ function SmartPromptInput() {
                     <span className="truncate max-w-[120px]">{att.name}</span>
                     <button
                       onClick={() => setAttachments(prev => prev.filter((_, idx) => idx !== i))}
-                      className="p-0.5 rounded hover:bg-accent transition-colors cursor-pointer"
-                    >
+                      className="p-0.5 rounded hover:bg-accent transition-colors cursor-pointer" aria-label="Close">
                       <X className="w-3 h-3 text-muted-foreground" />
                     </button>
                   </motion.div>
@@ -100,7 +99,7 @@ function SmartPromptInput() {
             }}
             placeholder="Ask anything, or type / for commands..."
             rows={1}
-            className="w-full bg-transparent text-[14px] outline-none resize-none placeholder:text-muted-foreground/50 leading-relaxed"
+            className="w-full bg-transparent text-[14px] outline-none resize-none placeholder:text-muted-foreground leading-relaxed"
           />
         </div>
 
@@ -214,7 +213,7 @@ function SlashCommandPalette() {
             value={query}
             onChange={e => setQuery(e.target.value)}
             placeholder="Search commands..."
-            className="flex-1 bg-transparent text-[13px] outline-none placeholder:text-muted-foreground/50"
+            className="flex-1 bg-transparent text-[13px] outline-none placeholder:text-muted-foreground"
           />
         </div>
         <div className="max-h-[280px] overflow-y-auto py-1">
@@ -238,7 +237,7 @@ function SlashCommandPalette() {
                     <div className="text-[13px] font-mono" style={{ fontWeight: 500 }}>{cmd.command}</div>
                     <div className="text-[11px] text-muted-foreground">{cmd.description}</div>
                   </div>
-                  <ArrowRight className="w-3.5 h-3.5 text-muted-foreground/30" />
+                  <ArrowRight className="w-3.5 h-3.5 text-muted-foreground" />
                 </motion.button>
               ))}
             </div>
@@ -274,8 +273,7 @@ function ContextChips() {
             <Badge variant="outline" className="text-[8px] px-1 py-0">{chip.type}</Badge>
             <button
               onClick={() => setChips(prev => prev.filter(c => c.id !== chip.id))}
-              className="p-0.5 rounded-full hover:bg-accent opacity-0 group-hover:opacity-100 transition-all cursor-pointer"
-            >
+              className="p-0.5 rounded-full hover:bg-accent opacity-0 group-hover:opacity-100 transition-all cursor-pointer" aria-label="Close">
               <X className="w-3 h-3 text-muted-foreground" />
             </button>
           </motion.div>

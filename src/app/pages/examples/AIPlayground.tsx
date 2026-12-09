@@ -343,7 +343,7 @@ export function AIPlayground() {
                 <p.icon className="w-3.5 h-3.5 text-white" />
               </div>
               <span className="text-[13px] group-hover:text-primary transition-colors">{p.label}</span>
-              <ArrowRight className="w-3.5 h-3.5 text-muted-foreground/30 group-hover:text-primary transition-colors" />
+              <ArrowRight className="w-3.5 h-3.5 text-muted-foreground group-hover:text-primary transition-colors" />
             </motion.button>
           ))}
           <button
@@ -375,7 +375,7 @@ export function AIPlayground() {
                     <SlidersHorizontal className="w-4 h-4 text-primary" />
                     <span className="text-[13px]" style={{ fontWeight: 600 }}>Configuration</span>
                   </div>
-                  <button onClick={() => setShowConfig(false)} className="p-1 rounded hover:bg-accent/50 transition-colors cursor-pointer">
+                  <button onClick={() => setShowConfig(false)} className="p-1 rounded hover:bg-accent/50 transition-colors cursor-pointer" aria-label="Close">
                     <X className="w-3.5 h-3.5 text-muted-foreground" />
                   </button>
                 </div>
@@ -500,7 +500,7 @@ export function AIPlayground() {
                       <Sparkles className="w-8 h-8 text-primary/50" />
                     </motion.div>
                     <p className="text-[14px] text-muted-foreground mb-1" style={{ fontWeight: 500 }}>Try a preset above or type a message</p>
-                    <p className="text-[12px] text-muted-foreground/60">Toggle features in the config panel to customize the experience</p>
+                    <p className="text-[12px] text-muted-foreground">Toggle features in the config panel to customize the experience</p>
                   </div>
                 )}
 
@@ -543,14 +543,14 @@ export function AIPlayground() {
                                 {copied ? <Check className="w-3 h-3 text-emerald-500" /> : <Copy className="w-3 h-3 text-muted-foreground" />}
                               </button>
                               <button onClick={() => setFeedback(f => ({ ...f, [msg.id]: 'up' }))}
-                                className={`p-1 rounded-md hover:bg-accent/50 transition-colors cursor-pointer ${feedback[msg.id] === 'up' ? 'text-emerald-500' : ''}`}>
+                                className={`p-1 rounded-md hover:bg-accent/50 transition-colors cursor-pointer ${feedback[msg.id] === 'up' ? 'text-emerald-500' : ''}`} aria-label="Thumbs up">
                                 <ThumbsUp className="w-3 h-3 text-muted-foreground" />
                               </button>
                               <button onClick={() => setFeedback(f => ({ ...f, [msg.id]: 'down' }))}
-                                className={`p-1 rounded-md hover:bg-accent/50 transition-colors cursor-pointer ${feedback[msg.id] === 'down' ? 'text-red-500' : ''}`}>
+                                className={`p-1 rounded-md hover:bg-accent/50 transition-colors cursor-pointer ${feedback[msg.id] === 'down' ? 'text-red-500' : ''}`} aria-label="Thumbs down">
                                 <ThumbsDown className="w-3 h-3 text-muted-foreground" />
                               </button>
-                              <button className="p-1 rounded-md hover:bg-accent/50 transition-colors cursor-pointer">
+                              <button className="p-1 rounded-md hover:bg-accent/50 transition-colors cursor-pointer" aria-label="Reset">
                                 <RotateCcw className="w-3 h-3 text-muted-foreground" />
                               </button>
                             </div>
@@ -638,7 +638,7 @@ export function AIPlayground() {
                             >
                               <Lightbulb className="w-3.5 h-3.5 text-primary flex-shrink-0" />
                               <span className="text-[12px] flex-1">{f}</span>
-                              <ArrowRight className="w-3 h-3 text-muted-foreground/30 group-hover:text-primary transition-colors" />
+                              <ArrowRight className="w-3 h-3 text-muted-foreground group-hover:text-primary transition-colors" />
                             </motion.button>
                           ))}
                         </motion.div>
@@ -663,7 +663,7 @@ export function AIPlayground() {
                     onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); handleSend(); } }}
                     placeholder="Type a message or try a preset above..."
                     rows={1}
-                    className="flex-1 bg-transparent text-[13px] outline-none resize-none placeholder:text-muted-foreground/50 min-h-[24px] max-h-[120px]"
+                    className="flex-1 bg-transparent text-[13px] outline-none resize-none placeholder:text-muted-foreground min-h-[24px] max-h-[120px]"
                   />
                   <motion.button
                     whileHover={{ scale: 1.05 }}
@@ -744,7 +744,7 @@ export function AIPlayground() {
                   </div>
                   <div className="p-2 border-t border-border">
                     <div className="flex items-center gap-2 bg-muted/30 rounded-lg px-3 py-2">
-                      <input placeholder="Ask copilot..." className="flex-1 bg-transparent text-[12px] outline-none placeholder:text-muted-foreground/50" />
+                      <input placeholder="Ask copilot..." className="flex-1 bg-transparent text-[12px] outline-none placeholder:text-muted-foreground" />
                       <ArrowRight className="w-3.5 h-3.5 text-muted-foreground" />
                     </div>
                   </div>

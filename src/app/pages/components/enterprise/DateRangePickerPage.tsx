@@ -64,9 +64,9 @@ function MiniCalendar({ year, month, start, end, onSelect, onMonthChange, hovere
   return (
     <div>
       <div className="flex items-center justify-between mb-3 px-1">
-        <button onClick={() => onMonthChange(-1)} className="p-1 rounded-md hover:bg-accent/50 transition-colors cursor-pointer"><ChevronLeft className="w-4 h-4 text-muted-foreground" /></button>
+        <button onClick={() => onMonthChange(-1)} className="p-1 rounded-md hover:bg-accent/50 transition-colors cursor-pointer" aria-label="Previous"><ChevronLeft className="w-4 h-4 text-muted-foreground" /></button>
         <span className="text-[13px]" style={{ fontWeight: 600 }}>{MONTHS[month]} {year}</span>
-        <button onClick={() => onMonthChange(1)} className="p-1 rounded-md hover:bg-accent/50 transition-colors cursor-pointer"><ChevronRight className="w-4 h-4 text-muted-foreground" /></button>
+        <button onClick={() => onMonthChange(1)} className="p-1 rounded-md hover:bg-accent/50 transition-colors cursor-pointer" aria-label="Next"><ChevronRight className="w-4 h-4 text-muted-foreground" /></button>
       </div>
       <div className="grid grid-cols-7 gap-0">
         {DAYS.map(d => <div key={d} className="text-center text-[10px] text-muted-foreground py-1" style={{ fontWeight: 500 }}>{d}</div>)}
@@ -92,7 +92,7 @@ function MiniCalendar({ year, month, start, end, onSelect, onMonthChange, hovere
                 ${inRange ? 'bg-primary/10 text-primary' : ''}
                 ${!isStart && !isEnd && !inRange && isToday ? 'border border-primary/40 text-primary' : ''}
                 ${!isStart && !isEnd && !inRange && !isToday ? 'hover:bg-accent/50 text-foreground' : ''}
-                ${isPast ? 'text-muted-foreground/40' : ''}
+                ${isPast ? 'text-muted-foreground' : ''}
               `}
               style={{ fontWeight: isStart || isEnd ? 600 : isToday ? 500 : 400 }}
             >

@@ -96,10 +96,10 @@ export function FeedbackWidget({ component }: FeedbackWidgetProps) {
             disabled={!!voted}
             className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[12px] transition-all cursor-pointer border ${
               voted === 'up'
-                ? 'bg-emerald-500/10 border-emerald-500/25 text-emerald-600 dark:text-emerald-400'
+                ? 'bg-emerald-500/10 border-emerald-500/25 text-emerald-700 dark:text-emerald-400'
                 : voted
                   ? 'opacity-40 border-border bg-muted/30 cursor-default'
-                  : 'border-border bg-card hover:border-emerald-500/25 hover:bg-emerald-500/5 text-muted-foreground hover:text-emerald-600 dark:hover:text-emerald-400'
+                  : 'border-border bg-card hover:border-emerald-500/25 hover:bg-emerald-500/5 text-muted-foreground hover:text-emerald-700 dark:hover:text-emerald-400'
             }`}
             style={{ fontWeight: 500 }}
           >
@@ -167,7 +167,7 @@ export function FeedbackWidget({ component }: FeedbackWidgetProps) {
                 <motion.div
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
-                  className="flex items-center gap-2 text-[12px] text-emerald-600 dark:text-emerald-400 px-3 py-2"
+                  className="flex items-center gap-2 text-[12px] text-emerald-700 dark:text-emerald-400 px-3 py-2"
                 >
                   <Check className="w-3.5 h-3.5" />
                   Thanks for your feedback!
@@ -180,7 +180,7 @@ export function FeedbackWidget({ component }: FeedbackWidgetProps) {
                     onChange={(e) => setComment(e.target.value)}
                     onKeyDown={(e) => e.key === 'Enter' && handleSubmitComment()}
                     placeholder="Tell us more..."
-                    className="flex-1 px-3 py-2 rounded-lg border border-border bg-background text-[12px] text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:border-primary/40 transition-colors"
+                    className="flex-1 px-3 py-2 rounded-lg border border-border bg-background text-[12px] text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary/40 transition-colors"
                   />
                   <motion.button
                     whileHover={{ scale: 1.05 }}

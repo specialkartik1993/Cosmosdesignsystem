@@ -142,7 +142,7 @@ export function AvatarPage() {
                 {p.initials}
               </div>
             ))}
-            <button className="w-8 h-8 rounded-full bg-muted hover:bg-accent flex items-center justify-center border-2 border-card transition-colors cursor-pointer">
+            <button className="w-8 h-8 rounded-full bg-muted hover:bg-accent flex items-center justify-center border-2 border-card transition-colors cursor-pointer" aria-label="Add">
               <Plus className="w-3.5 h-3.5 text-muted-foreground" />
             </button>
           </div>

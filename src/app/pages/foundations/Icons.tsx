@@ -146,7 +146,7 @@ export function Icons() {
               placeholder="Search icons..."
               value={search}
               onChange={(e) => { setSearch(e.target.value); setActiveCategory(null); }}
-              className="flex-1 bg-transparent outline-none text-[14px] placeholder:text-muted-foreground/60"
+              className="flex-1 bg-transparent outline-none text-[14px] placeholder:text-muted-foreground"
             />
             {search && (
               <button onClick={() => setSearch('')} className="text-muted-foreground hover:text-foreground cursor-pointer">

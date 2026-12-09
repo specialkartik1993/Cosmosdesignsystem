@@ -47,7 +47,7 @@ export function Shadows() {
                 <span className="text-[15px]" style={{ fontWeight: 600 }}>shadow-{s.name}</span>
               </div>
               <p className="text-[12px] text-muted-foreground mt-3">{s.desc}</p>
-              <code className="text-[10px] text-muted-foreground/60 font-mono block mt-1 break-all">{s.value}</code>
+              <code className="text-[10px] text-muted-foreground font-mono block mt-1 break-all">{s.value}</code>
             </motion.div>
           ))}
         </div>

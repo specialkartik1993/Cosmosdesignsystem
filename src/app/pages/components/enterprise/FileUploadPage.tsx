@@ -296,7 +296,7 @@ const { files, addFiles, removeFile, retryFile, clearAll,
                 </div>
               </motion.div>
               <p className="text-[12px] text-muted-foreground">{avatarFile || 'Click to upload'}</p>
-              <p className="text-[10px] text-muted-foreground/60">JPG, PNG, GIF up to 5MB</p>
+              <p className="text-[10px] text-muted-foreground">JPG, PNG, GIF up to 5MB</p>
             </div>
           </div>
 
@@ -325,7 +325,7 @@ const { files, addFiles, removeFile, retryFile, clearAll,
                     <p className="text-[12px]" style={{ fontWeight: 500 }}>{src.label}</p>
                     <p className="text-[10px] text-muted-foreground">{src.desc}</p>
                   </div>
-                  <ChevronRight className="w-3.5 h-3.5 text-muted-foreground/40 group-hover:text-primary transition-colors" />
+                  <ChevronRight className="w-3.5 h-3.5 text-muted-foreground group-hover:text-primary transition-colors" />
                 </motion.button>
               ))}
             </div>
@@ -368,7 +368,7 @@ const { files, addFiles, removeFile, retryFile, clearAll,
                 className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-[12px] ${
                   v.type === 'error' ? 'bg-red-500/8 text-red-600 dark:text-red-400 border border-red-500/15' :
                   v.type === 'warning' ? 'bg-amber-500/8 text-amber-600 dark:text-amber-400 border border-amber-500/15' :
-                  'bg-emerald-500/8 text-emerald-600 dark:text-emerald-400 border border-emerald-500/15'
+                  'bg-emerald-500/8 text-emerald-700 dark:text-emerald-400 border border-emerald-500/15'
                 }`}
               >
                 {v.type === 'error' && <AlertCircle className="w-3.5 h-3.5 flex-shrink-0" />}

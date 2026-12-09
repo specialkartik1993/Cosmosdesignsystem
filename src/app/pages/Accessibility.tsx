@@ -160,7 +160,7 @@ export function AccessibilityPage() {
               <h1 className="text-[clamp(1.5rem,3vw,2rem)] tracking-tight" style={{ fontWeight: 700 }}>
                 Accessibility
               </h1>
-              <span className="px-2 py-0.5 rounded-full text-[10px] bg-emerald-500/10 text-emerald-600 dark:text-emerald-400" style={{ fontWeight: 600 }}>
+              <span className="px-2 py-0.5 rounded-full text-[10px] bg-emerald-500/10 text-emerald-700 dark:text-emerald-400" style={{ fontWeight: 600 }}>
                 WCAG 2.1 AA
               </span>
             </div>
@@ -1080,7 +1080,7 @@ function WcagResult({ label, sublabel, pass }: { label: string; sublabel: string
         <span className="text-[12px]" style={{ fontWeight: 600 }}>{label}</span>
       </div>
       <p className="text-[10px] text-muted-foreground">{sublabel}</p>
-      <p className={`text-[11px] mt-1 ${pass ? 'text-emerald-600 dark:text-emerald-400' : 'text-red-600 dark:text-red-400'}`} style={{ fontWeight: 600 }}>
+      <p className={`text-[11px] mt-1 ${pass ? 'text-emerald-700 dark:text-emerald-400' : 'text-red-600 dark:text-red-400'}`} style={{ fontWeight: 600 }}>
         {pass ? 'Pass' : 'Fail'}
       </p>
     </div>

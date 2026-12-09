@@ -172,10 +172,10 @@ export const SearchBar = React.forwardRef<HTMLInputElement, SearchBarProps>(
               onFocus={handleFocus}
               placeholder={placeholder}
               autoFocus={autoFocus}
-              className="flex-1 bg-transparent outline-none placeholder:text-muted-foreground/50 min-w-0"
+              className="flex-1 bg-transparent outline-none placeholder:text-muted-foreground min-w-0"
             />
             {value && (
-              <button type="button" onClick={() => setValue("")} className="p-0.5 rounded hover:bg-accent/50 cursor-pointer">
+              <button type="button" onClick={() => setValue("")} className="p-0.5 rounded hover:bg-accent/50 cursor-pointer" aria-label="Close">
                 <X className="w-3.5 h-3.5 text-muted-foreground" />
               </button>
             )}

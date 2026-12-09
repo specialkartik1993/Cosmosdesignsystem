@@ -19,7 +19,7 @@ function seededRandom(seed: number) {
 const TAG_COLORS = [
   { name: 'Default', bg: 'bg-primary/10', text: 'text-primary', border: 'border-primary/20' },
   { name: 'Blue', bg: 'bg-blue-500/10', text: 'text-blue-600 dark:text-blue-400', border: 'border-blue-500/20' },
-  { name: 'Emerald', bg: 'bg-emerald-500/10', text: 'text-emerald-600 dark:text-emerald-400', border: 'border-emerald-500/20' },
+  { name: 'Emerald', bg: 'bg-emerald-500/10', text: 'text-emerald-700 dark:text-emerald-400', border: 'border-emerald-500/20' },
   { name: 'Amber', bg: 'bg-amber-500/10', text: 'text-amber-600 dark:text-amber-400', border: 'border-amber-500/20' },
   { name: 'Red', bg: 'bg-red-500/10', text: 'text-red-600 dark:text-red-400', border: 'border-red-500/20' },
   { name: 'Purple', bg: 'bg-purple-500/10', text: 'text-purple-600 dark:text-purple-400', border: 'border-purple-500/20' },
@@ -205,7 +205,7 @@ export function TagChipPage() {
           <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[12px] bg-purple-500/10 text-purple-600 dark:text-purple-400" style={{ fontWeight: 500 }}>
             <Zap className="w-3 h-3" /> new
           </span>
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[12px] bg-emerald-500/10 text-emerald-600 dark:text-emerald-400" style={{ fontWeight: 500 }}>
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[12px] bg-emerald-500/10 text-emerald-700 dark:text-emerald-400" style={{ fontWeight: 500 }}>
             <Check className="w-3 h-3" /> verified
           </span>
         </div>
@@ -213,7 +213,7 @@ export function TagChipPage() {
 
       {/* Dismissible Tags */}
       <Showcase title="Dismissible Tags" description="Tags that can be removed by clicking the close icon. Animated exit with layout transitions." delay={0.14} code={`<motion.span layout exit={{ scale: 0.8, opacity: 0 }}>
-  React <button onClick={() => removeTag('React')}><X /></button>
+  React <button onClick={() => removeTag('React')} aria-label="Close"><X /></button>
 </motion.span>`}>
         <div className="flex flex-wrap gap-2 min-h-[40px]">
           <AnimatePresence>
@@ -231,8 +231,7 @@ export function TagChipPage() {
                 {tag}
                 <button
                   onClick={() => removeTag(tag)}
-                  className="w-3.5 h-3.5 rounded-full flex items-center justify-center hover:bg-primary/20 transition-colors cursor-pointer"
-                >
+                  className="w-3.5 h-3.5 rounded-full flex items-center justify-center hover:bg-primary/20 transition-colors cursor-pointer" aria-label="Close">
                   <X className="w-2.5 h-2.5" />
                 </button>
               </motion.span>
@@ -274,8 +273,7 @@ export function TagChipPage() {
                   {tag}
                   <button
                     onClick={() => setInputTags(t => t.filter(i => i !== tag))}
-                    className="w-3.5 h-3.5 rounded-full flex items-center justify-center hover:bg-foreground/10 transition-colors cursor-pointer ml-0.5"
-                  >
+                    className="w-3.5 h-3.5 rounded-full flex items-center justify-center hover:bg-foreground/10 transition-colors cursor-pointer ml-0.5" aria-label="Close">
                     <X className="w-2.5 h-2.5" />
                   </button>
                 </motion.span>
@@ -326,7 +324,7 @@ export function TagChipPage() {
               );
             })}
           </div>
-          <p className="text-[11px] text-muted-foreground/60 mt-3">
+          <p className="text-[11px] text-muted-foreground mt-3">
             {selectedInterests.length} selected
           </p>
         </div>
@@ -360,7 +358,7 @@ export function TagChipPage() {
       </Showcase>
 
       {/* Status Tags */}
-      <Showcase title="Status Tags" description="Semantic status indicators with animated dot pulsing for active states." delay={0.26} code={`<span className="... bg-emerald-500/10 text-emerald-600">
+      <Showcase title="Status Tags" description="Semantic status indicators with animated dot pulsing for active states." delay={0.26} code={`<span className="... bg-emerald-500/10 text-emerald-700">
   <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" /> Stable
 </span>`}>
         <div className="flex flex-wrap gap-3">
@@ -448,7 +446,7 @@ function ProjectLabels() {
     red: { bg: 'bg-red-500/10', text: 'text-red-600 dark:text-red-400', border: 'border-red-500/20', dot: 'bg-red-500' },
     purple: { bg: 'bg-purple-500/10', text: 'text-purple-600 dark:text-purple-400', border: 'border-purple-500/20', dot: 'bg-purple-500' },
     blue: { bg: 'bg-blue-500/10', text: 'text-blue-600 dark:text-blue-400', border: 'border-blue-500/20', dot: 'bg-blue-500' },
-    emerald: { bg: 'bg-emerald-500/10', text: 'text-emerald-600 dark:text-emerald-400', border: 'border-emerald-500/20', dot: 'bg-emerald-500' },
+    emerald: { bg: 'bg-emerald-500/10', text: 'text-emerald-700 dark:text-emerald-400', border: 'border-emerald-500/20', dot: 'bg-emerald-500' },
     amber: { bg: 'bg-amber-500/10', text: 'text-amber-600 dark:text-amber-400', border: 'border-amber-500/20', dot: 'bg-amber-500' },
     cyan: { bg: 'bg-cyan-500/10', text: 'text-cyan-600 dark:text-cyan-400', border: 'border-cyan-500/20', dot: 'bg-cyan-500' },
     pink: { bg: 'bg-pink-500/10', text: 'text-pink-600 dark:text-pink-400', border: 'border-pink-500/20', dot: 'bg-pink-500' },
@@ -481,8 +479,7 @@ function ProjectLabels() {
                   <span className="text-[10px] opacity-60 ml-0.5">{label.count}</span>
                   <button
                     onClick={() => setLabels(l => l.filter(i => i.id !== label.id))}
-                    className="w-4 h-4 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 hover:bg-foreground/10 transition-all cursor-pointer"
-                  >
+                    className="w-4 h-4 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 hover:bg-foreground/10 transition-all cursor-pointer" aria-label="Close">
                     <X className="w-2.5 h-2.5" />
                   </button>
                 </motion.span>

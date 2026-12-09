@@ -295,7 +295,7 @@ function HorizontalParallaxInner() {
           <div key={c.title} className={`flex-shrink-0 w-52 p-5 rounded-2xl bg-gradient-to-br ${c.color} border flex flex-col items-center text-center gap-1 opacity-70`}>
             <c.icon className="w-6 h-6 mb-1 text-foreground/40" />
             <span className="text-[13px] text-muted-foreground" style={{ fontWeight: 500 }}>{c.title}</span>
-            <span className="text-[11px] text-muted-foreground/60">{c.desc}</span>
+            <span className="text-[11px] text-muted-foreground">{c.desc}</span>
           </div>
         ))}
       </motion.div>
