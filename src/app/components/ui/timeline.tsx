@@ -103,12 +103,28 @@ const statusStyles: Record<TimelineStatus, string> = {
   pending: "bg-muted border-2 border-border",
 };
 
+const statusStylesOutlineHex: Record<TimelineStatus, { bg: string; border: string }> = {
+  complete: { bg: "rgba(16,185,129,0.1)", border: "rgba(16,185,129,0.3)" },
+  current: { bg: "rgba(99,102,241,0.1)", border: "rgba(99,102,241,0.3)" },
+  error: { bg: "#ef4444", border: "rgba(239,68,68,0.3)" },
+  warning: { bg: "#f59e0b", border: "rgba(245,158,11,0.3)" },
+  pending: { bg: "rgba(113,113,122,0.2)", border: "rgba(113,113,122,0.3)" },
+};
+
 const statusStylesFilled: Record<TimelineStatus, string> = {
   complete: "bg-emerald-500",
   current: "bg-primary",
   error: "bg-red-500",
   warning: "bg-amber-500",
   pending: "bg-muted",
+};
+
+const statusFilledHex: Record<TimelineStatus, string> = {
+  complete: "#10b981",
+  current: "#6366f1",
+  error: "#ef4444",
+  warning: "#f59e0b",
+  pending: "#71717a",
 };
 
 function getDefaultIcon(status: TimelineStatus, index: number) {
@@ -160,7 +176,8 @@ const TimelineIcon = React.forwardRef<HTMLDivElement, TimelineIconProps>(
           <motion.div
             animate={{ scale: [1, 1.6, 1], opacity: [0.3, 0, 0.3] }}
             transition={{ repeat: Infinity, duration: 2 }}
-            className="absolute inset-0 rounded-full bg-primary"
+            className="absolute inset-0 rounded-full"
+            style={{ backgroundColor: statusFilledHex["current"] }}
           />
         )}
         <span className="relative z-10">
@@ -170,6 +187,16 @@ const TimelineIcon = React.forwardRef<HTMLDivElement, TimelineIconProps>(
     );
 
     if (animated) {
+      const isOutline = variant === "outline";
+      const motionStyle = variant === "filled"
+        ? { backgroundColor: statusFilledHex[status], ...styleProp }
+        : {
+            backgroundColor: statusStylesOutlineHex[status].bg,
+            borderColor: statusStylesOutlineHex[status].border,
+            borderWidth: 2,
+            borderStyle: "solid" as const,
+            ...styleProp,
+          };
       return (
         <motion.div
           ref={ref}
@@ -184,11 +211,10 @@ const TimelineIcon = React.forwardRef<HTMLDivElement, TimelineIconProps>(
           }}
           className={cn(
             sizeClasses[size],
-            baseStyle,
             "flex items-center justify-center flex-shrink-0 relative z-10",
             className
           )}
-          style={styleProp}
+          style={motionStyle}
           {...props}
         >
           {inner}

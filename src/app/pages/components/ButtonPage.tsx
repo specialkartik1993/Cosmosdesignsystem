@@ -86,8 +86,8 @@ export function ButtonPage() {
           <motion.button
             whileHover={{ scale: 1.03 }}
             whileTap={{ scale: 0.97 }}
-            className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white text-[14px] transition-all cursor-pointer"
-            style={{ fontWeight: 500 }}
+            className="px-6 py-2.5 rounded-xl text-white text-[14px] transition-all cursor-pointer"
+            style={{ fontWeight: 500, backgroundImage: 'linear-gradient(to right, #10b981, #14b8a6)' }}
           >
             <Rocket className="w-4 h-4 inline mr-2 -mt-0.5" />
             Success Action

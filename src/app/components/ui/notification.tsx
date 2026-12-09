@@ -41,11 +41,11 @@ const ICONS: Record<NotificationType, React.ComponentType<{ className?: string }
   success: CheckCircle2, error: AlertCircle, warning: AlertTriangle, info: Info,
 };
 
-const COLORS: Record<NotificationType, { bg: string; text: string; border: string; icon: string }> = {
-  success: { bg: "bg-emerald-500/10", text: "text-emerald-600 dark:text-emerald-400", border: "border-emerald-500/20", icon: "text-emerald-500" },
-  error:   { bg: "bg-red-500/10", text: "text-red-600 dark:text-red-400", border: "border-red-500/20", icon: "text-red-500" },
-  warning: { bg: "bg-amber-500/10", text: "text-amber-600 dark:text-amber-400", border: "border-amber-500/20", icon: "text-amber-500" },
-  info:    { bg: "bg-blue-500/10", text: "text-blue-600 dark:text-blue-400", border: "border-blue-500/20", icon: "text-blue-500" },
+const COLORS: Record<NotificationType, { bg: string; text: string; border: string; icon: string; bgHex: string; borderHex: string }> = {
+  success: { bg: "bg-emerald-500/10", text: "text-emerald-600 dark:text-emerald-400", border: "border-emerald-500/20", icon: "text-emerald-500", bgHex: "rgba(16,185,129,0.1)", borderHex: "rgba(16,185,129,0.2)" },
+  error:   { bg: "bg-red-500/10", text: "text-red-600 dark:text-red-400", border: "border-red-500/20", icon: "text-red-500", bgHex: "rgba(239,68,68,0.1)", borderHex: "rgba(239,68,68,0.2)" },
+  warning: { bg: "bg-amber-500/10", text: "text-amber-600 dark:text-amber-400", border: "border-amber-500/20", icon: "text-amber-500", bgHex: "rgba(245,158,11,0.1)", borderHex: "rgba(245,158,11,0.2)" },
+  info:    { bg: "bg-blue-500/10", text: "text-blue-600 dark:text-blue-400", border: "border-blue-500/20", icon: "text-blue-500", bgHex: "rgba(59,130,246,0.1)", borderHex: "rgba(59,130,246,0.2)" },
 };
 
 /* ------------------------------------------------------------------ */
@@ -164,8 +164,8 @@ export function NotificationBell({ count = 0, onClick, className }: Notification
         <motion.span
           initial={{ scale: 0 }}
           animate={{ scale: 1 }}
-          className="absolute -top-0.5 -right-0.5 w-4.5 h-4.5 rounded-full bg-red-500 text-white text-[9px] flex items-center justify-center"
-          style={{ fontWeight: 700 }}
+          className="absolute -top-0.5 -right-0.5 w-4.5 h-4.5 rounded-full text-white text-[9px] flex items-center justify-center"
+          style={{ fontWeight: 700, backgroundColor: "#ef4444" }}
         >
           {count > 99 ? "99+" : count}
         </motion.span>
@@ -200,7 +200,8 @@ export function InlineNotification({ type, title, message, dismissible, onDismis
       initial={{ opacity: 0, y: -8 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -8 }}
-      className={cn("flex items-start gap-3 px-4 py-3 rounded-xl border", colors.bg, colors.border, className)}
+      className={cn("flex items-start gap-3 px-4 py-3 rounded-xl border", className)}
+      style={{ backgroundColor: colors.bgHex, borderColor: colors.borderHex }}
       data-slot="inline-notification"
     >
       <Icon className={cn("w-4 h-4 flex-shrink-0 mt-0.5", colors.icon)} />

@@ -1,0 +1,10 @@
+{
+  "description": "Access a comprehensive design system featuring foundational elements, UI components, and modern animations, perfect for any project and adaptable to light and dark themes.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
