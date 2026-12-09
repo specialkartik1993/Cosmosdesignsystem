@@ -74,3 +74,15 @@ describe('createRateLimiter', () => {
     expect(allow('ip', 1001)).toBe(true);
   });
 });
+
+import { alignRows } from './validation';
+
+describe('alignRows', () => {
+  it('lines values up with the requested keys, whatever order rows arrive in', () => {
+    const rows = [{ key: 'b', value: 2 }, { key: 'a', value: 1 }];
+    expect(alignRows(['a', 'x', 'b'], rows)).toEqual([1, undefined, 2]);
+  });
+  it('returns all undefined when nothing is found', () => {
+    expect(alignRows(['a', 'b'], [])).toEqual([undefined, undefined]);
+  });
+});

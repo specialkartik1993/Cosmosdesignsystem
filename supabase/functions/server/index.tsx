@@ -2,6 +2,7 @@ import { Hono } from "npm:hono";
 import { cors } from "npm:hono/cors";
 import { logger } from "npm:hono/logger";
 import * as kv from "./kv_store.tsx";
+import { mgetAligned } from "./kv_aligned.ts";
 import {
   MAX_BODY_BYTES,
   clampInt,
@@ -32,7 +33,7 @@ const ALL_PATHS = [
   "/", "/installation", "/changelog",
   "/foundations/colors", "/foundations/typography", "/foundations/spacing",
   "/foundations/shadows", "/foundations/icons",
-  "/tokens", "/theming", "/figma", "/api",
+  "/tokens", "/theming", "/figma", "/figma/plugin-guide", "/api",
   "/components/button", "/components/input", "/components/badge",
   "/components/avatar", "/components/toggle", "/components/checkbox",
   "/components/tooltip", "/components/skeleton", "/components/separator",
@@ -44,14 +45,14 @@ const ALL_PATHS = [
   "/components/status", "/components/search-bar", "/components/notification",
   "/components/table", "/components/navigation", "/components/form",
   "/components/charts", "/components/calendar",
-  "/components/drawer",
+  "/components/drawer", "/components/icon-button",
   "/enterprise/data-grid", "/enterprise/file-upload",
   "/enterprise/rich-text-editor", "/enterprise/date-range-picker",
   "/interactions/interactive-cards", "/interactions/scroll-triggered",
   "/interactions/parallax", "/interactions/reveal-effects",
   "/ai/chat", "/ai/prompt", "/ai/response", "/ai/copilot", "/ai/widgets",
   "/examples/dashboard", "/examples/animations", "/examples/playground",
-  "/examples/ai-playground", "/accessibility",
+  "/examples/ai-playground", "/examples/figma-plugin", "/accessibility",
 ];
 
 /* Helper: human-readable label for a route path */
@@ -196,7 +197,7 @@ app.get("/make-server-d2841b3b/feedback/leaderboard", async (c) => {
     const componentPaths = COMPONENT_PATHS;
     const slugs = componentPaths.map((p) => p.split("/").pop()!);
     const keys = slugs.map((s) => `feedback-stats:${s}`);
-    const values = await kv.mget(keys);
+    const values = await mgetAligned(keys);
 
     const items = slugs
       .map((slug, i) => {
@@ -272,7 +273,7 @@ app.get("/make-server-d2841b3b/analytics/popular", async (c) => {
   try {
     const limit = clampInt(c.req.query("limit"), 20, 1, 50);
     const keys = ALL_PATHS.map((p) => `pageviews:${p}`);
-    const values = await kv.mget(keys);
+    const values = await mgetAligned(keys);
 
     const results = ALL_PATHS.map((path, i) => ({
       path,
@@ -296,7 +297,7 @@ app.get("/make-server-d2841b3b/analytics/trends", async (c) => {
     const days = clampInt(c.req.query("days"), 14, 1, 30);
     const dates = lastNDays(days);
     const keys = dates.map((d) => `daily-total:${d}`);
-    const values = await kv.mget(keys);
+    const values = await mgetAligned(keys);
 
     const trend = dates.map((date, i) => ({
       date,
@@ -314,7 +315,7 @@ app.get("/make-server-d2841b3b/analytics/trends", async (c) => {
 app.get("/make-server-d2841b3b/analytics/categories", async (c) => {
   try {
     const keys = ALL_PATHS.map((p) => `pageviews:${p}`);
-    const values = await kv.mget(keys);
+    const values = await mgetAligned(keys);
 
     const categories: Record<string, { views: number; pages: number }> = {};
     ALL_PATHS.forEach((path, i) => {
@@ -348,11 +349,11 @@ app.get("/make-server-d2841b3b/analytics/engagement", async (c) => {
     const componentPaths = COMPONENT_PATHS;
 
     const viewKeys = componentPaths.map((p) => `pageviews:${p}`);
-    const viewValues = await kv.mget(viewKeys);
+    const viewValues = await mgetAligned(viewKeys);
 
     const slugs = componentPaths.map((p) => p.split("/").pop()!);
     const fbKeys = slugs.map((s) => `feedback-stats:${s}`);
-    const fbValues = await kv.mget(fbKeys);
+    const fbValues = await mgetAligned(fbKeys);
 
     const items = componentPaths.map((path, i) => {
       const views = viewValues[i] || 0;
@@ -390,7 +391,7 @@ app.get("/make-server-d2841b3b/analytics/engagement", async (c) => {
 app.get("/make-server-d2841b3b/analytics/dashboard", async (c) => {
   try {
     // Fetch all globals in parallel
-    const [totalViews, uniquePages, feedbackCount] = await kv.mget([
+    const [totalViews, uniquePages, feedbackCount] = await mgetAligned([
       "global:total-views",
       "global:unique-pages",
       "global:feedback-count",
@@ -411,7 +412,7 @@ app.get("/make-server-d2841b3b/analytics/dashboard", async (c) => {
     const componentPaths = COMPONENT_PATHS;
     const slugs = componentPaths.map((p) => p.split("/").pop()!);
     const fbKeys = slugs.map((s) => `feedback-stats:${s}`);
-    const fbValues = await kv.mget(fbKeys);
+    const fbValues = await mgetAligned(fbKeys);
 
     let totalUp = 0;
     let totalDown = 0;

@@ -80,3 +80,14 @@ export function createRateLimiter(limit: number, windowMs: number, maxKeys = 500
     return entry.count <= limit;
   };
 }
+
+/**
+ * Line rows returned by a `key IN (...)` query up with the keys that were asked for.
+ * The database returns only the rows that exist, in no guaranteed order, so
+ * missing keys become `undefined` and results line up index by index.
+ */
+export function alignRows<T = unknown>(keys: readonly string[], rows: ReadonlyArray<{ key: string; value: T }>): Array<T | undefined> {
+  const byKey = new Map<string, T>();
+  for (const row of rows) byKey.set(row.key, row.value);
+  return keys.map((k) => byKey.get(k));
+}
