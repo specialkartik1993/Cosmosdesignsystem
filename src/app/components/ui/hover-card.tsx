@@ -11,7 +11,7 @@ function HoverCard({
   return <HoverCardPrimitive.Root data-slot="hover-card" {...props} />;
 }
 
-function HoverCardTrigger({
+function HoverCardTriggerBase({
   ...props
 }: React.ComponentProps<typeof HoverCardPrimitive.Trigger>) {
   return (
@@ -19,7 +19,12 @@ function HoverCardTrigger({
   );
 }
 
-function HoverCardContent({
+const HoverCardTrigger = React.forwardRef<React.ElementRef<typeof HoverCardPrimitive.Trigger>, Omit<React.ComponentProps<typeof HoverCardPrimitive.Trigger>, "ref">>(
+  (props, ref) => HoverCardTriggerBase({ ...props, ref } as any),
+);
+HoverCardTrigger.displayName = "HoverCardTrigger";
+
+function HoverCardContentBase({
   className,
   align = "center",
   sideOffset = 4,
@@ -40,5 +45,10 @@ function HoverCardContent({
     </HoverCardPrimitive.Portal>
   );
 }
+
+const HoverCardContent = React.forwardRef<React.ElementRef<typeof HoverCardPrimitive.Content>, Omit<React.ComponentProps<typeof HoverCardPrimitive.Content>, "ref">>(
+  (props, ref) => HoverCardContentBase({ ...props, ref } as any),
+);
+HoverCardContent.displayName = "HoverCardContent";
 
 export { HoverCard, HoverCardTrigger, HoverCardContent };

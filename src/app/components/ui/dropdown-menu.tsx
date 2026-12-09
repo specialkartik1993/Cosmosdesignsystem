@@ -20,7 +20,7 @@ function DropdownMenuPortal({
   );
 }
 
-function DropdownMenuTrigger({
+function DropdownMenuTriggerBase({
   ...props
 }: React.ComponentProps<typeof DropdownMenuPrimitive.Trigger>) {
   return (
@@ -31,7 +31,12 @@ function DropdownMenuTrigger({
   );
 }
 
-function DropdownMenuContent({
+const DropdownMenuTrigger = React.forwardRef<React.ElementRef<typeof DropdownMenuPrimitive.Trigger>, Omit<React.ComponentProps<typeof DropdownMenuPrimitive.Trigger>, "ref">>(
+  (props, ref) => DropdownMenuTriggerBase({ ...props, ref } as any),
+);
+DropdownMenuTrigger.displayName = "DropdownMenuTrigger";
+
+function DropdownMenuContentBase({
   className,
   sideOffset = 4,
   ...props
@@ -51,7 +56,12 @@ function DropdownMenuContent({
   );
 }
 
-function DropdownMenuGroup({
+const DropdownMenuContent = React.forwardRef<React.ElementRef<typeof DropdownMenuPrimitive.Content>, Omit<React.ComponentProps<typeof DropdownMenuPrimitive.Content>, "ref">>(
+  (props, ref) => DropdownMenuContentBase({ ...props, ref } as any),
+);
+DropdownMenuContent.displayName = "DropdownMenuContent";
+
+function DropdownMenuGroupBase({
   ...props
 }: React.ComponentProps<typeof DropdownMenuPrimitive.Group>) {
   return (
@@ -59,7 +69,12 @@ function DropdownMenuGroup({
   );
 }
 
-function DropdownMenuItem({
+const DropdownMenuGroup = React.forwardRef<React.ElementRef<typeof DropdownMenuPrimitive.Group>, Omit<React.ComponentProps<typeof DropdownMenuPrimitive.Group>, "ref">>(
+  (props, ref) => DropdownMenuGroupBase({ ...props, ref } as any),
+);
+DropdownMenuGroup.displayName = "DropdownMenuGroup";
+
+function DropdownMenuItemBase({
   className,
   inset,
   variant = "default",
@@ -82,7 +97,15 @@ function DropdownMenuItem({
   );
 }
 
-function DropdownMenuCheckboxItem({
+const DropdownMenuItem = React.forwardRef<React.ElementRef<typeof DropdownMenuPrimitive.Item>, Omit<React.ComponentProps<typeof DropdownMenuPrimitive.Item> & {
+  inset?: boolean;
+  variant?: "default" | "destructive";
+}, "ref">>(
+  (props, ref) => DropdownMenuItemBase({ ...props, ref } as any),
+);
+DropdownMenuItem.displayName = "DropdownMenuItem";
+
+function DropdownMenuCheckboxItemBase({
   className,
   children,
   checked,
@@ -108,7 +131,12 @@ function DropdownMenuCheckboxItem({
   );
 }
 
-function DropdownMenuRadioGroup({
+const DropdownMenuCheckboxItem = React.forwardRef<React.ElementRef<typeof DropdownMenuPrimitive.CheckboxItem>, Omit<React.ComponentProps<typeof DropdownMenuPrimitive.CheckboxItem>, "ref">>(
+  (props, ref) => DropdownMenuCheckboxItemBase({ ...props, ref } as any),
+);
+DropdownMenuCheckboxItem.displayName = "DropdownMenuCheckboxItem";
+
+function DropdownMenuRadioGroupBase({
   ...props
 }: React.ComponentProps<typeof DropdownMenuPrimitive.RadioGroup>) {
   return (
@@ -119,7 +147,12 @@ function DropdownMenuRadioGroup({
   );
 }
 
-function DropdownMenuRadioItem({
+const DropdownMenuRadioGroup = React.forwardRef<React.ElementRef<typeof DropdownMenuPrimitive.RadioGroup>, Omit<React.ComponentProps<typeof DropdownMenuPrimitive.RadioGroup>, "ref">>(
+  (props, ref) => DropdownMenuRadioGroupBase({ ...props, ref } as any),
+);
+DropdownMenuRadioGroup.displayName = "DropdownMenuRadioGroup";
+
+function DropdownMenuRadioItemBase({
   className,
   children,
   ...props
@@ -143,7 +176,12 @@ function DropdownMenuRadioItem({
   );
 }
 
-function DropdownMenuLabel({
+const DropdownMenuRadioItem = React.forwardRef<React.ElementRef<typeof DropdownMenuPrimitive.RadioItem>, Omit<React.ComponentProps<typeof DropdownMenuPrimitive.RadioItem>, "ref">>(
+  (props, ref) => DropdownMenuRadioItemBase({ ...props, ref } as any),
+);
+DropdownMenuRadioItem.displayName = "DropdownMenuRadioItem";
+
+function DropdownMenuLabelBase({
   className,
   inset,
   ...props
@@ -163,7 +201,14 @@ function DropdownMenuLabel({
   );
 }
 
-function DropdownMenuSeparator({
+const DropdownMenuLabel = React.forwardRef<React.ElementRef<typeof DropdownMenuPrimitive.Label>, Omit<React.ComponentProps<typeof DropdownMenuPrimitive.Label> & {
+  inset?: boolean;
+}, "ref">>(
+  (props, ref) => DropdownMenuLabelBase({ ...props, ref } as any),
+);
+DropdownMenuLabel.displayName = "DropdownMenuLabel";
+
+function DropdownMenuSeparatorBase({
   className,
   ...props
 }: React.ComponentProps<typeof DropdownMenuPrimitive.Separator>) {
@@ -176,7 +221,12 @@ function DropdownMenuSeparator({
   );
 }
 
-function DropdownMenuShortcut({
+const DropdownMenuSeparator = React.forwardRef<React.ElementRef<typeof DropdownMenuPrimitive.Separator>, Omit<React.ComponentProps<typeof DropdownMenuPrimitive.Separator>, "ref">>(
+  (props, ref) => DropdownMenuSeparatorBase({ ...props, ref } as any),
+);
+DropdownMenuSeparator.displayName = "DropdownMenuSeparator";
+
+function DropdownMenuShortcutBase({
   className,
   ...props
 }: React.ComponentProps<"span">) {
@@ -192,13 +242,18 @@ function DropdownMenuShortcut({
   );
 }
 
+const DropdownMenuShortcut = React.forwardRef<React.ElementRef<"span">, Omit<React.ComponentProps<"span">, "ref">>(
+  (props, ref) => DropdownMenuShortcutBase({ ...props, ref } as any),
+);
+DropdownMenuShortcut.displayName = "DropdownMenuShortcut";
+
 function DropdownMenuSub({
   ...props
 }: React.ComponentProps<typeof DropdownMenuPrimitive.Sub>) {
   return <DropdownMenuPrimitive.Sub data-slot="dropdown-menu-sub" {...props} />;
 }
 
-function DropdownMenuSubTrigger({
+function DropdownMenuSubTriggerBase({
   className,
   inset,
   children,
@@ -222,7 +277,14 @@ function DropdownMenuSubTrigger({
   );
 }
 
-function DropdownMenuSubContent({
+const DropdownMenuSubTrigger = React.forwardRef<React.ElementRef<typeof DropdownMenuPrimitive.SubTrigger>, Omit<React.ComponentProps<typeof DropdownMenuPrimitive.SubTrigger> & {
+  inset?: boolean;
+}, "ref">>(
+  (props, ref) => DropdownMenuSubTriggerBase({ ...props, ref } as any),
+);
+DropdownMenuSubTrigger.displayName = "DropdownMenuSubTrigger";
+
+function DropdownMenuSubContentBase({
   className,
   ...props
 }: React.ComponentProps<typeof DropdownMenuPrimitive.SubContent>) {
@@ -237,6 +299,11 @@ function DropdownMenuSubContent({
     />
   );
 }
+
+const DropdownMenuSubContent = React.forwardRef<React.ElementRef<typeof DropdownMenuPrimitive.SubContent>, Omit<React.ComponentProps<typeof DropdownMenuPrimitive.SubContent>, "ref">>(
+  (props, ref) => DropdownMenuSubContentBase({ ...props, ref } as any),
+);
+DropdownMenuSubContent.displayName = "DropdownMenuSubContent";
 
 export {
   DropdownMenu,

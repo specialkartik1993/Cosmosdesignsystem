@@ -42,7 +42,7 @@ function useCarousel() {
   return context;
 }
 
-function Carousel({
+function CarouselBase({
   orientation = "horizontal",
   opts,
   setApi,
@@ -132,7 +132,12 @@ function Carousel({
   );
 }
 
-function CarouselContent({ className, ...props }: React.ComponentProps<"div">) {
+const Carousel = React.forwardRef<React.ElementRef<"div">, Omit<React.ComponentProps<"div"> & CarouselProps, "ref">>(
+  (props, ref) => CarouselBase({ ...props, ref } as any),
+);
+Carousel.displayName = "Carousel";
+
+function CarouselContentBase({ className, ...props }: React.ComponentProps<"div">) {
   const { carouselRef, orientation } = useCarousel();
 
   return (
@@ -153,7 +158,12 @@ function CarouselContent({ className, ...props }: React.ComponentProps<"div">) {
   );
 }
 
-function CarouselItem({ className, ...props }: React.ComponentProps<"div">) {
+const CarouselContent = React.forwardRef<React.ElementRef<"div">, Omit<React.ComponentProps<"div">, "ref">>(
+  (props, ref) => CarouselContentBase({ ...props, ref } as any),
+);
+CarouselContent.displayName = "CarouselContent";
+
+function CarouselItemBase({ className, ...props }: React.ComponentProps<"div">) {
   const { orientation } = useCarousel();
 
   return (
@@ -171,7 +181,12 @@ function CarouselItem({ className, ...props }: React.ComponentProps<"div">) {
   );
 }
 
-function CarouselPrevious({
+const CarouselItem = React.forwardRef<React.ElementRef<"div">, Omit<React.ComponentProps<"div">, "ref">>(
+  (props, ref) => CarouselItemBase({ ...props, ref } as any),
+);
+CarouselItem.displayName = "CarouselItem";
+
+function CarouselPreviousBase({
   className,
   variant = "outline",
   size = "icon",
@@ -201,7 +216,12 @@ function CarouselPrevious({
   );
 }
 
-function CarouselNext({
+const CarouselPrevious = React.forwardRef<React.ElementRef<typeof Button>, Omit<React.ComponentProps<typeof Button>, "ref">>(
+  (props, ref) => CarouselPreviousBase({ ...props, ref } as any),
+);
+CarouselPrevious.displayName = "CarouselPrevious";
+
+function CarouselNextBase({
   className,
   variant = "outline",
   size = "icon",
@@ -230,6 +250,11 @@ function CarouselNext({
     </Button>
   );
 }
+
+const CarouselNext = React.forwardRef<React.ElementRef<typeof Button>, Omit<React.ComponentProps<typeof Button>, "ref">>(
+  (props, ref) => CarouselNextBase({ ...props, ref } as any),
+);
+CarouselNext.displayName = "CarouselNext";
 
 export {
   type CarouselApi,

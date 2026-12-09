@@ -2,7 +2,7 @@ import * as React from "react";
 
 import { cn } from "./utils";
 
-function Card({ className, ...props }: React.ComponentProps<"div">) {
+function CardBase({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="card"
@@ -15,7 +15,12 @@ function Card({ className, ...props }: React.ComponentProps<"div">) {
   );
 }
 
-function CardHeader({ className, ...props }: React.ComponentProps<"div">) {
+const Card = React.forwardRef<React.ElementRef<"div">, Omit<React.ComponentProps<"div">, "ref">>(
+  (props, ref) => CardBase({ ...props, ref } as any),
+);
+Card.displayName = "Card";
+
+function CardHeaderBase({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="card-header"
@@ -28,7 +33,12 @@ function CardHeader({ className, ...props }: React.ComponentProps<"div">) {
   );
 }
 
-function CardTitle({ className, ...props }: React.ComponentProps<"div">) {
+const CardHeader = React.forwardRef<React.ElementRef<"div">, Omit<React.ComponentProps<"div">, "ref">>(
+  (props, ref) => CardHeaderBase({ ...props, ref } as any),
+);
+CardHeader.displayName = "CardHeader";
+
+function CardTitleBase({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <h4
       data-slot="card-title"
@@ -38,7 +48,12 @@ function CardTitle({ className, ...props }: React.ComponentProps<"div">) {
   );
 }
 
-function CardDescription({ className, ...props }: React.ComponentProps<"div">) {
+const CardTitle = React.forwardRef<React.ElementRef<"div">, Omit<React.ComponentProps<"div">, "ref">>(
+  (props, ref) => CardTitleBase({ ...props, ref } as any),
+);
+CardTitle.displayName = "CardTitle";
+
+function CardDescriptionBase({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <p
       data-slot="card-description"
@@ -48,7 +63,12 @@ function CardDescription({ className, ...props }: React.ComponentProps<"div">) {
   );
 }
 
-function CardAction({ className, ...props }: React.ComponentProps<"div">) {
+const CardDescription = React.forwardRef<React.ElementRef<"div">, Omit<React.ComponentProps<"div">, "ref">>(
+  (props, ref) => CardDescriptionBase({ ...props, ref } as any),
+);
+CardDescription.displayName = "CardDescription";
+
+function CardActionBase({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="card-action"
@@ -61,7 +81,12 @@ function CardAction({ className, ...props }: React.ComponentProps<"div">) {
   );
 }
 
-function CardContent({ className, ...props }: React.ComponentProps<"div">) {
+const CardAction = React.forwardRef<React.ElementRef<"div">, Omit<React.ComponentProps<"div">, "ref">>(
+  (props, ref) => CardActionBase({ ...props, ref } as any),
+);
+CardAction.displayName = "CardAction";
+
+function CardContentBase({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="card-content"
@@ -71,7 +96,12 @@ function CardContent({ className, ...props }: React.ComponentProps<"div">) {
   );
 }
 
-function CardFooter({ className, ...props }: React.ComponentProps<"div">) {
+const CardContent = React.forwardRef<React.ElementRef<"div">, Omit<React.ComponentProps<"div">, "ref">>(
+  (props, ref) => CardContentBase({ ...props, ref } as any),
+);
+CardContent.displayName = "CardContent";
+
+function CardFooterBase({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="card-footer"
@@ -80,6 +110,11 @@ function CardFooter({ className, ...props }: React.ComponentProps<"div">) {
     />
   );
 }
+
+const CardFooter = React.forwardRef<React.ElementRef<"div">, Omit<React.ComponentProps<"div">, "ref">>(
+  (props, ref) => CardFooterBase({ ...props, ref } as any),
+);
+CardFooter.displayName = "CardFooter";
 
 export {
   Card,

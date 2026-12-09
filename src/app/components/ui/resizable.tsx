@@ -22,13 +22,18 @@ function ResizablePanelGroup({
   );
 }
 
-function ResizablePanel({
+function ResizablePanelBase({
   ...props
 }: React.ComponentProps<typeof ResizablePrimitive.Panel>) {
   return <ResizablePrimitive.Panel data-slot="resizable-panel" {...props} />;
 }
 
-function ResizableHandle({
+const ResizablePanel = React.forwardRef<React.ElementRef<typeof ResizablePrimitive.Panel>, Omit<React.ComponentProps<typeof ResizablePrimitive.Panel>, "ref">>(
+  (props, ref) => ResizablePanelBase({ ...props, ref } as any),
+);
+ResizablePanel.displayName = "ResizablePanel";
+
+function ResizableHandleBase({
   withHandle,
   className,
   ...props
@@ -52,5 +57,12 @@ function ResizableHandle({
     </ResizablePrimitive.PanelResizeHandle>
   );
 }
+
+const ResizableHandle = React.forwardRef<React.ElementRef<typeof ResizablePrimitive.PanelResizeHandle>, Omit<React.ComponentProps<typeof ResizablePrimitive.PanelResizeHandle> & {
+  withHandle?: boolean;
+}, "ref">>(
+  (props, ref) => ResizableHandleBase({ ...props, ref } as any),
+);
+ResizableHandle.displayName = "ResizableHandle";
 
 export { ResizablePanelGroup, ResizablePanel, ResizableHandle };

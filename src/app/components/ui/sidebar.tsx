@@ -53,7 +53,7 @@ function useSidebar() {
   return context;
 }
 
-function SidebarProvider({
+function SidebarProviderBase({
   defaultOpen = true,
   open: openProp,
   onOpenChange: setOpenProp,
@@ -150,6 +150,15 @@ function SidebarProvider({
     </SidebarContext.Provider>
   );
 }
+
+const SidebarProvider = React.forwardRef<React.ElementRef<"div">, Omit<React.ComponentProps<"div"> & {
+  defaultOpen?: boolean;
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
+}, "ref">>(
+  (props, ref) => SidebarProviderBase({ ...props, ref } as any),
+);
+SidebarProvider.displayName = "SidebarProvider";
 
 function Sidebar({
   side = "left",
@@ -253,7 +262,7 @@ function Sidebar({
   );
 }
 
-function SidebarTrigger({
+function SidebarTriggerBase({
   className,
   onClick,
   ...props
@@ -279,7 +288,12 @@ function SidebarTrigger({
   );
 }
 
-function SidebarRail({ className, ...props }: React.ComponentProps<"button">) {
+const SidebarTrigger = React.forwardRef<React.ElementRef<typeof Button>, Omit<React.ComponentProps<typeof Button>, "ref">>(
+  (props, ref) => SidebarTriggerBase({ ...props, ref } as any),
+);
+SidebarTrigger.displayName = "SidebarTrigger";
+
+function SidebarRailBase({ className, ...props }: React.ComponentProps<"button">) {
   const { toggleSidebar } = useSidebar();
 
   return (
@@ -304,7 +318,12 @@ function SidebarRail({ className, ...props }: React.ComponentProps<"button">) {
   );
 }
 
-function SidebarInset({ className, ...props }: React.ComponentProps<"main">) {
+const SidebarRail = React.forwardRef<React.ElementRef<"button">, Omit<React.ComponentProps<"button">, "ref">>(
+  (props, ref) => SidebarRailBase({ ...props, ref } as any),
+);
+SidebarRail.displayName = "SidebarRail";
+
+function SidebarInsetBase({ className, ...props }: React.ComponentProps<"main">) {
   return (
     <main
       data-slot="sidebar-inset"
@@ -318,7 +337,12 @@ function SidebarInset({ className, ...props }: React.ComponentProps<"main">) {
   );
 }
 
-function SidebarInput({
+const SidebarInset = React.forwardRef<React.ElementRef<"main">, Omit<React.ComponentProps<"main">, "ref">>(
+  (props, ref) => SidebarInsetBase({ ...props, ref } as any),
+);
+SidebarInset.displayName = "SidebarInset";
+
+function SidebarInputBase({
   className,
   ...props
 }: React.ComponentProps<typeof Input>) {
@@ -332,7 +356,12 @@ function SidebarInput({
   );
 }
 
-function SidebarHeader({ className, ...props }: React.ComponentProps<"div">) {
+const SidebarInput = React.forwardRef<React.ElementRef<typeof Input>, Omit<React.ComponentProps<typeof Input>, "ref">>(
+  (props, ref) => SidebarInputBase({ ...props, ref } as any),
+);
+SidebarInput.displayName = "SidebarInput";
+
+function SidebarHeaderBase({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="sidebar-header"
@@ -343,7 +372,12 @@ function SidebarHeader({ className, ...props }: React.ComponentProps<"div">) {
   );
 }
 
-function SidebarFooter({ className, ...props }: React.ComponentProps<"div">) {
+const SidebarHeader = React.forwardRef<React.ElementRef<"div">, Omit<React.ComponentProps<"div">, "ref">>(
+  (props, ref) => SidebarHeaderBase({ ...props, ref } as any),
+);
+SidebarHeader.displayName = "SidebarHeader";
+
+function SidebarFooterBase({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="sidebar-footer"
@@ -354,7 +388,12 @@ function SidebarFooter({ className, ...props }: React.ComponentProps<"div">) {
   );
 }
 
-function SidebarSeparator({
+const SidebarFooter = React.forwardRef<React.ElementRef<"div">, Omit<React.ComponentProps<"div">, "ref">>(
+  (props, ref) => SidebarFooterBase({ ...props, ref } as any),
+);
+SidebarFooter.displayName = "SidebarFooter";
+
+function SidebarSeparatorBase({
   className,
   ...props
 }: React.ComponentProps<typeof Separator>) {
@@ -368,7 +407,12 @@ function SidebarSeparator({
   );
 }
 
-function SidebarContent({ className, ...props }: React.ComponentProps<"div">) {
+const SidebarSeparator = React.forwardRef<React.ElementRef<typeof Separator>, Omit<React.ComponentProps<typeof Separator>, "ref">>(
+  (props, ref) => SidebarSeparatorBase({ ...props, ref } as any),
+);
+SidebarSeparator.displayName = "SidebarSeparator";
+
+function SidebarContentBase({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="sidebar-content"
@@ -382,7 +426,12 @@ function SidebarContent({ className, ...props }: React.ComponentProps<"div">) {
   );
 }
 
-function SidebarGroup({ className, ...props }: React.ComponentProps<"div">) {
+const SidebarContent = React.forwardRef<React.ElementRef<"div">, Omit<React.ComponentProps<"div">, "ref">>(
+  (props, ref) => SidebarContentBase({ ...props, ref } as any),
+);
+SidebarContent.displayName = "SidebarContent";
+
+function SidebarGroupBase({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="sidebar-group"
@@ -393,7 +442,12 @@ function SidebarGroup({ className, ...props }: React.ComponentProps<"div">) {
   );
 }
 
-function SidebarGroupLabel({
+const SidebarGroup = React.forwardRef<React.ElementRef<"div">, Omit<React.ComponentProps<"div">, "ref">>(
+  (props, ref) => SidebarGroupBase({ ...props, ref } as any),
+);
+SidebarGroup.displayName = "SidebarGroup";
+
+function SidebarGroupLabelBase({
   className,
   asChild = false,
   ...props
@@ -414,7 +468,12 @@ function SidebarGroupLabel({
   );
 }
 
-function SidebarGroupAction({
+const SidebarGroupLabel = React.forwardRef<React.ElementRef<"div">, Omit<React.ComponentProps<"div"> & { asChild?: boolean }, "ref">>(
+  (props, ref) => SidebarGroupLabelBase({ ...props, ref } as any),
+);
+SidebarGroupLabel.displayName = "SidebarGroupLabel";
+
+function SidebarGroupActionBase({
   className,
   asChild = false,
   ...props
@@ -437,7 +496,12 @@ function SidebarGroupAction({
   );
 }
 
-function SidebarGroupContent({
+const SidebarGroupAction = React.forwardRef<React.ElementRef<"button">, Omit<React.ComponentProps<"button"> & { asChild?: boolean }, "ref">>(
+  (props, ref) => SidebarGroupActionBase({ ...props, ref } as any),
+);
+SidebarGroupAction.displayName = "SidebarGroupAction";
+
+function SidebarGroupContentBase({
   className,
   ...props
 }: React.ComponentProps<"div">) {
@@ -451,7 +515,12 @@ function SidebarGroupContent({
   );
 }
 
-function SidebarMenu({ className, ...props }: React.ComponentProps<"ul">) {
+const SidebarGroupContent = React.forwardRef<React.ElementRef<"div">, Omit<React.ComponentProps<"div">, "ref">>(
+  (props, ref) => SidebarGroupContentBase({ ...props, ref } as any),
+);
+SidebarGroupContent.displayName = "SidebarGroupContent";
+
+function SidebarMenuBase({ className, ...props }: React.ComponentProps<"ul">) {
   return (
     <ul
       data-slot="sidebar-menu"
@@ -462,7 +531,12 @@ function SidebarMenu({ className, ...props }: React.ComponentProps<"ul">) {
   );
 }
 
-function SidebarMenuItem({ className, ...props }: React.ComponentProps<"li">) {
+const SidebarMenu = React.forwardRef<React.ElementRef<"ul">, Omit<React.ComponentProps<"ul">, "ref">>(
+  (props, ref) => SidebarMenuBase({ ...props, ref } as any),
+);
+SidebarMenu.displayName = "SidebarMenu";
+
+function SidebarMenuItemBase({ className, ...props }: React.ComponentProps<"li">) {
   return (
     <li
       data-slot="sidebar-menu-item"
@@ -472,6 +546,11 @@ function SidebarMenuItem({ className, ...props }: React.ComponentProps<"li">) {
     />
   );
 }
+
+const SidebarMenuItem = React.forwardRef<React.ElementRef<"li">, Omit<React.ComponentProps<"li">, "ref">>(
+  (props, ref) => SidebarMenuItemBase({ ...props, ref } as any),
+);
+SidebarMenuItem.displayName = "SidebarMenuItem";
 
 const sidebarMenuButtonVariants = cva(
   "peer/menu-button flex w-full items-center gap-2 overflow-hidden rounded-md p-2 text-left text-sm outline-hidden ring-sidebar-ring transition-[width,height,padding] hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 group-has-data-[sidebar=menu-action]/menu-item:pr-8 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:bg-sidebar-accent data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0",
@@ -495,7 +574,7 @@ const sidebarMenuButtonVariants = cva(
   },
 );
 
-function SidebarMenuButton({
+function SidebarMenuButtonBase({
   asChild = false,
   isActive = false,
   variant = "default",
@@ -545,7 +624,16 @@ function SidebarMenuButton({
   );
 }
 
-function SidebarMenuAction({
+const SidebarMenuButton = React.forwardRef<React.ElementRef<"button">, Omit<React.ComponentProps<"button"> & {
+  asChild?: boolean;
+  isActive?: boolean;
+  tooltip?: string | React.ComponentProps<typeof TooltipContent>;
+} & VariantProps<typeof sidebarMenuButtonVariants>, "ref">>(
+  (props, ref) => SidebarMenuButtonBase({ ...props, ref } as any),
+);
+SidebarMenuButton.displayName = "SidebarMenuButton";
+
+function SidebarMenuActionBase({
   className,
   asChild = false,
   showOnHover = false,
@@ -577,7 +665,15 @@ function SidebarMenuAction({
   );
 }
 
-function SidebarMenuBadge({
+const SidebarMenuAction = React.forwardRef<React.ElementRef<"button">, Omit<React.ComponentProps<"button"> & {
+  asChild?: boolean;
+  showOnHover?: boolean;
+}, "ref">>(
+  (props, ref) => SidebarMenuActionBase({ ...props, ref } as any),
+);
+SidebarMenuAction.displayName = "SidebarMenuAction";
+
+function SidebarMenuBadgeBase({
   className,
   ...props
 }: React.ComponentProps<"div">) {
@@ -599,7 +695,12 @@ function SidebarMenuBadge({
   );
 }
 
-function SidebarMenuSkeleton({
+const SidebarMenuBadge = React.forwardRef<React.ElementRef<"div">, Omit<React.ComponentProps<"div">, "ref">>(
+  (props, ref) => SidebarMenuBadgeBase({ ...props, ref } as any),
+);
+SidebarMenuBadge.displayName = "SidebarMenuBadge";
+
+function SidebarMenuSkeletonBase({
   className,
   showIcon = false,
   ...props
@@ -637,7 +738,14 @@ function SidebarMenuSkeleton({
   );
 }
 
-function SidebarMenuSub({ className, ...props }: React.ComponentProps<"ul">) {
+const SidebarMenuSkeleton = React.forwardRef<React.ElementRef<"div">, Omit<React.ComponentProps<"div"> & {
+  showIcon?: boolean;
+}, "ref">>(
+  (props, ref) => SidebarMenuSkeletonBase({ ...props, ref } as any),
+);
+SidebarMenuSkeleton.displayName = "SidebarMenuSkeleton";
+
+function SidebarMenuSubBase({ className, ...props }: React.ComponentProps<"ul">) {
   return (
     <ul
       data-slot="sidebar-menu-sub"
@@ -652,7 +760,12 @@ function SidebarMenuSub({ className, ...props }: React.ComponentProps<"ul">) {
   );
 }
 
-function SidebarMenuSubItem({
+const SidebarMenuSub = React.forwardRef<React.ElementRef<"ul">, Omit<React.ComponentProps<"ul">, "ref">>(
+  (props, ref) => SidebarMenuSubBase({ ...props, ref } as any),
+);
+SidebarMenuSub.displayName = "SidebarMenuSub";
+
+function SidebarMenuSubItemBase({
   className,
   ...props
 }: React.ComponentProps<"li">) {
@@ -666,7 +779,12 @@ function SidebarMenuSubItem({
   );
 }
 
-function SidebarMenuSubButton({
+const SidebarMenuSubItem = React.forwardRef<React.ElementRef<"li">, Omit<React.ComponentProps<"li">, "ref">>(
+  (props, ref) => SidebarMenuSubItemBase({ ...props, ref } as any),
+);
+SidebarMenuSubItem.displayName = "SidebarMenuSubItem";
+
+function SidebarMenuSubButtonBase({
   asChild = false,
   size = "md",
   isActive = false,
@@ -697,6 +815,15 @@ function SidebarMenuSubButton({
     />
   );
 }
+
+const SidebarMenuSubButton = React.forwardRef<React.ElementRef<"a">, Omit<React.ComponentProps<"a"> & {
+  asChild?: boolean;
+  size?: "sm" | "md";
+  isActive?: boolean;
+}, "ref">>(
+  (props, ref) => SidebarMenuSubButtonBase({ ...props, ref } as any),
+);
+SidebarMenuSubButton.displayName = "SidebarMenuSubButton";
 
 export {
   Sidebar,

@@ -12,11 +12,16 @@ function Dialog({
   return <DialogPrimitive.Root data-slot="dialog" {...props} />;
 }
 
-function DialogTrigger({
+function DialogTriggerBase({
   ...props
 }: React.ComponentProps<typeof DialogPrimitive.Trigger>) {
   return <DialogPrimitive.Trigger data-slot="dialog-trigger" {...props} />;
 }
+
+const DialogTrigger = React.forwardRef<React.ElementRef<typeof DialogPrimitive.Trigger>, Omit<React.ComponentProps<typeof DialogPrimitive.Trigger>, "ref">>(
+  (props, ref) => DialogTriggerBase({ ...props, ref } as any),
+);
+DialogTrigger.displayName = "DialogTrigger";
 
 function DialogPortal({
   ...props
@@ -24,13 +29,18 @@ function DialogPortal({
   return <DialogPrimitive.Portal data-slot="dialog-portal" {...props} />;
 }
 
-function DialogClose({
+function DialogCloseBase({
   ...props
 }: React.ComponentProps<typeof DialogPrimitive.Close>) {
   return <DialogPrimitive.Close data-slot="dialog-close" {...props} />;
 }
 
-function DialogOverlay({
+const DialogClose = React.forwardRef<React.ElementRef<typeof DialogPrimitive.Close>, Omit<React.ComponentProps<typeof DialogPrimitive.Close>, "ref">>(
+  (props, ref) => DialogCloseBase({ ...props, ref } as any),
+);
+DialogClose.displayName = "DialogClose";
+
+function DialogOverlayBase({
   className,
   ...props
 }: React.ComponentProps<typeof DialogPrimitive.Overlay>) {
@@ -46,7 +56,12 @@ function DialogOverlay({
   );
 }
 
-function DialogContent({
+const DialogOverlay = React.forwardRef<React.ElementRef<typeof DialogPrimitive.Overlay>, Omit<React.ComponentProps<typeof DialogPrimitive.Overlay>, "ref">>(
+  (props, ref) => DialogOverlayBase({ ...props, ref } as any),
+);
+DialogOverlay.displayName = "DialogOverlay";
+
+function DialogContentBase({
   className,
   children,
   ...props
@@ -72,7 +87,12 @@ function DialogContent({
   );
 }
 
-function DialogHeader({ className, ...props }: React.ComponentProps<"div">) {
+const DialogContent = React.forwardRef<React.ElementRef<typeof DialogPrimitive.Content>, Omit<React.ComponentProps<typeof DialogPrimitive.Content>, "ref">>(
+  (props, ref) => DialogContentBase({ ...props, ref } as any),
+);
+DialogContent.displayName = "DialogContent";
+
+function DialogHeaderBase({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="dialog-header"
@@ -82,7 +102,12 @@ function DialogHeader({ className, ...props }: React.ComponentProps<"div">) {
   );
 }
 
-function DialogFooter({ className, ...props }: React.ComponentProps<"div">) {
+const DialogHeader = React.forwardRef<React.ElementRef<"div">, Omit<React.ComponentProps<"div">, "ref">>(
+  (props, ref) => DialogHeaderBase({ ...props, ref } as any),
+);
+DialogHeader.displayName = "DialogHeader";
+
+function DialogFooterBase({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="dialog-footer"
@@ -95,7 +120,12 @@ function DialogFooter({ className, ...props }: React.ComponentProps<"div">) {
   );
 }
 
-function DialogTitle({
+const DialogFooter = React.forwardRef<React.ElementRef<"div">, Omit<React.ComponentProps<"div">, "ref">>(
+  (props, ref) => DialogFooterBase({ ...props, ref } as any),
+);
+DialogFooter.displayName = "DialogFooter";
+
+function DialogTitleBase({
   className,
   ...props
 }: React.ComponentProps<typeof DialogPrimitive.Title>) {
@@ -108,7 +138,12 @@ function DialogTitle({
   );
 }
 
-function DialogDescription({
+const DialogTitle = React.forwardRef<React.ElementRef<typeof DialogPrimitive.Title>, Omit<React.ComponentProps<typeof DialogPrimitive.Title>, "ref">>(
+  (props, ref) => DialogTitleBase({ ...props, ref } as any),
+);
+DialogTitle.displayName = "DialogTitle";
+
+function DialogDescriptionBase({
   className,
   ...props
 }: React.ComponentProps<typeof DialogPrimitive.Description>) {
@@ -120,6 +155,11 @@ function DialogDescription({
     />
   );
 }
+
+const DialogDescription = React.forwardRef<React.ElementRef<typeof DialogPrimitive.Description>, Omit<React.ComponentProps<typeof DialogPrimitive.Description>, "ref">>(
+  (props, ref) => DialogDescriptionBase({ ...props, ref } as any),
+);
+DialogDescription.displayName = "DialogDescription";
 
 export {
   Dialog,

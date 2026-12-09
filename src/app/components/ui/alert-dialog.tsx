@@ -12,13 +12,18 @@ function AlertDialog({
   return <AlertDialogPrimitive.Root data-slot="alert-dialog" {...props} />;
 }
 
-function AlertDialogTrigger({
+function AlertDialogTriggerBase({
   ...props
 }: React.ComponentProps<typeof AlertDialogPrimitive.Trigger>) {
   return (
     <AlertDialogPrimitive.Trigger data-slot="alert-dialog-trigger" {...props} />
   );
 }
+
+const AlertDialogTrigger = React.forwardRef<React.ElementRef<typeof AlertDialogPrimitive.Trigger>, Omit<React.ComponentProps<typeof AlertDialogPrimitive.Trigger>, "ref">>(
+  (props, ref) => AlertDialogTriggerBase({ ...props, ref } as any),
+);
+AlertDialogTrigger.displayName = "AlertDialogTrigger";
 
 function AlertDialogPortal({
   ...props
@@ -28,7 +33,7 @@ function AlertDialogPortal({
   );
 }
 
-function AlertDialogOverlay({
+function AlertDialogOverlayBase({
   className,
   ...props
 }: React.ComponentProps<typeof AlertDialogPrimitive.Overlay>) {
@@ -44,7 +49,12 @@ function AlertDialogOverlay({
   );
 }
 
-function AlertDialogContent({
+const AlertDialogOverlay = React.forwardRef<React.ElementRef<typeof AlertDialogPrimitive.Overlay>, Omit<React.ComponentProps<typeof AlertDialogPrimitive.Overlay>, "ref">>(
+  (props, ref) => AlertDialogOverlayBase({ ...props, ref } as any),
+);
+AlertDialogOverlay.displayName = "AlertDialogOverlay";
+
+function AlertDialogContentBase({
   className,
   ...props
 }: React.ComponentProps<typeof AlertDialogPrimitive.Content>) {
@@ -63,7 +73,12 @@ function AlertDialogContent({
   );
 }
 
-function AlertDialogHeader({
+const AlertDialogContent = React.forwardRef<React.ElementRef<typeof AlertDialogPrimitive.Content>, Omit<React.ComponentProps<typeof AlertDialogPrimitive.Content>, "ref">>(
+  (props, ref) => AlertDialogContentBase({ ...props, ref } as any),
+);
+AlertDialogContent.displayName = "AlertDialogContent";
+
+function AlertDialogHeaderBase({
   className,
   ...props
 }: React.ComponentProps<"div">) {
@@ -76,7 +91,12 @@ function AlertDialogHeader({
   );
 }
 
-function AlertDialogFooter({
+const AlertDialogHeader = React.forwardRef<React.ElementRef<"div">, Omit<React.ComponentProps<"div">, "ref">>(
+  (props, ref) => AlertDialogHeaderBase({ ...props, ref } as any),
+);
+AlertDialogHeader.displayName = "AlertDialogHeader";
+
+function AlertDialogFooterBase({
   className,
   ...props
 }: React.ComponentProps<"div">) {
@@ -92,7 +112,12 @@ function AlertDialogFooter({
   );
 }
 
-function AlertDialogTitle({
+const AlertDialogFooter = React.forwardRef<React.ElementRef<"div">, Omit<React.ComponentProps<"div">, "ref">>(
+  (props, ref) => AlertDialogFooterBase({ ...props, ref } as any),
+);
+AlertDialogFooter.displayName = "AlertDialogFooter";
+
+function AlertDialogTitleBase({
   className,
   ...props
 }: React.ComponentProps<typeof AlertDialogPrimitive.Title>) {
@@ -105,7 +130,12 @@ function AlertDialogTitle({
   );
 }
 
-function AlertDialogDescription({
+const AlertDialogTitle = React.forwardRef<React.ElementRef<typeof AlertDialogPrimitive.Title>, Omit<React.ComponentProps<typeof AlertDialogPrimitive.Title>, "ref">>(
+  (props, ref) => AlertDialogTitleBase({ ...props, ref } as any),
+);
+AlertDialogTitle.displayName = "AlertDialogTitle";
+
+function AlertDialogDescriptionBase({
   className,
   ...props
 }: React.ComponentProps<typeof AlertDialogPrimitive.Description>) {
@@ -118,7 +148,12 @@ function AlertDialogDescription({
   );
 }
 
-function AlertDialogAction({
+const AlertDialogDescription = React.forwardRef<React.ElementRef<typeof AlertDialogPrimitive.Description>, Omit<React.ComponentProps<typeof AlertDialogPrimitive.Description>, "ref">>(
+  (props, ref) => AlertDialogDescriptionBase({ ...props, ref } as any),
+);
+AlertDialogDescription.displayName = "AlertDialogDescription";
+
+function AlertDialogActionBase({
   className,
   ...props
 }: React.ComponentProps<typeof AlertDialogPrimitive.Action>) {
@@ -130,7 +165,12 @@ function AlertDialogAction({
   );
 }
 
-function AlertDialogCancel({
+const AlertDialogAction = React.forwardRef<React.ElementRef<typeof AlertDialogPrimitive.Action>, Omit<React.ComponentProps<typeof AlertDialogPrimitive.Action>, "ref">>(
+  (props, ref) => AlertDialogActionBase({ ...props, ref } as any),
+);
+AlertDialogAction.displayName = "AlertDialogAction";
+
+function AlertDialogCancelBase({
   className,
   ...props
 }: React.ComponentProps<typeof AlertDialogPrimitive.Cancel>) {
@@ -141,6 +181,11 @@ function AlertDialogCancel({
     />
   );
 }
+
+const AlertDialogCancel = React.forwardRef<React.ElementRef<typeof AlertDialogPrimitive.Cancel>, Omit<React.ComponentProps<typeof AlertDialogPrimitive.Cancel>, "ref">>(
+  (props, ref) => AlertDialogCancelBase({ ...props, ref } as any),
+);
+AlertDialogCancel.displayName = "AlertDialogCancel";
 
 export {
   AlertDialog,

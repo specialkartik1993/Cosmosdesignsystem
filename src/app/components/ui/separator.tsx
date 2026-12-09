@@ -5,7 +5,7 @@ import * as SeparatorPrimitive from "@radix-ui/react-separator";
 
 import { cn } from "./utils";
 
-function Separator({
+function SeparatorBase({
   className,
   orientation = "horizontal",
   decorative = true,
@@ -24,5 +24,10 @@ function Separator({
     />
   );
 }
+
+const Separator = React.forwardRef<React.ElementRef<typeof SeparatorPrimitive.Root>, Omit<React.ComponentProps<typeof SeparatorPrimitive.Root>, "ref">>(
+  (props, ref) => SeparatorBase({ ...props, ref } as any),
+);
+Separator.displayName = "Separator";
 
 export { Separator };

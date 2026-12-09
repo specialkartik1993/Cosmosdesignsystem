@@ -6,7 +6,7 @@ import { CircleIcon } from "lucide-react";
 
 import { cn } from "./utils";
 
-function RadioGroup({
+function RadioGroupBase({
   className,
   ...props
 }: React.ComponentProps<typeof RadioGroupPrimitive.Root>) {
@@ -19,7 +19,12 @@ function RadioGroup({
   );
 }
 
-function RadioGroupItem({
+const RadioGroup = React.forwardRef<React.ElementRef<typeof RadioGroupPrimitive.Root>, Omit<React.ComponentProps<typeof RadioGroupPrimitive.Root>, "ref">>(
+  (props, ref) => RadioGroupBase({ ...props, ref } as any),
+);
+RadioGroup.displayName = "RadioGroup";
+
+function RadioGroupItemBase({
   className,
   ...props
 }: React.ComponentProps<typeof RadioGroupPrimitive.Item>) {
@@ -41,5 +46,10 @@ function RadioGroupItem({
     </RadioGroupPrimitive.Item>
   );
 }
+
+const RadioGroupItem = React.forwardRef<React.ElementRef<typeof RadioGroupPrimitive.Item>, Omit<React.ComponentProps<typeof RadioGroupPrimitive.Item>, "ref">>(
+  (props, ref) => RadioGroupItemBase({ ...props, ref } as any),
+);
+RadioGroupItem.displayName = "RadioGroupItem";
 
 export { RadioGroup, RadioGroupItem };

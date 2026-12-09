@@ -13,7 +13,7 @@ import {
   DialogTitle,
 } from "./dialog";
 
-function Command({
+function CommandBase({
   className,
   ...props
 }: React.ComponentProps<typeof CommandPrimitive>) {
@@ -29,7 +29,12 @@ function Command({
   );
 }
 
-function CommandDialog({
+const Command = React.forwardRef<React.ElementRef<typeof CommandPrimitive>, Omit<React.ComponentProps<typeof CommandPrimitive>, "ref">>(
+  (props, ref) => CommandBase({ ...props, ref } as any),
+);
+Command.displayName = "Command";
+
+function CommandDialogBase({
   title = "Command Palette",
   description = "Search for a command to run...",
   children,
@@ -53,7 +58,15 @@ function CommandDialog({
   );
 }
 
-function CommandInput({
+const CommandDialog = React.forwardRef<React.ElementRef<typeof Dialog>, Omit<React.ComponentProps<typeof Dialog> & {
+  title?: string;
+  description?: string;
+}, "ref">>(
+  (props, ref) => CommandDialogBase({ ...props, ref } as any),
+);
+CommandDialog.displayName = "CommandDialog";
+
+function CommandInputBase({
   className,
   ...props
 }: React.ComponentProps<typeof CommandPrimitive.Input>) {
@@ -75,7 +88,12 @@ function CommandInput({
   );
 }
 
-function CommandList({
+const CommandInput = React.forwardRef<React.ElementRef<typeof CommandPrimitive.Input>, Omit<React.ComponentProps<typeof CommandPrimitive.Input>, "ref">>(
+  (props, ref) => CommandInputBase({ ...props, ref } as any),
+);
+CommandInput.displayName = "CommandInput";
+
+function CommandListBase({
   className,
   ...props
 }: React.ComponentProps<typeof CommandPrimitive.List>) {
@@ -91,7 +109,12 @@ function CommandList({
   );
 }
 
-function CommandEmpty({
+const CommandList = React.forwardRef<React.ElementRef<typeof CommandPrimitive.List>, Omit<React.ComponentProps<typeof CommandPrimitive.List>, "ref">>(
+  (props, ref) => CommandListBase({ ...props, ref } as any),
+);
+CommandList.displayName = "CommandList";
+
+function CommandEmptyBase({
   ...props
 }: React.ComponentProps<typeof CommandPrimitive.Empty>) {
   return (
@@ -103,7 +126,12 @@ function CommandEmpty({
   );
 }
 
-function CommandGroup({
+const CommandEmpty = React.forwardRef<React.ElementRef<typeof CommandPrimitive.Empty>, Omit<React.ComponentProps<typeof CommandPrimitive.Empty>, "ref">>(
+  (props, ref) => CommandEmptyBase({ ...props, ref } as any),
+);
+CommandEmpty.displayName = "CommandEmpty";
+
+function CommandGroupBase({
   className,
   ...props
 }: React.ComponentProps<typeof CommandPrimitive.Group>) {
@@ -119,7 +147,12 @@ function CommandGroup({
   );
 }
 
-function CommandSeparator({
+const CommandGroup = React.forwardRef<React.ElementRef<typeof CommandPrimitive.Group>, Omit<React.ComponentProps<typeof CommandPrimitive.Group>, "ref">>(
+  (props, ref) => CommandGroupBase({ ...props, ref } as any),
+);
+CommandGroup.displayName = "CommandGroup";
+
+function CommandSeparatorBase({
   className,
   ...props
 }: React.ComponentProps<typeof CommandPrimitive.Separator>) {
@@ -132,7 +165,12 @@ function CommandSeparator({
   );
 }
 
-function CommandItem({
+const CommandSeparator = React.forwardRef<React.ElementRef<typeof CommandPrimitive.Separator>, Omit<React.ComponentProps<typeof CommandPrimitive.Separator>, "ref">>(
+  (props, ref) => CommandSeparatorBase({ ...props, ref } as any),
+);
+CommandSeparator.displayName = "CommandSeparator";
+
+function CommandItemBase({
   className,
   ...props
 }: React.ComponentProps<typeof CommandPrimitive.Item>) {
@@ -148,7 +186,12 @@ function CommandItem({
   );
 }
 
-function CommandShortcut({
+const CommandItem = React.forwardRef<React.ElementRef<typeof CommandPrimitive.Item>, Omit<React.ComponentProps<typeof CommandPrimitive.Item>, "ref">>(
+  (props, ref) => CommandItemBase({ ...props, ref } as any),
+);
+CommandItem.displayName = "CommandItem";
+
+function CommandShortcutBase({
   className,
   ...props
 }: React.ComponentProps<"span">) {
@@ -163,6 +206,11 @@ function CommandShortcut({
     />
   );
 }
+
+const CommandShortcut = React.forwardRef<React.ElementRef<"span">, Omit<React.ComponentProps<"span">, "ref">>(
+  (props, ref) => CommandShortcutBase({ ...props, ref } as any),
+);
+CommandShortcut.displayName = "CommandShortcut";
 
 export {
   Command,

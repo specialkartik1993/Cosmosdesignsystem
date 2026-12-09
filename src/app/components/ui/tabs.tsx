@@ -5,7 +5,7 @@ import * as TabsPrimitive from "@radix-ui/react-tabs";
 
 import { cn } from "./utils";
 
-function Tabs({
+function TabsBase({
   className,
   ...props
 }: React.ComponentProps<typeof TabsPrimitive.Root>) {
@@ -18,7 +18,12 @@ function Tabs({
   );
 }
 
-function TabsList({
+const Tabs = React.forwardRef<React.ElementRef<typeof TabsPrimitive.Root>, Omit<React.ComponentProps<typeof TabsPrimitive.Root>, "ref">>(
+  (props, ref) => TabsBase({ ...props, ref } as any),
+);
+Tabs.displayName = "Tabs";
+
+function TabsListBase({
   className,
   ...props
 }: React.ComponentProps<typeof TabsPrimitive.List>) {
@@ -34,7 +39,12 @@ function TabsList({
   );
 }
 
-function TabsTrigger({
+const TabsList = React.forwardRef<React.ElementRef<typeof TabsPrimitive.List>, Omit<React.ComponentProps<typeof TabsPrimitive.List>, "ref">>(
+  (props, ref) => TabsListBase({ ...props, ref } as any),
+);
+TabsList.displayName = "TabsList";
+
+function TabsTriggerBase({
   className,
   ...props
 }: React.ComponentProps<typeof TabsPrimitive.Trigger>) {
@@ -50,7 +60,12 @@ function TabsTrigger({
   );
 }
 
-function TabsContent({
+const TabsTrigger = React.forwardRef<React.ElementRef<typeof TabsPrimitive.Trigger>, Omit<React.ComponentProps<typeof TabsPrimitive.Trigger>, "ref">>(
+  (props, ref) => TabsTriggerBase({ ...props, ref } as any),
+);
+TabsTrigger.displayName = "TabsTrigger";
+
+function TabsContentBase({
   className,
   ...props
 }: React.ComponentProps<typeof TabsPrimitive.Content>) {
@@ -62,5 +77,10 @@ function TabsContent({
     />
   );
 }
+
+const TabsContent = React.forwardRef<React.ElementRef<typeof TabsPrimitive.Content>, Omit<React.ComponentProps<typeof TabsPrimitive.Content>, "ref">>(
+  (props, ref) => TabsContentBase({ ...props, ref } as any),
+);
+TabsContent.displayName = "TabsContent";
 
 export { Tabs, TabsList, TabsTrigger, TabsContent };

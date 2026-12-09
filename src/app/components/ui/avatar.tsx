@@ -5,7 +5,7 @@ import * as AvatarPrimitive from "@radix-ui/react-avatar";
 
 import { cn } from "./utils";
 
-function Avatar({
+function AvatarBase({
   className,
   ...props
 }: React.ComponentProps<typeof AvatarPrimitive.Root>) {
@@ -21,7 +21,12 @@ function Avatar({
   );
 }
 
-function AvatarImage({
+const Avatar = React.forwardRef<React.ElementRef<typeof AvatarPrimitive.Root>, Omit<React.ComponentProps<typeof AvatarPrimitive.Root>, "ref">>(
+  (props, ref) => AvatarBase({ ...props, ref } as any),
+);
+Avatar.displayName = "Avatar";
+
+function AvatarImageBase({
   className,
   ...props
 }: React.ComponentProps<typeof AvatarPrimitive.Image>) {
@@ -34,7 +39,12 @@ function AvatarImage({
   );
 }
 
-function AvatarFallback({
+const AvatarImage = React.forwardRef<React.ElementRef<typeof AvatarPrimitive.Image>, Omit<React.ComponentProps<typeof AvatarPrimitive.Image>, "ref">>(
+  (props, ref) => AvatarImageBase({ ...props, ref } as any),
+);
+AvatarImage.displayName = "AvatarImage";
+
+function AvatarFallbackBase({
   className,
   ...props
 }: React.ComponentProps<typeof AvatarPrimitive.Fallback>) {
@@ -49,5 +59,10 @@ function AvatarFallback({
     />
   );
 }
+
+const AvatarFallback = React.forwardRef<React.ElementRef<typeof AvatarPrimitive.Fallback>, Omit<React.ComponentProps<typeof AvatarPrimitive.Fallback>, "ref">>(
+  (props, ref) => AvatarFallbackBase({ ...props, ref } as any),
+);
+AvatarFallback.displayName = "AvatarFallback";
 
 export { Avatar, AvatarImage, AvatarFallback };

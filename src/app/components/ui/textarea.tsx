@@ -2,7 +2,7 @@ import * as React from "react";
 
 import { cn } from "./utils";
 
-function Textarea({ className, ...props }: React.ComponentProps<"textarea">) {
+function TextareaBase({ className, ...props }: React.ComponentProps<"textarea">) {
   return (
     <textarea
       data-slot="textarea"
@@ -14,5 +14,10 @@ function Textarea({ className, ...props }: React.ComponentProps<"textarea">) {
     />
   );
 }
+
+const Textarea = React.forwardRef<React.ElementRef<"textarea">, Omit<React.ComponentProps<"textarea">, "ref">>(
+  (props, ref) => TextareaBase({ ...props, ref } as any),
+);
+Textarea.displayName = "Textarea";
 
 export { Textarea };

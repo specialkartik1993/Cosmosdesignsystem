@@ -4,7 +4,7 @@ import * as React from "react";
 
 import { cn } from "./utils";
 
-function Table({ className, ...props }: React.ComponentProps<"table">) {
+function TableBase({ className, ...props }: React.ComponentProps<"table">) {
   return (
     <div
       data-slot="table-container"
@@ -19,7 +19,12 @@ function Table({ className, ...props }: React.ComponentProps<"table">) {
   );
 }
 
-function TableHeader({ className, ...props }: React.ComponentProps<"thead">) {
+const Table = React.forwardRef<React.ElementRef<"table">, Omit<React.ComponentProps<"table">, "ref">>(
+  (props, ref) => TableBase({ ...props, ref } as any),
+);
+Table.displayName = "Table";
+
+function TableHeaderBase({ className, ...props }: React.ComponentProps<"thead">) {
   return (
     <thead
       data-slot="table-header"
@@ -29,7 +34,12 @@ function TableHeader({ className, ...props }: React.ComponentProps<"thead">) {
   );
 }
 
-function TableBody({ className, ...props }: React.ComponentProps<"tbody">) {
+const TableHeader = React.forwardRef<React.ElementRef<"thead">, Omit<React.ComponentProps<"thead">, "ref">>(
+  (props, ref) => TableHeaderBase({ ...props, ref } as any),
+);
+TableHeader.displayName = "TableHeader";
+
+function TableBodyBase({ className, ...props }: React.ComponentProps<"tbody">) {
   return (
     <tbody
       data-slot="table-body"
@@ -39,7 +49,12 @@ function TableBody({ className, ...props }: React.ComponentProps<"tbody">) {
   );
 }
 
-function TableFooter({ className, ...props }: React.ComponentProps<"tfoot">) {
+const TableBody = React.forwardRef<React.ElementRef<"tbody">, Omit<React.ComponentProps<"tbody">, "ref">>(
+  (props, ref) => TableBodyBase({ ...props, ref } as any),
+);
+TableBody.displayName = "TableBody";
+
+function TableFooterBase({ className, ...props }: React.ComponentProps<"tfoot">) {
   return (
     <tfoot
       data-slot="table-footer"
@@ -52,7 +67,12 @@ function TableFooter({ className, ...props }: React.ComponentProps<"tfoot">) {
   );
 }
 
-function TableRow({ className, ...props }: React.ComponentProps<"tr">) {
+const TableFooter = React.forwardRef<React.ElementRef<"tfoot">, Omit<React.ComponentProps<"tfoot">, "ref">>(
+  (props, ref) => TableFooterBase({ ...props, ref } as any),
+);
+TableFooter.displayName = "TableFooter";
+
+function TableRowBase({ className, ...props }: React.ComponentProps<"tr">) {
   return (
     <tr
       data-slot="table-row"
@@ -65,7 +85,12 @@ function TableRow({ className, ...props }: React.ComponentProps<"tr">) {
   );
 }
 
-function TableHead({ className, ...props }: React.ComponentProps<"th">) {
+const TableRow = React.forwardRef<React.ElementRef<"tr">, Omit<React.ComponentProps<"tr">, "ref">>(
+  (props, ref) => TableRowBase({ ...props, ref } as any),
+);
+TableRow.displayName = "TableRow";
+
+function TableHeadBase({ className, ...props }: React.ComponentProps<"th">) {
   return (
     <th
       data-slot="table-head"
@@ -78,7 +103,12 @@ function TableHead({ className, ...props }: React.ComponentProps<"th">) {
   );
 }
 
-function TableCell({ className, ...props }: React.ComponentProps<"td">) {
+const TableHead = React.forwardRef<React.ElementRef<"th">, Omit<React.ComponentProps<"th">, "ref">>(
+  (props, ref) => TableHeadBase({ ...props, ref } as any),
+);
+TableHead.displayName = "TableHead";
+
+function TableCellBase({ className, ...props }: React.ComponentProps<"td">) {
   return (
     <td
       data-slot="table-cell"
@@ -91,7 +121,12 @@ function TableCell({ className, ...props }: React.ComponentProps<"td">) {
   );
 }
 
-function TableCaption({
+const TableCell = React.forwardRef<React.ElementRef<"td">, Omit<React.ComponentProps<"td">, "ref">>(
+  (props, ref) => TableCellBase({ ...props, ref } as any),
+);
+TableCell.displayName = "TableCell";
+
+function TableCaptionBase({
   className,
   ...props
 }: React.ComponentProps<"caption">) {
@@ -103,6 +138,11 @@ function TableCaption({
     />
   );
 }
+
+const TableCaption = React.forwardRef<React.ElementRef<"caption">, Omit<React.ComponentProps<"caption">, "ref">>(
+  (props, ref) => TableCaptionBase({ ...props, ref } as any),
+);
+TableCaption.displayName = "TableCaption";
 
 export {
   Table,

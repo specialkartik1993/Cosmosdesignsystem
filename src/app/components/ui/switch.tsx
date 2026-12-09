@@ -5,7 +5,7 @@ import * as SwitchPrimitive from "@radix-ui/react-switch";
 
 import { cn } from "./utils";
 
-function Switch({
+function SwitchBase({
   className,
   ...props
 }: React.ComponentProps<typeof SwitchPrimitive.Root>) {
@@ -27,5 +27,10 @@ function Switch({
     </SwitchPrimitive.Root>
   );
 }
+
+const Switch = React.forwardRef<React.ElementRef<typeof SwitchPrimitive.Root>, Omit<React.ComponentProps<typeof SwitchPrimitive.Root>, "ref">>(
+  (props, ref) => SwitchBase({ ...props, ref } as any),
+);
+Switch.displayName = "Switch";
 
 export { Switch };

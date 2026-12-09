@@ -6,7 +6,7 @@ import { MinusIcon } from "lucide-react";
 
 import { cn } from "./utils";
 
-function InputOTP({
+function InputOTPBase({
   className,
   containerClassName,
   ...props
@@ -26,7 +26,14 @@ function InputOTP({
   );
 }
 
-function InputOTPGroup({ className, ...props }: React.ComponentProps<"div">) {
+const InputOTP = React.forwardRef<React.ElementRef<typeof OTPInput>, Omit<React.ComponentProps<typeof OTPInput> & {
+  containerClassName?: string;
+}, "ref">>(
+  (props, ref) => InputOTPBase({ ...props, ref } as any),
+);
+InputOTP.displayName = "InputOTP";
+
+function InputOTPGroupBase({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="input-otp-group"
@@ -36,7 +43,12 @@ function InputOTPGroup({ className, ...props }: React.ComponentProps<"div">) {
   );
 }
 
-function InputOTPSlot({
+const InputOTPGroup = React.forwardRef<React.ElementRef<"div">, Omit<React.ComponentProps<"div">, "ref">>(
+  (props, ref) => InputOTPGroupBase({ ...props, ref } as any),
+);
+InputOTPGroup.displayName = "InputOTPGroup";
+
+function InputOTPSlotBase({
   index,
   className,
   ...props
@@ -66,12 +78,24 @@ function InputOTPSlot({
   );
 }
 
-function InputOTPSeparator({ ...props }: React.ComponentProps<"div">) {
+const InputOTPSlot = React.forwardRef<React.ElementRef<"div">, Omit<React.ComponentProps<"div"> & {
+  index: number;
+}, "ref">>(
+  (props, ref) => InputOTPSlotBase({ ...props, ref } as any),
+);
+InputOTPSlot.displayName = "InputOTPSlot";
+
+function InputOTPSeparatorBase({ ...props }: React.ComponentProps<"div">) {
   return (
     <div data-slot="input-otp-separator" role="separator" {...props}>
       <MinusIcon />
     </div>
   );
 }
+
+const InputOTPSeparator = React.forwardRef<React.ElementRef<"div">, Omit<React.ComponentProps<"div">, "ref">>(
+  (props, ref) => InputOTPSeparatorBase({ ...props, ref } as any),
+);
+InputOTPSeparator.displayName = "InputOTPSeparator";
 
 export { InputOTP, InputOTPGroup, InputOTPSlot, InputOTPSeparator };

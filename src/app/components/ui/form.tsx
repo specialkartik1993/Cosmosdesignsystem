@@ -73,7 +73,7 @@ const FormItemContext = React.createContext<FormItemContextValue>(
   {} as FormItemContextValue,
 );
 
-function FormItem({ className, ...props }: React.ComponentProps<"div">) {
+function FormItemBase({ className, ...props }: React.ComponentProps<"div">) {
   const id = React.useId();
 
   return (
@@ -87,7 +87,12 @@ function FormItem({ className, ...props }: React.ComponentProps<"div">) {
   );
 }
 
-function FormLabel({
+const FormItem = React.forwardRef<React.ElementRef<"div">, Omit<React.ComponentProps<"div">, "ref">>(
+  (props, ref) => FormItemBase({ ...props, ref } as any),
+);
+FormItem.displayName = "FormItem";
+
+function FormLabelBase({
   className,
   ...props
 }: React.ComponentProps<typeof LabelPrimitive.Root>) {
@@ -104,7 +109,12 @@ function FormLabel({
   );
 }
 
-function FormControl({ ...props }: React.ComponentProps<typeof Slot>) {
+const FormLabel = React.forwardRef<React.ElementRef<typeof LabelPrimitive.Root>, Omit<React.ComponentProps<typeof LabelPrimitive.Root>, "ref">>(
+  (props, ref) => FormLabelBase({ ...props, ref } as any),
+);
+FormLabel.displayName = "FormLabel";
+
+function FormControlBase({ ...props }: React.ComponentProps<typeof Slot>) {
   const { error, formItemId, formDescriptionId, formMessageId } =
     useFormField();
 
@@ -123,7 +133,12 @@ function FormControl({ ...props }: React.ComponentProps<typeof Slot>) {
   );
 }
 
-function FormDescription({ className, ...props }: React.ComponentProps<"p">) {
+const FormControl = React.forwardRef<React.ElementRef<typeof Slot>, Omit<React.ComponentProps<typeof Slot>, "ref">>(
+  (props, ref) => FormControlBase({ ...props, ref } as any),
+);
+FormControl.displayName = "FormControl";
+
+function FormDescriptionBase({ className, ...props }: React.ComponentProps<"p">) {
   const { formDescriptionId } = useFormField();
 
   return (
@@ -136,7 +151,12 @@ function FormDescription({ className, ...props }: React.ComponentProps<"p">) {
   );
 }
 
-function FormMessage({ className, ...props }: React.ComponentProps<"p">) {
+const FormDescription = React.forwardRef<React.ElementRef<"p">, Omit<React.ComponentProps<"p">, "ref">>(
+  (props, ref) => FormDescriptionBase({ ...props, ref } as any),
+);
+FormDescription.displayName = "FormDescription";
+
+function FormMessageBase({ className, ...props }: React.ComponentProps<"p">) {
   const { error, formMessageId } = useFormField();
   const body = error ? String(error?.message ?? "") : props.children;
 
@@ -155,6 +175,11 @@ function FormMessage({ className, ...props }: React.ComponentProps<"p">) {
     </p>
   );
 }
+
+const FormMessage = React.forwardRef<React.ElementRef<"p">, Omit<React.ComponentProps<"p">, "ref">>(
+  (props, ref) => FormMessageBase({ ...props, ref } as any),
+);
+FormMessage.displayName = "FormMessage";
 
 export {
   useFormField,

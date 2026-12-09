@@ -34,7 +34,7 @@ function useChart() {
   return context;
 }
 
-function ChartContainer({
+function ChartContainerBase({
   id,
   className,
   children,
@@ -68,6 +68,16 @@ function ChartContainer({
     </ChartContext.Provider>
   );
 }
+
+const ChartContainer = React.forwardRef<React.ElementRef<"div">, Omit<React.ComponentProps<"div"> & {
+  config: ChartConfig;
+  children: React.ComponentProps<
+    typeof RechartsPrimitive.ResponsiveContainer
+  >["children"];
+}, "ref">>(
+  (props, ref) => ChartContainerBase({ ...props, ref } as any),
+);
+ChartContainer.displayName = "ChartContainer";
 
 const ChartStyle = ({ id, config }: { id: string; config: ChartConfig }) => {
   const colorConfig = Object.entries(config).filter(
@@ -104,7 +114,7 @@ ${colorConfig
 
 const ChartTooltip = RechartsPrimitive.Tooltip;
 
-function ChartTooltipContent({
+function ChartTooltipContentBase({
   active,
   payload,
   className,
@@ -248,9 +258,21 @@ function ChartTooltipContent({
   );
 }
 
+const ChartTooltipContent = React.forwardRef<React.ElementRef<typeof RechartsPrimitive.Tooltip>, Omit<React.ComponentProps<typeof RechartsPrimitive.Tooltip> &
+  React.ComponentProps<"div"> & {
+    hideLabel?: boolean;
+    hideIndicator?: boolean;
+    indicator?: "line" | "dot" | "dashed";
+    nameKey?: string;
+    labelKey?: string;
+  }, "ref">>(
+  (props, ref) => ChartTooltipContentBase({ ...props, ref } as any),
+);
+ChartTooltipContent.displayName = "ChartTooltipContent";
+
 const ChartLegend = RechartsPrimitive.Legend;
 
-function ChartLegendContent({
+function ChartLegendContentBase({
   className,
   hideIcon = false,
   payload,
@@ -303,6 +325,15 @@ function ChartLegendContent({
     </div>
   );
 }
+
+const ChartLegendContent = React.forwardRef<React.ElementRef<"div">, Omit<React.ComponentProps<"div"> &
+  Pick<RechartsPrimitive.LegendProps, "payload" | "verticalAlign"> & {
+    hideIcon?: boolean;
+    nameKey?: string;
+  }, "ref">>(
+  (props, ref) => ChartLegendContentBase({ ...props, ref } as any),
+);
+ChartLegendContent.displayName = "ChartLegendContent";
 
 // Helper to extract item config from a payload.
 function getPayloadConfigFromPayload(

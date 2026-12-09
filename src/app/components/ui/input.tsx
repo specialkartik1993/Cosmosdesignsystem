@@ -2,7 +2,7 @@ import * as React from "react";
 
 import { cn } from "./utils";
 
-function Input({ className, type, ...props }: React.ComponentProps<"input">) {
+function InputBase({ className, type, ...props }: React.ComponentProps<"input">) {
   return (
     <input
       type={type}
@@ -17,5 +17,10 @@ function Input({ className, type, ...props }: React.ComponentProps<"input">) {
     />
   );
 }
+
+const Input = React.forwardRef<React.ElementRef<"input">, Omit<React.ComponentProps<"input">, "ref">>(
+  (props, ref) => InputBase({ ...props, ref } as any),
+);
+Input.displayName = "Input";
 
 export { Input };

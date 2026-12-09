@@ -28,7 +28,7 @@ const toggleVariants = cva(
   },
 );
 
-function Toggle({
+function ToggleBase({
   className,
   variant,
   size,
@@ -43,5 +43,11 @@ function Toggle({
     />
   );
 }
+
+const Toggle = React.forwardRef<React.ElementRef<typeof TogglePrimitive.Root>, Omit<React.ComponentProps<typeof TogglePrimitive.Root> &
+  VariantProps<typeof toggleVariants>, "ref">>(
+  (props, ref) => ToggleBase({ ...props, ref } as any),
+);
+Toggle.displayName = "Toggle";
 
 export { Toggle, toggleVariants };

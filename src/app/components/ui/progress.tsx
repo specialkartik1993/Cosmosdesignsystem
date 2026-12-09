@@ -5,7 +5,7 @@ import * as ProgressPrimitive from "@radix-ui/react-progress";
 
 import { cn } from "./utils";
 
-function Progress({
+function ProgressBase({
   className,
   value,
   ...props
@@ -27,5 +27,10 @@ function Progress({
     </ProgressPrimitive.Root>
   );
 }
+
+const Progress = React.forwardRef<React.ElementRef<typeof ProgressPrimitive.Root>, Omit<React.ComponentProps<typeof ProgressPrimitive.Root>, "ref">>(
+  (props, ref) => ProgressBase({ ...props, ref } as any),
+);
+Progress.displayName = "Progress";
 
 export { Progress };

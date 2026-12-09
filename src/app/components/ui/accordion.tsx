@@ -6,13 +6,18 @@ import { ChevronDownIcon } from "lucide-react";
 
 import { cn } from "./utils";
 
-function Accordion({
+function AccordionBase({
   ...props
 }: React.ComponentProps<typeof AccordionPrimitive.Root>) {
   return <AccordionPrimitive.Root data-slot="accordion" {...props} />;
 }
 
-function AccordionItem({
+const Accordion = React.forwardRef<React.ElementRef<typeof AccordionPrimitive.Root>, Omit<React.ComponentProps<typeof AccordionPrimitive.Root>, "ref">>(
+  (props, ref) => AccordionBase({ ...props, ref } as any),
+);
+Accordion.displayName = "Accordion";
+
+function AccordionItemBase({
   className,
   ...props
 }: React.ComponentProps<typeof AccordionPrimitive.Item>) {
@@ -25,7 +30,12 @@ function AccordionItem({
   );
 }
 
-function AccordionTrigger({
+const AccordionItem = React.forwardRef<React.ElementRef<typeof AccordionPrimitive.Item>, Omit<React.ComponentProps<typeof AccordionPrimitive.Item>, "ref">>(
+  (props, ref) => AccordionItemBase({ ...props, ref } as any),
+);
+AccordionItem.displayName = "AccordionItem";
+
+function AccordionTriggerBase({
   className,
   children,
   ...props
@@ -47,7 +57,12 @@ function AccordionTrigger({
   );
 }
 
-function AccordionContent({
+const AccordionTrigger = React.forwardRef<React.ElementRef<typeof AccordionPrimitive.Trigger>, Omit<React.ComponentProps<typeof AccordionPrimitive.Trigger>, "ref">>(
+  (props, ref) => AccordionTriggerBase({ ...props, ref } as any),
+);
+AccordionTrigger.displayName = "AccordionTrigger";
+
+function AccordionContentBase({
   className,
   children,
   ...props
@@ -62,5 +77,10 @@ function AccordionContent({
     </AccordionPrimitive.Content>
   );
 }
+
+const AccordionContent = React.forwardRef<React.ElementRef<typeof AccordionPrimitive.Content>, Omit<React.ComponentProps<typeof AccordionPrimitive.Content>, "ref">>(
+  (props, ref) => AccordionContentBase({ ...props, ref } as any),
+);
+AccordionContent.displayName = "AccordionContent";
 
 export { Accordion, AccordionItem, AccordionTrigger, AccordionContent };

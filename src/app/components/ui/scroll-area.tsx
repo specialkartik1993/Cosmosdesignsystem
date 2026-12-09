@@ -5,7 +5,7 @@ import * as ScrollAreaPrimitive from "@radix-ui/react-scroll-area";
 
 import { cn } from "./utils";
 
-function ScrollArea({
+function ScrollAreaBase({
   className,
   children,
   ...props
@@ -28,7 +28,12 @@ function ScrollArea({
   );
 }
 
-function ScrollBar({
+const ScrollArea = React.forwardRef<React.ElementRef<typeof ScrollAreaPrimitive.Root>, Omit<React.ComponentProps<typeof ScrollAreaPrimitive.Root>, "ref">>(
+  (props, ref) => ScrollAreaBase({ ...props, ref } as any),
+);
+ScrollArea.displayName = "ScrollArea";
+
+function ScrollBarBase({
   className,
   orientation = "vertical",
   ...props
@@ -54,5 +59,10 @@ function ScrollBar({
     </ScrollAreaPrimitive.ScrollAreaScrollbar>
   );
 }
+
+const ScrollBar = React.forwardRef<React.ElementRef<typeof ScrollAreaPrimitive.ScrollAreaScrollbar>, Omit<React.ComponentProps<typeof ScrollAreaPrimitive.ScrollAreaScrollbar>, "ref">>(
+  (props, ref) => ScrollBarBase({ ...props, ref } as any),
+);
+ScrollBar.displayName = "ScrollBar";
 
 export { ScrollArea, ScrollBar };

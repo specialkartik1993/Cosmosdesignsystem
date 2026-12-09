@@ -5,7 +5,7 @@ import * as LabelPrimitive from "@radix-ui/react-label";
 
 import { cn } from "./utils";
 
-function Label({
+function LabelBase({
   className,
   ...props
 }: React.ComponentProps<typeof LabelPrimitive.Root>) {
@@ -20,5 +20,10 @@ function Label({
     />
   );
 }
+
+const Label = React.forwardRef<React.ElementRef<typeof LabelPrimitive.Root>, Omit<React.ComponentProps<typeof LabelPrimitive.Root>, "ref">>(
+  (props, ref) => LabelBase({ ...props, ref } as any),
+);
+Label.displayName = "Label";
 
 export { Label };

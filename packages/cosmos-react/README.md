@@ -10,7 +10,7 @@ Documentation and live examples: https://github.com/specialkartik1993/Cosmosdesi
 npm install @cosmos-ds/react
 ```
 
-Peer dependencies: `react` and `react-dom` (18 or 19). `tailwindcss` v4 is required because the components are styled with Tailwind utility classes.
+Peer dependencies: `react` and `react-dom` (18 or 19). Components forward `ref` on both versions. `tailwindcss` v4 is required because the components are styled with Tailwind utility classes.
 
 ## Set up Tailwind
 

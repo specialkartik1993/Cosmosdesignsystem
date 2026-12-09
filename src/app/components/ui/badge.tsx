@@ -25,7 +25,7 @@ const badgeVariants = cva(
   },
 );
 
-function Badge({
+function BadgeBase({
   className,
   variant,
   asChild = false,
@@ -42,5 +42,11 @@ function Badge({
     />
   );
 }
+
+const Badge = React.forwardRef<React.ElementRef<"span">, Omit<React.ComponentProps<"span"> &
+  VariantProps<typeof badgeVariants> & { asChild?: boolean }, "ref">>(
+  (props, ref) => BadgeBase({ ...props, ref } as any),
+);
+Badge.displayName = "Badge";
 
 export { Badge, badgeVariants };

@@ -10,17 +10,27 @@ function Sheet({ ...props }: React.ComponentProps<typeof SheetPrimitive.Root>) {
   return <SheetPrimitive.Root data-slot="sheet" {...props} />;
 }
 
-function SheetTrigger({
+function SheetTriggerBase({
   ...props
 }: React.ComponentProps<typeof SheetPrimitive.Trigger>) {
   return <SheetPrimitive.Trigger data-slot="sheet-trigger" {...props} />;
 }
 
-function SheetClose({
+const SheetTrigger = React.forwardRef<React.ElementRef<typeof SheetPrimitive.Trigger>, Omit<React.ComponentProps<typeof SheetPrimitive.Trigger>, "ref">>(
+  (props, ref) => SheetTriggerBase({ ...props, ref } as any),
+);
+SheetTrigger.displayName = "SheetTrigger";
+
+function SheetCloseBase({
   ...props
 }: React.ComponentProps<typeof SheetPrimitive.Close>) {
   return <SheetPrimitive.Close data-slot="sheet-close" {...props} />;
 }
+
+const SheetClose = React.forwardRef<React.ElementRef<typeof SheetPrimitive.Close>, Omit<React.ComponentProps<typeof SheetPrimitive.Close>, "ref">>(
+  (props, ref) => SheetCloseBase({ ...props, ref } as any),
+);
+SheetClose.displayName = "SheetClose";
 
 function SheetPortal({
   ...props
@@ -28,7 +38,7 @@ function SheetPortal({
   return <SheetPrimitive.Portal data-slot="sheet-portal" {...props} />;
 }
 
-function SheetOverlay({
+function SheetOverlayBase({
   className,
   ...props
 }: React.ComponentProps<typeof SheetPrimitive.Overlay>) {
@@ -44,7 +54,12 @@ function SheetOverlay({
   );
 }
 
-function SheetContent({
+const SheetOverlay = React.forwardRef<React.ElementRef<typeof SheetPrimitive.Overlay>, Omit<React.ComponentProps<typeof SheetPrimitive.Overlay>, "ref">>(
+  (props, ref) => SheetOverlayBase({ ...props, ref } as any),
+);
+SheetOverlay.displayName = "SheetOverlay";
+
+function SheetContentBase({
   className,
   children,
   side = "right",
@@ -81,7 +96,14 @@ function SheetContent({
   );
 }
 
-function SheetHeader({ className, ...props }: React.ComponentProps<"div">) {
+const SheetContent = React.forwardRef<React.ElementRef<typeof SheetPrimitive.Content>, Omit<React.ComponentProps<typeof SheetPrimitive.Content> & {
+  side?: "top" | "right" | "bottom" | "left";
+}, "ref">>(
+  (props, ref) => SheetContentBase({ ...props, ref } as any),
+);
+SheetContent.displayName = "SheetContent";
+
+function SheetHeaderBase({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="sheet-header"
@@ -91,7 +113,12 @@ function SheetHeader({ className, ...props }: React.ComponentProps<"div">) {
   );
 }
 
-function SheetFooter({ className, ...props }: React.ComponentProps<"div">) {
+const SheetHeader = React.forwardRef<React.ElementRef<"div">, Omit<React.ComponentProps<"div">, "ref">>(
+  (props, ref) => SheetHeaderBase({ ...props, ref } as any),
+);
+SheetHeader.displayName = "SheetHeader";
+
+function SheetFooterBase({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="sheet-footer"
@@ -101,7 +128,12 @@ function SheetFooter({ className, ...props }: React.ComponentProps<"div">) {
   );
 }
 
-function SheetTitle({
+const SheetFooter = React.forwardRef<React.ElementRef<"div">, Omit<React.ComponentProps<"div">, "ref">>(
+  (props, ref) => SheetFooterBase({ ...props, ref } as any),
+);
+SheetFooter.displayName = "SheetFooter";
+
+function SheetTitleBase({
   className,
   ...props
 }: React.ComponentProps<typeof SheetPrimitive.Title>) {
@@ -114,7 +146,12 @@ function SheetTitle({
   );
 }
 
-function SheetDescription({
+const SheetTitle = React.forwardRef<React.ElementRef<typeof SheetPrimitive.Title>, Omit<React.ComponentProps<typeof SheetPrimitive.Title>, "ref">>(
+  (props, ref) => SheetTitleBase({ ...props, ref } as any),
+);
+SheetTitle.displayName = "SheetTitle";
+
+function SheetDescriptionBase({
   className,
   ...props
 }: React.ComponentProps<typeof SheetPrimitive.Description>) {
@@ -126,6 +163,11 @@ function SheetDescription({
     />
   );
 }
+
+const SheetDescription = React.forwardRef<React.ElementRef<typeof SheetPrimitive.Description>, Omit<React.ComponentProps<typeof SheetPrimitive.Description>, "ref">>(
+  (props, ref) => SheetDescriptionBase({ ...props, ref } as any),
+);
+SheetDescription.displayName = "SheetDescription";
 
 export {
   Sheet,

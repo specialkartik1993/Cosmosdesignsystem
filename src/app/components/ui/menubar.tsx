@@ -6,7 +6,7 @@ import { CheckIcon, ChevronRightIcon, CircleIcon } from "lucide-react";
 
 import { cn } from "./utils";
 
-function Menubar({
+function MenubarBase({
   className,
   ...props
 }: React.ComponentProps<typeof MenubarPrimitive.Root>) {
@@ -22,17 +22,27 @@ function Menubar({
   );
 }
 
+const Menubar = React.forwardRef<React.ElementRef<typeof MenubarPrimitive.Root>, Omit<React.ComponentProps<typeof MenubarPrimitive.Root>, "ref">>(
+  (props, ref) => MenubarBase({ ...props, ref } as any),
+);
+Menubar.displayName = "Menubar";
+
 function MenubarMenu({
   ...props
 }: React.ComponentProps<typeof MenubarPrimitive.Menu>) {
   return <MenubarPrimitive.Menu data-slot="menubar-menu" {...props} />;
 }
 
-function MenubarGroup({
+function MenubarGroupBase({
   ...props
 }: React.ComponentProps<typeof MenubarPrimitive.Group>) {
   return <MenubarPrimitive.Group data-slot="menubar-group" {...props} />;
 }
+
+const MenubarGroup = React.forwardRef<React.ElementRef<typeof MenubarPrimitive.Group>, Omit<React.ComponentProps<typeof MenubarPrimitive.Group>, "ref">>(
+  (props, ref) => MenubarGroupBase({ ...props, ref } as any),
+);
+MenubarGroup.displayName = "MenubarGroup";
 
 function MenubarPortal({
   ...props
@@ -40,7 +50,7 @@ function MenubarPortal({
   return <MenubarPrimitive.Portal data-slot="menubar-portal" {...props} />;
 }
 
-function MenubarRadioGroup({
+function MenubarRadioGroupBase({
   ...props
 }: React.ComponentProps<typeof MenubarPrimitive.RadioGroup>) {
   return (
@@ -48,7 +58,12 @@ function MenubarRadioGroup({
   );
 }
 
-function MenubarTrigger({
+const MenubarRadioGroup = React.forwardRef<React.ElementRef<typeof MenubarPrimitive.RadioGroup>, Omit<React.ComponentProps<typeof MenubarPrimitive.RadioGroup>, "ref">>(
+  (props, ref) => MenubarRadioGroupBase({ ...props, ref } as any),
+);
+MenubarRadioGroup.displayName = "MenubarRadioGroup";
+
+function MenubarTriggerBase({
   className,
   ...props
 }: React.ComponentProps<typeof MenubarPrimitive.Trigger>) {
@@ -64,7 +79,12 @@ function MenubarTrigger({
   );
 }
 
-function MenubarContent({
+const MenubarTrigger = React.forwardRef<React.ElementRef<typeof MenubarPrimitive.Trigger>, Omit<React.ComponentProps<typeof MenubarPrimitive.Trigger>, "ref">>(
+  (props, ref) => MenubarTriggerBase({ ...props, ref } as any),
+);
+MenubarTrigger.displayName = "MenubarTrigger";
+
+function MenubarContentBase({
   className,
   align = "start",
   alignOffset = -4,
@@ -88,7 +108,12 @@ function MenubarContent({
   );
 }
 
-function MenubarItem({
+const MenubarContent = React.forwardRef<React.ElementRef<typeof MenubarPrimitive.Content>, Omit<React.ComponentProps<typeof MenubarPrimitive.Content>, "ref">>(
+  (props, ref) => MenubarContentBase({ ...props, ref } as any),
+);
+MenubarContent.displayName = "MenubarContent";
+
+function MenubarItemBase({
   className,
   inset,
   variant = "default",
@@ -111,7 +136,15 @@ function MenubarItem({
   );
 }
 
-function MenubarCheckboxItem({
+const MenubarItem = React.forwardRef<React.ElementRef<typeof MenubarPrimitive.Item>, Omit<React.ComponentProps<typeof MenubarPrimitive.Item> & {
+  inset?: boolean;
+  variant?: "default" | "destructive";
+}, "ref">>(
+  (props, ref) => MenubarItemBase({ ...props, ref } as any),
+);
+MenubarItem.displayName = "MenubarItem";
+
+function MenubarCheckboxItemBase({
   className,
   children,
   checked,
@@ -137,7 +170,12 @@ function MenubarCheckboxItem({
   );
 }
 
-function MenubarRadioItem({
+const MenubarCheckboxItem = React.forwardRef<React.ElementRef<typeof MenubarPrimitive.CheckboxItem>, Omit<React.ComponentProps<typeof MenubarPrimitive.CheckboxItem>, "ref">>(
+  (props, ref) => MenubarCheckboxItemBase({ ...props, ref } as any),
+);
+MenubarCheckboxItem.displayName = "MenubarCheckboxItem";
+
+function MenubarRadioItemBase({
   className,
   children,
   ...props
@@ -161,7 +199,12 @@ function MenubarRadioItem({
   );
 }
 
-function MenubarLabel({
+const MenubarRadioItem = React.forwardRef<React.ElementRef<typeof MenubarPrimitive.RadioItem>, Omit<React.ComponentProps<typeof MenubarPrimitive.RadioItem>, "ref">>(
+  (props, ref) => MenubarRadioItemBase({ ...props, ref } as any),
+);
+MenubarRadioItem.displayName = "MenubarRadioItem";
+
+function MenubarLabelBase({
   className,
   inset,
   ...props
@@ -181,7 +224,14 @@ function MenubarLabel({
   );
 }
 
-function MenubarSeparator({
+const MenubarLabel = React.forwardRef<React.ElementRef<typeof MenubarPrimitive.Label>, Omit<React.ComponentProps<typeof MenubarPrimitive.Label> & {
+  inset?: boolean;
+}, "ref">>(
+  (props, ref) => MenubarLabelBase({ ...props, ref } as any),
+);
+MenubarLabel.displayName = "MenubarLabel";
+
+function MenubarSeparatorBase({
   className,
   ...props
 }: React.ComponentProps<typeof MenubarPrimitive.Separator>) {
@@ -194,7 +244,12 @@ function MenubarSeparator({
   );
 }
 
-function MenubarShortcut({
+const MenubarSeparator = React.forwardRef<React.ElementRef<typeof MenubarPrimitive.Separator>, Omit<React.ComponentProps<typeof MenubarPrimitive.Separator>, "ref">>(
+  (props, ref) => MenubarSeparatorBase({ ...props, ref } as any),
+);
+MenubarSeparator.displayName = "MenubarSeparator";
+
+function MenubarShortcutBase({
   className,
   ...props
 }: React.ComponentProps<"span">) {
@@ -210,13 +265,18 @@ function MenubarShortcut({
   );
 }
 
+const MenubarShortcut = React.forwardRef<React.ElementRef<"span">, Omit<React.ComponentProps<"span">, "ref">>(
+  (props, ref) => MenubarShortcutBase({ ...props, ref } as any),
+);
+MenubarShortcut.displayName = "MenubarShortcut";
+
 function MenubarSub({
   ...props
 }: React.ComponentProps<typeof MenubarPrimitive.Sub>) {
   return <MenubarPrimitive.Sub data-slot="menubar-sub" {...props} />;
 }
 
-function MenubarSubTrigger({
+function MenubarSubTriggerBase({
   className,
   inset,
   children,
@@ -240,7 +300,14 @@ function MenubarSubTrigger({
   );
 }
 
-function MenubarSubContent({
+const MenubarSubTrigger = React.forwardRef<React.ElementRef<typeof MenubarPrimitive.SubTrigger>, Omit<React.ComponentProps<typeof MenubarPrimitive.SubTrigger> & {
+  inset?: boolean;
+}, "ref">>(
+  (props, ref) => MenubarSubTriggerBase({ ...props, ref } as any),
+);
+MenubarSubTrigger.displayName = "MenubarSubTrigger";
+
+function MenubarSubContentBase({
   className,
   ...props
 }: React.ComponentProps<typeof MenubarPrimitive.SubContent>) {
@@ -255,6 +322,11 @@ function MenubarSubContent({
     />
   );
 }
+
+const MenubarSubContent = React.forwardRef<React.ElementRef<typeof MenubarPrimitive.SubContent>, Omit<React.ComponentProps<typeof MenubarPrimitive.SubContent>, "ref">>(
+  (props, ref) => MenubarSubContentBase({ ...props, ref } as any),
+);
+MenubarSubContent.displayName = "MenubarSubContent";
 
 export {
   Menubar,

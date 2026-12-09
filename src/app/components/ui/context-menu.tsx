@@ -12,7 +12,7 @@ function ContextMenu({
   return <ContextMenuPrimitive.Root data-slot="context-menu" {...props} />;
 }
 
-function ContextMenuTrigger({
+function ContextMenuTriggerBase({
   ...props
 }: React.ComponentProps<typeof ContextMenuPrimitive.Trigger>) {
   return (
@@ -20,13 +20,23 @@ function ContextMenuTrigger({
   );
 }
 
-function ContextMenuGroup({
+const ContextMenuTrigger = React.forwardRef<React.ElementRef<typeof ContextMenuPrimitive.Trigger>, Omit<React.ComponentProps<typeof ContextMenuPrimitive.Trigger>, "ref">>(
+  (props, ref) => ContextMenuTriggerBase({ ...props, ref } as any),
+);
+ContextMenuTrigger.displayName = "ContextMenuTrigger";
+
+function ContextMenuGroupBase({
   ...props
 }: React.ComponentProps<typeof ContextMenuPrimitive.Group>) {
   return (
     <ContextMenuPrimitive.Group data-slot="context-menu-group" {...props} />
   );
 }
+
+const ContextMenuGroup = React.forwardRef<React.ElementRef<typeof ContextMenuPrimitive.Group>, Omit<React.ComponentProps<typeof ContextMenuPrimitive.Group>, "ref">>(
+  (props, ref) => ContextMenuGroupBase({ ...props, ref } as any),
+);
+ContextMenuGroup.displayName = "ContextMenuGroup";
 
 function ContextMenuPortal({
   ...props
@@ -42,7 +52,7 @@ function ContextMenuSub({
   return <ContextMenuPrimitive.Sub data-slot="context-menu-sub" {...props} />;
 }
 
-function ContextMenuRadioGroup({
+function ContextMenuRadioGroupBase({
   ...props
 }: React.ComponentProps<typeof ContextMenuPrimitive.RadioGroup>) {
   return (
@@ -53,7 +63,12 @@ function ContextMenuRadioGroup({
   );
 }
 
-function ContextMenuSubTrigger({
+const ContextMenuRadioGroup = React.forwardRef<React.ElementRef<typeof ContextMenuPrimitive.RadioGroup>, Omit<React.ComponentProps<typeof ContextMenuPrimitive.RadioGroup>, "ref">>(
+  (props, ref) => ContextMenuRadioGroupBase({ ...props, ref } as any),
+);
+ContextMenuRadioGroup.displayName = "ContextMenuRadioGroup";
+
+function ContextMenuSubTriggerBase({
   className,
   inset,
   children,
@@ -77,7 +92,14 @@ function ContextMenuSubTrigger({
   );
 }
 
-function ContextMenuSubContent({
+const ContextMenuSubTrigger = React.forwardRef<React.ElementRef<typeof ContextMenuPrimitive.SubTrigger>, Omit<React.ComponentProps<typeof ContextMenuPrimitive.SubTrigger> & {
+  inset?: boolean;
+}, "ref">>(
+  (props, ref) => ContextMenuSubTriggerBase({ ...props, ref } as any),
+);
+ContextMenuSubTrigger.displayName = "ContextMenuSubTrigger";
+
+function ContextMenuSubContentBase({
   className,
   ...props
 }: React.ComponentProps<typeof ContextMenuPrimitive.SubContent>) {
@@ -93,7 +115,12 @@ function ContextMenuSubContent({
   );
 }
 
-function ContextMenuContent({
+const ContextMenuSubContent = React.forwardRef<React.ElementRef<typeof ContextMenuPrimitive.SubContent>, Omit<React.ComponentProps<typeof ContextMenuPrimitive.SubContent>, "ref">>(
+  (props, ref) => ContextMenuSubContentBase({ ...props, ref } as any),
+);
+ContextMenuSubContent.displayName = "ContextMenuSubContent";
+
+function ContextMenuContentBase({
   className,
   ...props
 }: React.ComponentProps<typeof ContextMenuPrimitive.Content>) {
@@ -111,7 +138,12 @@ function ContextMenuContent({
   );
 }
 
-function ContextMenuItem({
+const ContextMenuContent = React.forwardRef<React.ElementRef<typeof ContextMenuPrimitive.Content>, Omit<React.ComponentProps<typeof ContextMenuPrimitive.Content>, "ref">>(
+  (props, ref) => ContextMenuContentBase({ ...props, ref } as any),
+);
+ContextMenuContent.displayName = "ContextMenuContent";
+
+function ContextMenuItemBase({
   className,
   inset,
   variant = "default",
@@ -134,7 +166,15 @@ function ContextMenuItem({
   );
 }
 
-function ContextMenuCheckboxItem({
+const ContextMenuItem = React.forwardRef<React.ElementRef<typeof ContextMenuPrimitive.Item>, Omit<React.ComponentProps<typeof ContextMenuPrimitive.Item> & {
+  inset?: boolean;
+  variant?: "default" | "destructive";
+}, "ref">>(
+  (props, ref) => ContextMenuItemBase({ ...props, ref } as any),
+);
+ContextMenuItem.displayName = "ContextMenuItem";
+
+function ContextMenuCheckboxItemBase({
   className,
   children,
   checked,
@@ -160,7 +200,12 @@ function ContextMenuCheckboxItem({
   );
 }
 
-function ContextMenuRadioItem({
+const ContextMenuCheckboxItem = React.forwardRef<React.ElementRef<typeof ContextMenuPrimitive.CheckboxItem>, Omit<React.ComponentProps<typeof ContextMenuPrimitive.CheckboxItem>, "ref">>(
+  (props, ref) => ContextMenuCheckboxItemBase({ ...props, ref } as any),
+);
+ContextMenuCheckboxItem.displayName = "ContextMenuCheckboxItem";
+
+function ContextMenuRadioItemBase({
   className,
   children,
   ...props
@@ -184,7 +229,12 @@ function ContextMenuRadioItem({
   );
 }
 
-function ContextMenuLabel({
+const ContextMenuRadioItem = React.forwardRef<React.ElementRef<typeof ContextMenuPrimitive.RadioItem>, Omit<React.ComponentProps<typeof ContextMenuPrimitive.RadioItem>, "ref">>(
+  (props, ref) => ContextMenuRadioItemBase({ ...props, ref } as any),
+);
+ContextMenuRadioItem.displayName = "ContextMenuRadioItem";
+
+function ContextMenuLabelBase({
   className,
   inset,
   ...props
@@ -204,7 +254,14 @@ function ContextMenuLabel({
   );
 }
 
-function ContextMenuSeparator({
+const ContextMenuLabel = React.forwardRef<React.ElementRef<typeof ContextMenuPrimitive.Label>, Omit<React.ComponentProps<typeof ContextMenuPrimitive.Label> & {
+  inset?: boolean;
+}, "ref">>(
+  (props, ref) => ContextMenuLabelBase({ ...props, ref } as any),
+);
+ContextMenuLabel.displayName = "ContextMenuLabel";
+
+function ContextMenuSeparatorBase({
   className,
   ...props
 }: React.ComponentProps<typeof ContextMenuPrimitive.Separator>) {
@@ -217,7 +274,12 @@ function ContextMenuSeparator({
   );
 }
 
-function ContextMenuShortcut({
+const ContextMenuSeparator = React.forwardRef<React.ElementRef<typeof ContextMenuPrimitive.Separator>, Omit<React.ComponentProps<typeof ContextMenuPrimitive.Separator>, "ref">>(
+  (props, ref) => ContextMenuSeparatorBase({ ...props, ref } as any),
+);
+ContextMenuSeparator.displayName = "ContextMenuSeparator";
+
+function ContextMenuShortcutBase({
   className,
   ...props
 }: React.ComponentProps<"span">) {
@@ -232,6 +294,11 @@ function ContextMenuShortcut({
     />
   );
 }
+
+const ContextMenuShortcut = React.forwardRef<React.ElementRef<"span">, Omit<React.ComponentProps<"span">, "ref">>(
+  (props, ref) => ContextMenuShortcutBase({ ...props, ref } as any),
+);
+ContextMenuShortcut.displayName = "ContextMenuShortcut";
 
 export {
   ContextMenu,

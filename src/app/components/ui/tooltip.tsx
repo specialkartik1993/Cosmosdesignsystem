@@ -28,13 +28,18 @@ function Tooltip({
   );
 }
 
-function TooltipTrigger({
+function TooltipTriggerBase({
   ...props
 }: React.ComponentProps<typeof TooltipPrimitive.Trigger>) {
   return <TooltipPrimitive.Trigger data-slot="tooltip-trigger" {...props} />;
 }
 
-function TooltipContent({
+const TooltipTrigger = React.forwardRef<React.ElementRef<typeof TooltipPrimitive.Trigger>, Omit<React.ComponentProps<typeof TooltipPrimitive.Trigger>, "ref">>(
+  (props, ref) => TooltipTriggerBase({ ...props, ref } as any),
+);
+TooltipTrigger.displayName = "TooltipTrigger";
+
+function TooltipContentBase({
   className,
   sideOffset = 0,
   children,
@@ -57,5 +62,10 @@ function TooltipContent({
     </TooltipPrimitive.Portal>
   );
 }
+
+const TooltipContent = React.forwardRef<React.ElementRef<typeof TooltipPrimitive.Content>, Omit<React.ComponentProps<typeof TooltipPrimitive.Content>, "ref">>(
+  (props, ref) => TooltipContentBase({ ...props, ref } as any),
+);
+TooltipContent.displayName = "TooltipContent";
 
 export { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider };

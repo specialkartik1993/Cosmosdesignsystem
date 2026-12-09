@@ -19,7 +19,7 @@ const alertVariants = cva(
   },
 );
 
-function Alert({
+function AlertBase({
   className,
   variant,
   ...props
@@ -34,7 +34,12 @@ function Alert({
   );
 }
 
-function AlertTitle({ className, ...props }: React.ComponentProps<"div">) {
+const Alert = React.forwardRef<React.ElementRef<"div">, Omit<React.ComponentProps<"div"> & VariantProps<typeof alertVariants>, "ref">>(
+  (props, ref) => AlertBase({ ...props, ref } as any),
+);
+Alert.displayName = "Alert";
+
+function AlertTitleBase({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="alert-title"
@@ -47,7 +52,12 @@ function AlertTitle({ className, ...props }: React.ComponentProps<"div">) {
   );
 }
 
-function AlertDescription({
+const AlertTitle = React.forwardRef<React.ElementRef<"div">, Omit<React.ComponentProps<"div">, "ref">>(
+  (props, ref) => AlertTitleBase({ ...props, ref } as any),
+);
+AlertTitle.displayName = "AlertTitle";
+
+function AlertDescriptionBase({
   className,
   ...props
 }: React.ComponentProps<"div">) {
@@ -62,5 +72,10 @@ function AlertDescription({
     />
   );
 }
+
+const AlertDescription = React.forwardRef<React.ElementRef<"div">, Omit<React.ComponentProps<"div">, "ref">>(
+  (props, ref) => AlertDescriptionBase({ ...props, ref } as any),
+);
+AlertDescription.displayName = "AlertDescription";
 
 export { Alert, AlertTitle, AlertDescription };

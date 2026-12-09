@@ -6,7 +6,7 @@ import { CheckIcon } from "lucide-react";
 
 import { cn } from "./utils";
 
-function Checkbox({
+function CheckboxBase({
   className,
   ...props
 }: React.ComponentProps<typeof CheckboxPrimitive.Root>) {
@@ -28,5 +28,10 @@ function Checkbox({
     </CheckboxPrimitive.Root>
   );
 }
+
+const Checkbox = React.forwardRef<React.ElementRef<typeof CheckboxPrimitive.Root>, Omit<React.ComponentProps<typeof CheckboxPrimitive.Root>, "ref">>(
+  (props, ref) => CheckboxBase({ ...props, ref } as any),
+);
+Checkbox.displayName = "Checkbox";
 
 export { Checkbox };

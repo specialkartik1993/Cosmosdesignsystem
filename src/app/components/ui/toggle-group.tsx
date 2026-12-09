@@ -14,7 +14,7 @@ const ToggleGroupContext = React.createContext<
   variant: "default",
 });
 
-function ToggleGroup({
+function ToggleGroupBase({
   className,
   variant,
   size,
@@ -40,7 +40,13 @@ function ToggleGroup({
   );
 }
 
-function ToggleGroupItem({
+const ToggleGroup = React.forwardRef<React.ElementRef<typeof ToggleGroupPrimitive.Root>, Omit<React.ComponentProps<typeof ToggleGroupPrimitive.Root> &
+  VariantProps<typeof toggleVariants>, "ref">>(
+  (props, ref) => ToggleGroupBase({ ...props, ref } as any),
+);
+ToggleGroup.displayName = "ToggleGroup";
+
+function ToggleGroupItemBase({
   className,
   children,
   variant,
@@ -69,5 +75,11 @@ function ToggleGroupItem({
     </ToggleGroupPrimitive.Item>
   );
 }
+
+const ToggleGroupItem = React.forwardRef<React.ElementRef<typeof ToggleGroupPrimitive.Item>, Omit<React.ComponentProps<typeof ToggleGroupPrimitive.Item> &
+  VariantProps<typeof toggleVariants>, "ref">>(
+  (props, ref) => ToggleGroupItemBase({ ...props, ref } as any),
+);
+ToggleGroupItem.displayName = "ToggleGroupItem";
 
 export { ToggleGroup, ToggleGroupItem };

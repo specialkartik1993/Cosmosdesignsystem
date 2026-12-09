@@ -5,29 +5,49 @@ import { Drawer as DrawerPrimitive } from "vaul";
 
 import { cn } from "./utils";
 
-function Drawer({
+function DrawerBase({
   ...props
 }: React.ComponentProps<typeof DrawerPrimitive.Root>) {
   return <DrawerPrimitive.Root data-slot="drawer" {...props} />;
 }
 
-function DrawerTrigger({
+const Drawer = React.forwardRef<React.ElementRef<typeof DrawerPrimitive.Root>, Omit<React.ComponentProps<typeof DrawerPrimitive.Root>, "ref">>(
+  (props, ref) => DrawerBase({ ...props, ref } as any),
+);
+Drawer.displayName = "Drawer";
+
+function DrawerTriggerBase({
   ...props
 }: React.ComponentProps<typeof DrawerPrimitive.Trigger>) {
   return <DrawerPrimitive.Trigger data-slot="drawer-trigger" {...props} />;
 }
 
-function DrawerPortal({
+const DrawerTrigger = React.forwardRef<React.ElementRef<typeof DrawerPrimitive.Trigger>, Omit<React.ComponentProps<typeof DrawerPrimitive.Trigger>, "ref">>(
+  (props, ref) => DrawerTriggerBase({ ...props, ref } as any),
+);
+DrawerTrigger.displayName = "DrawerTrigger";
+
+function DrawerPortalBase({
   ...props
 }: React.ComponentProps<typeof DrawerPrimitive.Portal>) {
   return <DrawerPrimitive.Portal data-slot="drawer-portal" {...props} />;
 }
 
-function DrawerClose({
+const DrawerPortal = React.forwardRef<React.ElementRef<typeof DrawerPrimitive.Portal>, Omit<React.ComponentProps<typeof DrawerPrimitive.Portal>, "ref">>(
+  (props, ref) => DrawerPortalBase({ ...props, ref } as any),
+);
+DrawerPortal.displayName = "DrawerPortal";
+
+function DrawerCloseBase({
   ...props
 }: React.ComponentProps<typeof DrawerPrimitive.Close>) {
   return <DrawerPrimitive.Close data-slot="drawer-close" {...props} />;
 }
+
+const DrawerClose = React.forwardRef<React.ElementRef<typeof DrawerPrimitive.Close>, Omit<React.ComponentProps<typeof DrawerPrimitive.Close>, "ref">>(
+  (props, ref) => DrawerCloseBase({ ...props, ref } as any),
+);
+DrawerClose.displayName = "DrawerClose";
 
 const DrawerOverlay = React.forwardRef<
   React.ComponentRef<typeof DrawerPrimitive.Overlay>,
@@ -45,7 +65,7 @@ const DrawerOverlay = React.forwardRef<
 ));
 DrawerOverlay.displayName = "DrawerOverlay";
 
-function DrawerContent({
+function DrawerContentBase({
   className,
   children,
   ...props
@@ -72,7 +92,12 @@ function DrawerContent({
   );
 }
 
-function DrawerHeader({ className, ...props }: React.ComponentProps<"div">) {
+const DrawerContent = React.forwardRef<React.ElementRef<typeof DrawerPrimitive.Content>, Omit<React.ComponentProps<typeof DrawerPrimitive.Content>, "ref">>(
+  (props, ref) => DrawerContentBase({ ...props, ref } as any),
+);
+DrawerContent.displayName = "DrawerContent";
+
+function DrawerHeaderBase({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="drawer-header"
@@ -82,7 +107,12 @@ function DrawerHeader({ className, ...props }: React.ComponentProps<"div">) {
   );
 }
 
-function DrawerFooter({ className, ...props }: React.ComponentProps<"div">) {
+const DrawerHeader = React.forwardRef<React.ElementRef<"div">, Omit<React.ComponentProps<"div">, "ref">>(
+  (props, ref) => DrawerHeaderBase({ ...props, ref } as any),
+);
+DrawerHeader.displayName = "DrawerHeader";
+
+function DrawerFooterBase({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="drawer-footer"
@@ -92,7 +122,12 @@ function DrawerFooter({ className, ...props }: React.ComponentProps<"div">) {
   );
 }
 
-function DrawerTitle({
+const DrawerFooter = React.forwardRef<React.ElementRef<"div">, Omit<React.ComponentProps<"div">, "ref">>(
+  (props, ref) => DrawerFooterBase({ ...props, ref } as any),
+);
+DrawerFooter.displayName = "DrawerFooter";
+
+function DrawerTitleBase({
   className,
   ...props
 }: React.ComponentProps<typeof DrawerPrimitive.Title>) {
@@ -105,7 +140,12 @@ function DrawerTitle({
   );
 }
 
-function DrawerDescription({
+const DrawerTitle = React.forwardRef<React.ElementRef<typeof DrawerPrimitive.Title>, Omit<React.ComponentProps<typeof DrawerPrimitive.Title>, "ref">>(
+  (props, ref) => DrawerTitleBase({ ...props, ref } as any),
+);
+DrawerTitle.displayName = "DrawerTitle";
+
+function DrawerDescriptionBase({
   className,
   ...props
 }: React.ComponentProps<typeof DrawerPrimitive.Description>) {
@@ -117,6 +157,11 @@ function DrawerDescription({
     />
   );
 }
+
+const DrawerDescription = React.forwardRef<React.ElementRef<typeof DrawerPrimitive.Description>, Omit<React.ComponentProps<typeof DrawerPrimitive.Description>, "ref">>(
+  (props, ref) => DrawerDescriptionBase({ ...props, ref } as any),
+);
+DrawerDescription.displayName = "DrawerDescription";
 
 export {
   Drawer,

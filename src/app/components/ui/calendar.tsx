@@ -7,7 +7,7 @@ import { DayPicker } from "react-day-picker";
 import { cn } from "./utils";
 import { buttonVariants } from "./button";
 
-function Calendar({
+function CalendarBase({
   className,
   classNames,
   showOutsideDays = true,
@@ -71,5 +71,10 @@ function Calendar({
     />
   );
 }
+
+const Calendar = React.forwardRef<React.ElementRef<typeof DayPicker>, Omit<React.ComponentProps<typeof DayPicker>, "ref">>(
+  (props, ref) => CalendarBase({ ...props, ref } as any),
+);
+Calendar.displayName = "Calendar";
 
 export { Calendar };

@@ -5,7 +5,7 @@ import { ChevronDownIcon } from "lucide-react";
 
 import { cn } from "./utils";
 
-function NavigationMenu({
+function NavigationMenuBase({
   className,
   children,
   viewport = true,
@@ -29,7 +29,14 @@ function NavigationMenu({
   );
 }
 
-function NavigationMenuList({
+const NavigationMenu = React.forwardRef<React.ElementRef<typeof NavigationMenuPrimitive.Root>, Omit<React.ComponentProps<typeof NavigationMenuPrimitive.Root> & {
+  viewport?: boolean;
+}, "ref">>(
+  (props, ref) => NavigationMenuBase({ ...props, ref } as any),
+);
+NavigationMenu.displayName = "NavigationMenu";
+
+function NavigationMenuListBase({
   className,
   ...props
 }: React.ComponentProps<typeof NavigationMenuPrimitive.List>) {
@@ -45,7 +52,12 @@ function NavigationMenuList({
   );
 }
 
-function NavigationMenuItem({
+const NavigationMenuList = React.forwardRef<React.ElementRef<typeof NavigationMenuPrimitive.List>, Omit<React.ComponentProps<typeof NavigationMenuPrimitive.List>, "ref">>(
+  (props, ref) => NavigationMenuListBase({ ...props, ref } as any),
+);
+NavigationMenuList.displayName = "NavigationMenuList";
+
+function NavigationMenuItemBase({
   className,
   ...props
 }: React.ComponentProps<typeof NavigationMenuPrimitive.Item>) {
@@ -58,11 +70,16 @@ function NavigationMenuItem({
   );
 }
 
+const NavigationMenuItem = React.forwardRef<React.ElementRef<typeof NavigationMenuPrimitive.Item>, Omit<React.ComponentProps<typeof NavigationMenuPrimitive.Item>, "ref">>(
+  (props, ref) => NavigationMenuItemBase({ ...props, ref } as any),
+);
+NavigationMenuItem.displayName = "NavigationMenuItem";
+
 const navigationMenuTriggerStyle = cva(
   "group inline-flex h-9 w-max items-center justify-center rounded-md bg-background px-4 py-2 text-sm font-medium hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground disabled:pointer-events-none disabled:opacity-50 data-[state=open]:hover:bg-accent data-[state=open]:text-accent-foreground data-[state=open]:focus:bg-accent data-[state=open]:bg-accent/50 focus-visible:ring-ring/50 outline-none transition-[color,box-shadow] focus-visible:ring-[3px] focus-visible:outline-1",
 );
 
-function NavigationMenuTrigger({
+function NavigationMenuTriggerBase({
   className,
   children,
   ...props
@@ -82,7 +99,12 @@ function NavigationMenuTrigger({
   );
 }
 
-function NavigationMenuContent({
+const NavigationMenuTrigger = React.forwardRef<React.ElementRef<typeof NavigationMenuPrimitive.Trigger>, Omit<React.ComponentProps<typeof NavigationMenuPrimitive.Trigger>, "ref">>(
+  (props, ref) => NavigationMenuTriggerBase({ ...props, ref } as any),
+);
+NavigationMenuTrigger.displayName = "NavigationMenuTrigger";
+
+function NavigationMenuContentBase({
   className,
   ...props
 }: React.ComponentProps<typeof NavigationMenuPrimitive.Content>) {
@@ -99,7 +121,12 @@ function NavigationMenuContent({
   );
 }
 
-function NavigationMenuViewport({
+const NavigationMenuContent = React.forwardRef<React.ElementRef<typeof NavigationMenuPrimitive.Content>, Omit<React.ComponentProps<typeof NavigationMenuPrimitive.Content>, "ref">>(
+  (props, ref) => NavigationMenuContentBase({ ...props, ref } as any),
+);
+NavigationMenuContent.displayName = "NavigationMenuContent";
+
+function NavigationMenuViewportBase({
   className,
   ...props
 }: React.ComponentProps<typeof NavigationMenuPrimitive.Viewport>) {
@@ -121,7 +148,12 @@ function NavigationMenuViewport({
   );
 }
 
-function NavigationMenuLink({
+const NavigationMenuViewport = React.forwardRef<React.ElementRef<typeof NavigationMenuPrimitive.Viewport>, Omit<React.ComponentProps<typeof NavigationMenuPrimitive.Viewport>, "ref">>(
+  (props, ref) => NavigationMenuViewportBase({ ...props, ref } as any),
+);
+NavigationMenuViewport.displayName = "NavigationMenuViewport";
+
+function NavigationMenuLinkBase({
   className,
   ...props
 }: React.ComponentProps<typeof NavigationMenuPrimitive.Link>) {
@@ -137,7 +169,12 @@ function NavigationMenuLink({
   );
 }
 
-function NavigationMenuIndicator({
+const NavigationMenuLink = React.forwardRef<React.ElementRef<typeof NavigationMenuPrimitive.Link>, Omit<React.ComponentProps<typeof NavigationMenuPrimitive.Link>, "ref">>(
+  (props, ref) => NavigationMenuLinkBase({ ...props, ref } as any),
+);
+NavigationMenuLink.displayName = "NavigationMenuLink";
+
+function NavigationMenuIndicatorBase({
   className,
   ...props
 }: React.ComponentProps<typeof NavigationMenuPrimitive.Indicator>) {
@@ -154,6 +191,11 @@ function NavigationMenuIndicator({
     </NavigationMenuPrimitive.Indicator>
   );
 }
+
+const NavigationMenuIndicator = React.forwardRef<React.ElementRef<typeof NavigationMenuPrimitive.Indicator>, Omit<React.ComponentProps<typeof NavigationMenuPrimitive.Indicator>, "ref">>(
+  (props, ref) => NavigationMenuIndicatorBase({ ...props, ref } as any),
+);
+NavigationMenuIndicator.displayName = "NavigationMenuIndicator";
 
 export {
   NavigationMenu,

@@ -5,7 +5,7 @@ import * as SliderPrimitive from "@radix-ui/react-slider";
 
 import { cn } from "./utils";
 
-function Slider({
+function SliderBase({
   className,
   defaultValue,
   value,
@@ -59,5 +59,10 @@ function Slider({
     </SliderPrimitive.Root>
   );
 }
+
+const Slider = React.forwardRef<React.ElementRef<typeof SliderPrimitive.Root>, Omit<React.ComponentProps<typeof SliderPrimitive.Root>, "ref">>(
+  (props, ref) => SliderBase({ ...props, ref } as any),
+);
+Slider.displayName = "Slider";
 
 export { Slider };

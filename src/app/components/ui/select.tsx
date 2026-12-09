@@ -16,19 +16,29 @@ function Select({
   return <SelectPrimitive.Root data-slot="select" {...props} />;
 }
 
-function SelectGroup({
+function SelectGroupBase({
   ...props
 }: React.ComponentProps<typeof SelectPrimitive.Group>) {
   return <SelectPrimitive.Group data-slot="select-group" {...props} />;
 }
 
-function SelectValue({
+const SelectGroup = React.forwardRef<React.ElementRef<typeof SelectPrimitive.Group>, Omit<React.ComponentProps<typeof SelectPrimitive.Group>, "ref">>(
+  (props, ref) => SelectGroupBase({ ...props, ref } as any),
+);
+SelectGroup.displayName = "SelectGroup";
+
+function SelectValueBase({
   ...props
 }: React.ComponentProps<typeof SelectPrimitive.Value>) {
   return <SelectPrimitive.Value data-slot="select-value" {...props} />;
 }
 
-function SelectTrigger({
+const SelectValue = React.forwardRef<React.ElementRef<typeof SelectPrimitive.Value>, Omit<React.ComponentProps<typeof SelectPrimitive.Value>, "ref">>(
+  (props, ref) => SelectValueBase({ ...props, ref } as any),
+);
+SelectValue.displayName = "SelectValue";
+
+function SelectTriggerBase({
   className,
   size = "default",
   children,
@@ -54,7 +64,14 @@ function SelectTrigger({
   );
 }
 
-function SelectContent({
+const SelectTrigger = React.forwardRef<React.ElementRef<typeof SelectPrimitive.Trigger>, Omit<React.ComponentProps<typeof SelectPrimitive.Trigger> & {
+  size?: "sm" | "default";
+}, "ref">>(
+  (props, ref) => SelectTriggerBase({ ...props, ref } as any),
+);
+SelectTrigger.displayName = "SelectTrigger";
+
+function SelectContentBase({
   className,
   children,
   position = "popper",
@@ -89,7 +106,12 @@ function SelectContent({
   );
 }
 
-function SelectLabel({
+const SelectContent = React.forwardRef<React.ElementRef<typeof SelectPrimitive.Content>, Omit<React.ComponentProps<typeof SelectPrimitive.Content>, "ref">>(
+  (props, ref) => SelectContentBase({ ...props, ref } as any),
+);
+SelectContent.displayName = "SelectContent";
+
+function SelectLabelBase({
   className,
   ...props
 }: React.ComponentProps<typeof SelectPrimitive.Label>) {
@@ -102,7 +124,12 @@ function SelectLabel({
   );
 }
 
-function SelectItem({
+const SelectLabel = React.forwardRef<React.ElementRef<typeof SelectPrimitive.Label>, Omit<React.ComponentProps<typeof SelectPrimitive.Label>, "ref">>(
+  (props, ref) => SelectLabelBase({ ...props, ref } as any),
+);
+SelectLabel.displayName = "SelectLabel";
+
+function SelectItemBase({
   className,
   children,
   ...props
@@ -126,7 +153,12 @@ function SelectItem({
   );
 }
 
-function SelectSeparator({
+const SelectItem = React.forwardRef<React.ElementRef<typeof SelectPrimitive.Item>, Omit<React.ComponentProps<typeof SelectPrimitive.Item>, "ref">>(
+  (props, ref) => SelectItemBase({ ...props, ref } as any),
+);
+SelectItem.displayName = "SelectItem";
+
+function SelectSeparatorBase({
   className,
   ...props
 }: React.ComponentProps<typeof SelectPrimitive.Separator>) {
@@ -139,7 +171,12 @@ function SelectSeparator({
   );
 }
 
-function SelectScrollUpButton({
+const SelectSeparator = React.forwardRef<React.ElementRef<typeof SelectPrimitive.Separator>, Omit<React.ComponentProps<typeof SelectPrimitive.Separator>, "ref">>(
+  (props, ref) => SelectSeparatorBase({ ...props, ref } as any),
+);
+SelectSeparator.displayName = "SelectSeparator";
+
+function SelectScrollUpButtonBase({
   className,
   ...props
 }: React.ComponentProps<typeof SelectPrimitive.ScrollUpButton>) {
@@ -157,7 +194,12 @@ function SelectScrollUpButton({
   );
 }
 
-function SelectScrollDownButton({
+const SelectScrollUpButton = React.forwardRef<React.ElementRef<typeof SelectPrimitive.ScrollUpButton>, Omit<React.ComponentProps<typeof SelectPrimitive.ScrollUpButton>, "ref">>(
+  (props, ref) => SelectScrollUpButtonBase({ ...props, ref } as any),
+);
+SelectScrollUpButton.displayName = "SelectScrollUpButton";
+
+function SelectScrollDownButtonBase({
   className,
   ...props
 }: React.ComponentProps<typeof SelectPrimitive.ScrollDownButton>) {
@@ -174,6 +216,11 @@ function SelectScrollDownButton({
     </SelectPrimitive.ScrollDownButton>
   );
 }
+
+const SelectScrollDownButton = React.forwardRef<React.ElementRef<typeof SelectPrimitive.ScrollDownButton>, Omit<React.ComponentProps<typeof SelectPrimitive.ScrollDownButton>, "ref">>(
+  (props, ref) => SelectScrollDownButtonBase({ ...props, ref } as any),
+);
+SelectScrollDownButton.displayName = "SelectScrollDownButton";
 
 export {
   Select,

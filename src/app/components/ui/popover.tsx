@@ -11,13 +11,18 @@ function Popover({
   return <PopoverPrimitive.Root data-slot="popover" {...props} />;
 }
 
-function PopoverTrigger({
+function PopoverTriggerBase({
   ...props
 }: React.ComponentProps<typeof PopoverPrimitive.Trigger>) {
   return <PopoverPrimitive.Trigger data-slot="popover-trigger" {...props} />;
 }
 
-function PopoverContent({
+const PopoverTrigger = React.forwardRef<React.ElementRef<typeof PopoverPrimitive.Trigger>, Omit<React.ComponentProps<typeof PopoverPrimitive.Trigger>, "ref">>(
+  (props, ref) => PopoverTriggerBase({ ...props, ref } as any),
+);
+PopoverTrigger.displayName = "PopoverTrigger";
+
+function PopoverContentBase({
   className,
   align = "center",
   sideOffset = 4,
@@ -39,10 +44,20 @@ function PopoverContent({
   );
 }
 
-function PopoverAnchor({
+const PopoverContent = React.forwardRef<React.ElementRef<typeof PopoverPrimitive.Content>, Omit<React.ComponentProps<typeof PopoverPrimitive.Content>, "ref">>(
+  (props, ref) => PopoverContentBase({ ...props, ref } as any),
+);
+PopoverContent.displayName = "PopoverContent";
+
+function PopoverAnchorBase({
   ...props
 }: React.ComponentProps<typeof PopoverPrimitive.Anchor>) {
   return <PopoverPrimitive.Anchor data-slot="popover-anchor" {...props} />;
 }
+
+const PopoverAnchor = React.forwardRef<React.ElementRef<typeof PopoverPrimitive.Anchor>, Omit<React.ComponentProps<typeof PopoverPrimitive.Anchor>, "ref">>(
+  (props, ref) => PopoverAnchorBase({ ...props, ref } as any),
+);
+PopoverAnchor.displayName = "PopoverAnchor";
 
 export { Popover, PopoverTrigger, PopoverContent, PopoverAnchor };
