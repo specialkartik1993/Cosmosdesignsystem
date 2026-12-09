@@ -11,6 +11,9 @@ export function usePageAnalytics() {
   const lastTracked = useRef('');
 
   useEffect(() => {
+    // Local development and forks should not write to the production analytics.
+    if (import.meta.env.DEV) return;
+
     const path = location.pathname;
     if (path === lastTracked.current) return;
     lastTracked.current = path;

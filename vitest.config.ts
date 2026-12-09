@@ -17,6 +17,7 @@ export default defineConfig({
     css: true,
     include: [
       'src/**/*.{test,spec}.{ts,tsx}',
+      'supabase/**/*.{test,spec}.ts',
     ],
     exclude: [
       'node_modules',

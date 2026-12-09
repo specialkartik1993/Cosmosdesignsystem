@@ -2,6 +2,13 @@ import { Hono } from "npm:hono";
 import { cors } from "npm:hono/cors";
 import { logger } from "npm:hono/logger";
 import * as kv from "./kv_store.tsx";
+import {
+  MAX_BODY_BYTES,
+  clampInt,
+  createRateLimiter,
+  parseFeedback,
+  validatePagePath,
+} from "./validation.ts";
 
 const app = new Hono();
 
@@ -12,7 +19,7 @@ app.use(
   cors({
     origin: "*",
     allowHeaders: ["Content-Type", "Authorization"],
-    allowMethods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    allowMethods: ["GET", "POST", "OPTIONS"],
     exposeHeaders: ["Content-Length"],
     maxAge: 600,
   }),
@@ -86,6 +93,42 @@ function lastNDays(n: number): string[] {
 }
 
 /* ================================================================ */
+/*  REQUEST SAFETY — known keys, body limits, rate limiting         */
+/* ================================================================ */
+const KNOWN_PATHS = new Set(ALL_PATHS);
+const COMPONENT_PATHS = ALL_PATHS.filter(
+  (p) => p.startsWith("/components/") || p.startsWith("/enterprise/") || p.startsWith("/ai/") || p.startsWith("/interactions/"),
+);
+const KNOWN_SLUGS = new Set(COMPONENT_PATHS.map((p) => p.split("/").pop()!));
+
+/* Writes per client per minute. Best effort: each isolate keeps its own counts. */
+const allowWrite = createRateLimiter(30, 60_000);
+
+function clientId(c: { req: { header: (n: string) => string | undefined } }): string {
+  const fwd = c.req.header("cf-connecting-ip") || c.req.header("x-forwarded-for") || "";
+  return fwd.split(",")[0].trim() || "unknown";
+}
+
+/* Read a small JSON body. Returns null when it is too large or not valid JSON. */
+async function readJson(c: { req: { header: (n: string) => string | undefined; text: () => Promise<string> } }): Promise<unknown | null> {
+  const declared = Number(c.req.header("content-length") || 0);
+  if (declared > MAX_BODY_BYTES) return null;
+  const text = await c.req.text();
+  if (text.length > MAX_BODY_BYTES) return null;
+  try {
+    return JSON.parse(text);
+  } catch {
+    return null;
+  }
+}
+
+/* Log the real error server-side; never echo internals back to the client. */
+function fail(c: any, label: string, err: unknown) {
+  console.log(`${label}: ${err}`);
+  return c.json({ error: label }, 500);
+}
+
+/* ================================================================ */
 /*  HEALTH                                                          */
 /* ================================================================ */
 app.get("/make-server-d2841b3b/health", async (c) => {
@@ -99,7 +142,8 @@ app.get("/make-server-d2841b3b/health", async (c) => {
       version: "2.0.0",
     });
   } catch (err) {
-    return c.json({ status: "degraded", error: String(err), latencyMs: Date.now() - start }, 500);
+    console.log(`Health check failed: ${err}`);
+    return c.json({ status: "degraded", latencyMs: Date.now() - start }, 500);
   }
 });
 
@@ -108,49 +152,48 @@ app.get("/make-server-d2841b3b/health", async (c) => {
 /* ================================================================ */
 app.post("/make-server-d2841b3b/feedback", async (c) => {
   try {
-    const { component, rating, comment, timestamp } = await c.req.json();
-    if (!component || !rating) return c.json({ error: "Missing required fields: component, rating" }, 400);
-    if (rating !== "up" && rating !== "down") return c.json({ error: "Rating must be 'up' or 'down'" }, 400);
+    if (!allowWrite(`fb:${clientId(c)}`)) return c.json({ error: "Too many requests" }, 429);
+    const body = await readJson(c);
+    const parsed = parseFeedback(body, KNOWN_SLUGS);
+    if (!parsed.ok) return c.json({ error: parsed.error }, 400);
+    const { component, rating, comment } = parsed.value;
 
-    const feedbackKey = `feedback:${component}:${Date.now()}`;
-    await kv.set(feedbackKey, { component, rating, comment, timestamp });
+    const entryKey = `feedback:${component}:${Date.now()}-${crypto.randomUUID().slice(0, 8)}`;
+    await kv.set(entryKey, { component, rating, comment, timestamp: new Date().toISOString() });
 
     const statsKey = `feedback-stats:${component}`;
     const existing = (await kv.get(statsKey)) || { up: 0, down: 0 };
-    existing[rating] = (existing[rating] || 0) + 1;
-    await kv.set(statsKey, existing);
 
-    // Increment global feedback counter
-    const globalKey = "global:feedback-count";
-    const globalCount = (await kv.get(globalKey)) || 0;
-    await kv.set(globalKey, globalCount + 1);
+    // A comment is sent as a follow-up to a vote that was already counted.
+    if (!comment) {
+      existing[rating] = (existing[rating] || 0) + 1;
+      await kv.set(statsKey, existing);
+      const globalKey = "global:feedback-count";
+      const globalCount = (await kv.get(globalKey)) || 0;
+      await kv.set(globalKey, globalCount + 1);
+    }
 
-    console.log(`Feedback recorded for ${component}: ${rating}`);
     return c.json({ success: true, stats: existing });
   } catch (err) {
-    console.log(`Error recording feedback: ${err}`);
-    return c.json({ error: `Failed to record feedback: ${err}` }, 500);
+    return fail(c, "Failed to record feedback", err);
   }
 });
 
 app.get("/make-server-d2841b3b/feedback/stats", async (c) => {
   try {
     const component = c.req.query("component");
-    if (!component) return c.json({ error: "Missing required query param: component" }, 400);
+    if (!component || !KNOWN_SLUGS.has(component)) return c.json({ error: "Unknown component" }, 400);
     const stats = await kv.get(`feedback-stats:${component}`);
     return c.json(stats || { up: 0, down: 0 });
   } catch (err) {
-    console.log(`Error fetching feedback stats: ${err}`);
-    return c.json({ error: `Failed to fetch feedback stats: ${err}` }, 500);
+    return fail(c, "Failed to fetch feedback stats", err);
   }
 });
 
 /* Feedback leaderboard — top-rated & most-discussed components */
 app.get("/make-server-d2841b3b/feedback/leaderboard", async (c) => {
   try {
-    const componentPaths = ALL_PATHS.filter(
-      (p) => p.startsWith("/components/") || p.startsWith("/enterprise/") || p.startsWith("/ai/") || p.startsWith("/interactions/")
-    );
+    const componentPaths = COMPONENT_PATHS;
     const slugs = componentPaths.map((p) => p.split("/").pop()!);
     const keys = slugs.map((s) => `feedback-stats:${s}`);
     const values = await kv.mget(keys);
@@ -174,8 +217,7 @@ app.get("/make-server-d2841b3b/feedback/leaderboard", async (c) => {
 
     return c.json(items.slice(0, 15));
   } catch (err) {
-    console.log(`Error fetching feedback leaderboard: ${err}`);
-    return c.json({ error: `Failed to fetch feedback leaderboard: ${err}` }, 500);
+    return fail(c, "Failed to fetch feedback leaderboard", err);
   }
 });
 
@@ -184,8 +226,10 @@ app.get("/make-server-d2841b3b/feedback/leaderboard", async (c) => {
 /* ================================================================ */
 app.post("/make-server-d2841b3b/analytics/pageview", async (c) => {
   try {
-    const { path } = await c.req.json();
-    if (!path) return c.json({ error: "Missing required field: path" }, 400);
+    if (!allowWrite(`pv:${clientId(c)}`)) return c.json({ error: "Too many requests" }, 429);
+    const body = await readJson(c);
+    const path = validatePagePath((body as { path?: unknown } | null)?.path, KNOWN_PATHS);
+    if (!path) return c.json({ error: "Unknown page path" }, 400);
 
     // Increment all-time counter
     const countKey = `pageviews:${path}`;
@@ -219,15 +263,14 @@ app.post("/make-server-d2841b3b/analytics/pageview", async (c) => {
 
     return c.json({ success: true, views: newCount });
   } catch (err) {
-    console.log(`Error tracking page view: ${err}`);
-    return c.json({ error: `Failed to track page view: ${err}` }, 500);
+    return fail(c, "Failed to track page view", err);
   }
 });
 
 /* Popular pages — ranked by all-time views */
 app.get("/make-server-d2841b3b/analytics/popular", async (c) => {
   try {
-    const limit = Math.min(parseInt(c.req.query("limit") || "20"), 50);
+    const limit = clampInt(c.req.query("limit"), 20, 1, 50);
     const keys = ALL_PATHS.map((p) => `pageviews:${p}`);
     const values = await kv.mget(keys);
 
@@ -243,15 +286,14 @@ app.get("/make-server-d2841b3b/analytics/popular", async (c) => {
 
     return c.json(results);
   } catch (err) {
-    console.log(`Error fetching popular pages: ${err}`);
-    return c.json({ error: `Failed to fetch popular pages: ${err}` }, 500);
+    return fail(c, "Failed to fetch popular pages", err);
   }
 });
 
 /* Daily trend data — last N days of total views */
 app.get("/make-server-d2841b3b/analytics/trends", async (c) => {
   try {
-    const days = Math.min(parseInt(c.req.query("days") || "14"), 30);
+    const days = clampInt(c.req.query("days"), 14, 1, 30);
     const dates = lastNDays(days);
     const keys = dates.map((d) => `daily-total:${d}`);
     const values = await kv.mget(keys);
@@ -264,8 +306,7 @@ app.get("/make-server-d2841b3b/analytics/trends", async (c) => {
 
     return c.json(trend);
   } catch (err) {
-    console.log(`Error fetching trend data: ${err}`);
-    return c.json({ error: `Failed to fetch trend data: ${err}` }, 500);
+    return fail(c, "Failed to fetch trend data", err);
   }
 });
 
@@ -297,17 +338,14 @@ app.get("/make-server-d2841b3b/analytics/categories", async (c) => {
 
     return c.json(result);
   } catch (err) {
-    console.log(`Error fetching category breakdown: ${err}`);
-    return c.json({ error: `Failed to fetch category breakdown: ${err}` }, 500);
+    return fail(c, "Failed to fetch category breakdown", err);
   }
 });
 
 /* Engagement scores — combined views + feedback per component */
 app.get("/make-server-d2841b3b/analytics/engagement", async (c) => {
   try {
-    const componentPaths = ALL_PATHS.filter(
-      (p) => p.startsWith("/components/") || p.startsWith("/enterprise/") || p.startsWith("/ai/") || p.startsWith("/interactions/")
-    );
+    const componentPaths = COMPONENT_PATHS;
 
     const viewKeys = componentPaths.map((p) => `pageviews:${p}`);
     const viewValues = await kv.mget(viewKeys);
@@ -342,8 +380,7 @@ app.get("/make-server-d2841b3b/analytics/engagement", async (c) => {
 
     return c.json(items.slice(0, 20));
   } catch (err) {
-    console.log(`Error fetching engagement data: ${err}`);
-    return c.json({ error: `Failed to fetch engagement data: ${err}` }, 500);
+    return fail(c, "Failed to fetch engagement data", err);
   }
 });
 
@@ -371,9 +408,7 @@ app.get("/make-server-d2841b3b/analytics/dashboard", async (c) => {
     const viewsChange = yesterdayViews > 0 ? Math.round(((todayViews - yesterdayViews) / yesterdayViews) * 100) : todayViews > 0 ? 100 : 0;
 
     // Aggregate satisfaction from all feedback
-    const componentPaths = ALL_PATHS.filter(
-      (p) => p.startsWith("/components/") || p.startsWith("/enterprise/") || p.startsWith("/ai/") || p.startsWith("/interactions/")
-    );
+    const componentPaths = COMPONENT_PATHS;
     const slugs = componentPaths.map((p) => p.split("/").pop()!);
     const fbKeys = slugs.map((s) => `feedback-stats:${s}`);
     const fbValues = await kv.mget(fbKeys);
@@ -407,35 +442,7 @@ app.get("/make-server-d2841b3b/analytics/dashboard", async (c) => {
       timestamp: new Date().toISOString(),
     });
   } catch (err) {
-    console.log(`Error fetching dashboard summary: ${err}`);
-    return c.json({ error: `Failed to fetch dashboard summary: ${err}` }, 500);
-  }
-});
-
-/* ================================================================ */
-/*  PREFERENCES — persist user settings                             */
-/* ================================================================ */
-app.post("/make-server-d2841b3b/preferences", async (c) => {
-  try {
-    const { sessionId, prefs } = await c.req.json();
-    if (!sessionId) return c.json({ error: "Missing required field: sessionId" }, 400);
-    await kv.set(`prefs:${sessionId}`, prefs);
-    return c.json({ success: true });
-  } catch (err) {
-    console.log(`Error saving preferences: ${err}`);
-    return c.json({ error: `Failed to save preferences: ${err}` }, 500);
-  }
-});
-
-app.get("/make-server-d2841b3b/preferences", async (c) => {
-  try {
-    const sessionId = c.req.query("sessionId");
-    if (!sessionId) return c.json({ error: "Missing required query param: sessionId" }, 400);
-    const prefs = await kv.get(`prefs:${sessionId}`);
-    return c.json(prefs || null);
-  } catch (err) {
-    console.log(`Error fetching preferences: ${err}`);
-    return c.json({ error: `Failed to fetch preferences: ${err}` }, 500);
+    return fail(c, "Failed to fetch dashboard summary", err);
   }
 });
 

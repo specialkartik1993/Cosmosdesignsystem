@@ -154,16 +154,3 @@ export async function getSystemHealth(): Promise<{
 }> {
   return apiFetch('/health');
 }
-
-// ---- User Preferences API ----
-
-export async function savePreferences(sessionId: string, prefs: Record<string, any>) {
-  return apiFetch('/preferences', {
-    method: 'POST',
-    body: JSON.stringify({ sessionId, prefs }),
-  });
-}
-
-export async function getPreferences(sessionId: string): Promise<Record<string, any> | null> {
-  return apiFetch(`/preferences?sessionId=${encodeURIComponent(sessionId)}`);
-}

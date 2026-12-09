@@ -161,7 +161,7 @@ function AtomicEvolutionIllustration() {
         <circle cx="78" cy="98" r="2.5" fill="white" opacity="0.3" />
         {/* Electron dots */}
         <motion.circle cx="120" cy="100" r="3" fill="#60a5fa"
-          animate={{ cx: [120, 80, 40, 80, 120], cy: [100, 82, 100, 118, 100] }}
+          animate={{ x: [0, -40, -80, -40, 0], y: [0, -18, 0, 18, 0] }}
           transition={{ duration: 3, repeat: Infinity, ease: 'linear' }} />
 
         {/* Label */}

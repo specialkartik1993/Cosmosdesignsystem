@@ -61,7 +61,7 @@ describe('Card', () => {
 
     expect(screen.getByText('Title')).toHaveClass('custom-title');
     expect(screen.getByText('Desc')).toHaveClass('custom-desc');
-    expect(screen.getByText('Body').parentElement).toHaveClass('custom-content');
-    expect(screen.getByText('Foot').parentElement).toHaveClass('custom-footer');
+    expect(screen.getByText('Body')).toHaveClass('custom-content');
+    expect(screen.getByText('Foot')).toHaveClass('custom-footer');
   });
 });
