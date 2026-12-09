@@ -240,4 +240,4 @@ function TagGroup({ options, value, onChange, multiple = true, color = "default"
 /* ------------------------------------------------------------------ */
 
 export { Tag, TagInput, TagGroup, TAG_COLORS };
-export type { TagProps, TagInputProps, TagGroupProps };
+

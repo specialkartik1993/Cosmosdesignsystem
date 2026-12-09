@@ -212,4 +212,4 @@ export function FloatingElement({
 /*  Exports                                                             */
 /* ------------------------------------------------------------------ */
 
-export type { ParallaxContainerProps, ParallaxLayerProps, ParallaxHeroProps, FloatingElementProps };
+

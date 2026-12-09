@@ -9,7 +9,7 @@ import {
   Zap, BookOpen, Shapes, Paintbrush, Code2, Blocks, Accessibility,
   ShieldCheck, Wand2, Github, ArrowUpRight
 } from 'lucide-react';
-import { CosmicAIIcon } from './CosmicAIIcon';
+import { CosmicAIIcon } from './ui/CosmicAIIcon';
 import { CosmosLogoMark, CosmosWordmark } from './CosmosLogo';
 import { usePageAnalytics } from '../lib/usePageAnalytics';
 import { useDesignTheme } from '../context/DesignThemeContext';

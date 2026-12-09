@@ -12,7 +12,7 @@ import {
   CircleDot, Info, ChevronRight, Hash, Terminal, Flame,
   MessageSquare, StopCircle, Mic, Volume2, Image as ImageIcon
 } from 'lucide-react';
-import { CosmicAIIcon } from '../../components/CosmicAIIcon';
+import { CosmicAIIcon } from '../../components/ui/CosmicAIIcon';
 import { AIAvatar } from '../../components/ui/ai-avatar';
 
 // ================================================================

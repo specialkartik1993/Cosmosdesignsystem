@@ -11,7 +11,7 @@ import {
   CheckCircle2, RefreshCcw, Terminal, Palette, Package,
   Shield, Accessibility, Search, Hash, TrendingUp
 } from 'lucide-react';
-import { CosmicAIIcon } from '../../components/CosmicAIIcon';
+import { CosmicAIIcon } from '../../components/ui/CosmicAIIcon';
 
 // ---- Copilot Panel ----
 function CopilotPanel() {

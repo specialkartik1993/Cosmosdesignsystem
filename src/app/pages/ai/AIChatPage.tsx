@@ -10,7 +10,7 @@ import {
   Zap, Globe, Code2, ImageIcon, FileText, MoreHorizontal, ArrowDown,
   Clock, CheckCheck, Loader2
 } from 'lucide-react';
-import { CosmicAIIcon } from '../../components/CosmicAIIcon';
+import { CosmicAIIcon } from '../../components/ui/CosmicAIIcon';
 
 // ---- Typing Indicator ----
 function TypingIndicator() {

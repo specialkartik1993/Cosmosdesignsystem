@@ -247,4 +247,4 @@ export function SpotlightCard({ children, spotlightColor = "rgba(120, 119, 198, 
 /*  Exports                                                             */
 /* ------------------------------------------------------------------ */
 
-export type { TiltCardProps, FlipCardProps, HoverRevealCardProps, MagneticButtonProps, SpotlightCardProps };
+

@@ -355,8 +355,4 @@ export function useDateRangePicker(options: UseDateRangePickerOptions = {}) {
 /*  Exports                                                             */
 /* ------------------------------------------------------------------ */
 
-export type {
-  DateRangePickerProps,
-  CalendarMonthProps,
-  UseDateRangePickerOptions,
-};
+

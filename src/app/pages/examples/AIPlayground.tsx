@@ -14,7 +14,7 @@ import {
   SlidersHorizontal, Eye, PanelRightOpen, PanelRightClose,
   Image, Terminal, Search, Hash, Plus, BarChart3, RefreshCcw
 } from 'lucide-react';
-import { CosmicAIIcon } from '../../components/CosmicAIIcon';
+import { CosmicAIIcon } from '../../components/ui/CosmicAIIcon';
 
 // ---- Config ----
 interface AIConfig {

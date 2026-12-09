@@ -6,7 +6,7 @@ import {
   Shield, Accessibility, Globe, Info, CheckCircle2, XCircle, MinusCircle,
   Wand2, ArrowRight, Copy
 } from 'lucide-react';
-import { CosmicAIIcon } from '../components/CosmicAIIcon';
+import { CosmicAIIcon } from '../components/ui/CosmicAIIcon';
 
 type AuditStatus = 'pass' | 'fail' | 'warning';
 

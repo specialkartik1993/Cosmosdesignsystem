@@ -297,10 +297,4 @@ export function useRichTextEditor(options: UseRichTextEditorOptions = {}) {
 /*  Exports                                                             */
 /* ------------------------------------------------------------------ */
 
-export type {
-  RichTextEditorProps,
-  RichTextToolbarProps,
-  RichTextEditorContentProps,
-  RichTextStatusBarProps,
-  UseRichTextEditorOptions,
-};
+

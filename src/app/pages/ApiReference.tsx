@@ -7,7 +7,7 @@ import {
   Package, Hash, Type, ToggleLeft, List, AlertCircle, Sparkles,
   ShieldCheck, Wand2, Eye, Download, Zap,
 } from 'lucide-react';
-import { CosmicAIIcon } from '../components/CosmicAIIcon';
+import { CosmicAIIcon } from '../components/ui/CosmicAIIcon';
 import { useDesignTheme } from '../context/DesignThemeContext';
 import { ExportThemeDialog } from '../components/ExportThemeDialog';
 

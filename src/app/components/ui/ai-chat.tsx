@@ -303,4 +303,3 @@ export function useChat(options: { initialMessages?: ChatMessage[] } = {}) {
 /*  Exports                                                             */
 /* ------------------------------------------------------------------ */
 
-export type { ChatBubbleProps, ChatInputProps, StreamingTextProps };

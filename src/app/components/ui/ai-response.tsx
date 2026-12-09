@@ -298,4 +298,4 @@ export function AISkeletonLoader({ className }: { className?: string }) {
 /*  Exports                                                             */
 /* ------------------------------------------------------------------ */
 
-export type { AIResponseProps, AIResponseCodeBlockProps, AIResponseSourcesProps, AISource, AICodeBlock };
+

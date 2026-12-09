@@ -296,4 +296,4 @@ export function CopilotPanel({
 /*  Exports                                                             */
 /* ------------------------------------------------------------------ */
 
-export type { CopilotPanelProps, CopilotSuggestionCardProps, CopilotAuditListProps };
+

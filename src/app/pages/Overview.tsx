@@ -16,7 +16,7 @@ import {
   ArrowUpRight, Workflow, Wand2, Github
 } from 'lucide-react';
 import { CosmosLogoMark } from '../components/CosmosLogo';
-import { CosmicAIIcon } from '../components/CosmicAIIcon';
+import { CosmicAIIcon } from '../components/ui/CosmicAIIcon';
 import {
   Timeline,
   TimelineItem,

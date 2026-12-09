@@ -1,7 +1,7 @@
 import React, { useState, useId, useMemo } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { CosmosLogoMark } from '../components/CosmosLogo';
-import { CosmicAIIcon } from '../components/CosmicAIIcon';
+import { CosmicAIIcon } from '../components/ui/CosmicAIIcon';
 import {
   ArrowRight, Circle, Shapes, Blocks, Sparkles, Palette, Shield,
   Zap, Moon, Sun, Rocket, ChevronRight, Cpu, Wand2,

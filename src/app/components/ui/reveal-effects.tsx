@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { motion, useInView, AnimatePresence } from "motion/react";
+import { motion, useInView, AnimatePresence, type TargetAndTransition } from "motion/react";
 import { cn } from "./utils";
 
 /* ------------------------------------------------------------------ */
@@ -125,8 +125,8 @@ export function GradientReveal({ children, direction = "left", duration = 1, thr
   return (
     <motion.div
       ref={ref}
-      initial={{ WebkitMaskImage: `linear-gradient(${maskDirections[direction]}, black 0%, transparent 0%)` }}
-      animate={isInView ? { WebkitMaskImage: `linear-gradient(${maskDirections[direction]}, black 100%, transparent 100%)` } : undefined}
+      initial={{ WebkitMaskImage: `linear-gradient(${maskDirections[direction]}, black 0%, transparent 0%)` } as unknown as TargetAndTransition}
+      animate={isInView ? ({ WebkitMaskImage: `linear-gradient(${maskDirections[direction]}, black 100%, transparent 100%)` } as unknown as TargetAndTransition) : undefined}
       transition={{ duration, ease: [0.22, 1, 0.36, 1] }}
       className={className}
       data-slot="gradient-reveal"

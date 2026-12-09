@@ -99,6 +99,7 @@ export * from "./reveal-effects";
 // COSMIC AI: AI-powered interface components
 // ================================================================
 export * from "./ai-avatar";
+export * from "./CosmicAIIcon";
 export * from "./ai-chat";
 export * from "./ai-prompt";
 export * from "./ai-response";

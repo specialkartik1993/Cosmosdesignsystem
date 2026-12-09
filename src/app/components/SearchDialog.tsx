@@ -7,7 +7,7 @@ import {
   Grid3x3, Sparkles, Accessibility, Play, Tag, Settings, Figma, Package,
   ShieldCheck, Wand2
 } from 'lucide-react';
-import { CosmicAIIcon } from './CosmicAIIcon';
+import { CosmicAIIcon } from './ui/CosmicAIIcon';
 import { CosmosLogoMark } from './CosmosLogo';
 
 interface SearchItem {

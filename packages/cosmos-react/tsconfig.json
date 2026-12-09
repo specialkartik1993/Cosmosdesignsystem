@@ -29,7 +29,8 @@
   "exclude": [
     "node_modules",
     "dist",
-    "**/*.test.*",
-    "**/*.spec.*"
+    "../../src/app/components/ui/__tests__",
+    "../../src/app/components/ui/**/*.test.*",
+    "../../src/app/components/ui/**/*.spec.*"
   ]
 }

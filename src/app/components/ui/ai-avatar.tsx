@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Sparkles, AlertCircle, CheckCircle2 } from 'lucide-react';
-import { CosmicAIIcon } from '../CosmicAIIcon';
+import { CosmicAIIcon } from './CosmicAIIcon';
 
 export type AvatarStatus = 'idle' | 'thinking' | 'streaming' | 'error' | 'success';
 export type AvatarVariant = 'cosmic' | 'minimal' | 'neon' | 'glass';

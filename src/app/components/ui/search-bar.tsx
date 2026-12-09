@@ -251,4 +251,4 @@ SearchBar.displayName = "SearchBar";
 /*  Exports                                                             */
 /* ------------------------------------------------------------------ */
 
-export type { SearchBarProps, SearchSuggestion };
+

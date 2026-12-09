@@ -8,6 +8,12 @@ import {
 } from "lucide-react";
 import { cn } from "./utils";
 
+/** Div attributes minus the handlers whose signatures clash with motion.div. */
+type MotionSafeDivProps = Omit<
+  React.HTMLAttributes<HTMLDivElement>,
+  "onDrag" | "onDragStart" | "onDragEnd" | "onAnimationStart"
+>;
+
 /* ------------------------------------------------------------------ */
 /*  Timeline (container)                                                */
 /* ------------------------------------------------------------------ */
@@ -29,7 +35,7 @@ Timeline.displayName = "Timeline";
 /*  TimelineItem                                                        */
 /* ------------------------------------------------------------------ */
 
-interface TimelineItemProps extends React.HTMLAttributes<HTMLDivElement> {
+interface TimelineItemProps extends MotionSafeDivProps {
   children: React.ReactNode;
   animated?: boolean;
   animationType?: "mount" | "inView";
@@ -52,7 +58,7 @@ const TimelineItem = React.forwardRef<HTMLDivElement, TimelineItemProps>(
             initial: { opacity: 0, x: -30 },
             whileInView: { opacity: 1, x: 0 },
             viewport: { once: true },
-            transition: { delay, duration: 0.5, ease: [0.22, 1, 0.36, 1] },
+            transition: { delay, duration: 0.5, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] },
           }
         : {
             initial: { opacity: 0, x: -12 },
@@ -80,7 +86,7 @@ TimelineItem.displayName = "TimelineItem";
 
 type TimelineStatus = "complete" | "current" | "error" | "warning" | "pending";
 
-interface TimelineIconProps extends React.HTMLAttributes<HTMLDivElement> {
+interface TimelineIconProps extends MotionSafeDivProps {
   status?: TimelineStatus;
   icon?: React.ReactNode;
   index?: number;
@@ -296,7 +302,7 @@ TimelineContent.displayName = "TimelineContent";
 /*  TimelineLine (animated progress line for scroll-triggered usage)    */
 /* ------------------------------------------------------------------ */
 
-interface TimelineLineProps extends React.HTMLAttributes<HTMLDivElement> {
+interface TimelineLineProps extends MotionSafeDivProps {
   height?: any; // motion value
   position?: number; // left offset in px
   gradient?: string;

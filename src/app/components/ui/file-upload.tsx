@@ -406,11 +406,3 @@ export function useFileUpload(options: UseFileUploadOptions = {}) {
 /*  Exports                                                             */
 /* ------------------------------------------------------------------ */
 
-export type {
-  FileUploadProps,
-  FileUploadDropzoneProps,
-  FileUploadItemProps,
-  FileUploadListProps,
-  FileUploadAvatarZoneProps,
-  UseFileUploadOptions,
-};

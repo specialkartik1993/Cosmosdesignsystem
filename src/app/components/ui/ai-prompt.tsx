@@ -262,4 +262,4 @@ export function PromptTemplateCard({ icon, title, description, prompt, onClick, 
 /*  Exports                                                             */
 /* ------------------------------------------------------------------ */
 
-export type { PromptInputProps, PromptSuggestion, PromptAttachment, PromptQuickAction, PromptTemplateCardProps };
+

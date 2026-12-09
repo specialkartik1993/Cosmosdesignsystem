@@ -34,7 +34,7 @@ export interface AnimateInViewProps {
   /** Only animate once */
   once?: boolean;
   /** Custom easing */
-  ease?: number[];
+  ease?: [number, number, number, number];
   className?: string;
 }
 

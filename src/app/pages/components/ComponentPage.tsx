@@ -1,4 +1,4 @@
-import { CosmicAIIcon } from '../../components/CosmicAIIcon';
+import { CosmicAIIcon } from '../../components/ui/CosmicAIIcon';
 import { FeedbackWidget } from '../../components/FeedbackWidget';
 import { ReactNode, useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'motion/react';

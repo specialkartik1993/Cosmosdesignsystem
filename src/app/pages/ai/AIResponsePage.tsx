@@ -9,7 +9,7 @@ import {
   BookOpen, Link2, Zap, AlertTriangle, CheckCircle2, Clock,
   ArrowRight, Lightbulb, Layers, Bookmark, Share2, Globe,
 } from 'lucide-react';
-import { CosmicAIIcon } from '../../components/CosmicAIIcon';
+import { CosmicAIIcon } from '../../components/ui/CosmicAIIcon';
 
 // ---- Skeleton Loading ----
 function AISkeletonLoader() {
