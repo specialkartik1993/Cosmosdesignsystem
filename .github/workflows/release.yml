@@ -1,0 +1,57 @@
+name: Release
+
+# Publishes @cosmos-ds/react to npm when a version tag is pushed.
+#   1. Bump "version" in packages/cosmos-react/package.json and update CHANGELOG.md
+#   2. Commit, then: git tag v1.2.0 && git push origin v1.2.0
+# Requires an NPM_TOKEN repository secret (an npm automation token for the @cosmos-ds scope).
+
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: write   # create the GitHub release
+  id-token: write   # npm provenance
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          registry-url: https://registry.npmjs.org
+      - run: pnpm install --frozen-lockfile
+
+      - name: Tag must match the package version
+        run: |
+          PKG="$(node -p "require('./packages/cosmos-react/package.json').version")"
+          if [ "v$PKG" != "${GITHUB_REF_NAME}" ]; then
+            echo "Tag ${GITHUB_REF_NAME} does not match package version v$PKG" >&2
+            exit 1
+          fi
+
+      - name: Unit tests
+        run: pnpm test
+      - name: Type-check the package
+        run: npx tsc --noEmit -p packages/cosmos-react
+      - name: Smoke test the package (React 18 and 19)
+        run: |
+          scripts/smoke-test-package.sh 18
+          scripts/smoke-test-package.sh 19
+
+      - name: Publish to npm
+        working-directory: packages/cosmos-react
+        run: npm publish --access public --provenance
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      - name: Create GitHub release
+        run: gh release create "${GITHUB_REF_NAME}" --generate-notes --title "${GITHUB_REF_NAME}"
+        env:
+          GH_TOKEN: ${{ github.token }}

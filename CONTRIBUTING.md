@@ -261,6 +261,27 @@ pnpm test:coverage
 | Test files | `component.test.tsx` | `button.test.tsx` |
 | Documentation pages | PascalCase + Page | `ButtonPage.tsx` |
 
+## Checks that run on every pull request
+
+CI (`.github/workflows/ci.yml`) runs the unit tests, type-checks the package, builds the docs site and the package,
+and installs the packed package into a fresh Vite app on React 18 and 19. You can run the same package check locally:
+
+```bash
+scripts/smoke-test-package.sh 19   # or 18
+```
+
+## Releasing (maintainers)
+
+1. Bump `version` in `packages/cosmos-react/package.json` and add an entry to `packages/cosmos-react/CHANGELOG.md`.
+2. Merge to `main`, then tag and push: `git tag v1.2.0 && git push origin v1.2.0`.
+3. The Release workflow checks the tag matches the package version, re-runs the checks, publishes to npm with
+   provenance, and creates the GitHub release. It needs an `NPM_TOKEN` repository secret.
+
+## Security and conduct
+
+Report vulnerabilities privately as described in [SECURITY.md](SECURITY.md). All participation is covered by the
+[Code of Conduct](CODE_OF_CONDUCT.md).
+
 ## Pull Request Process
 
 1. **Branch naming**: Use `feat/component-name`, `fix/issue-description`, or `docs/topic`
