@@ -21,7 +21,8 @@ const navSections = [
     items: [
       { label: 'Overview', path: '/' },
       { label: 'Installation', path: '/installation' },
-      { label: 'Changelog', path: '/changelog', badge: 'v1.1', comingSoon: true },
+      { label: 'AI & Agents', path: '/ai-agents', badge: 'NEW' },
+      { label: 'Changelog', path: '/changelog', badge: 'v1.2' },
     ]
   },
   {
@@ -63,7 +64,7 @@ const navSections = [
       { label: 'Slider', path: '/components/slider' },
       { label: 'Progress', path: '/components/progress' },
       { label: 'Tag & Chip', path: '/components/tag', badge: 'NEW' },
-      { label: 'Icon Button', path: '/components/icon-button', comingSoon: true },
+      { label: 'New in 1.2', path: '/components/new', badge: 'NEW' },
     ]
   },
   {
@@ -268,8 +269,8 @@ function SidebarContent({ onNavClick }: { onNavClick?: () => void }) {
                                 {'badge' in item && (item as any).badge && (
                                   <span className={`ml-2 px-1.5 py-0.5 text-[9px] rounded-full ${
                                     (item as any).badge === 'NEW'
-                                      ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400'
-                                      : 'bg-primary/10 text-primary'
+                                      ? 'bg-emerald-500/10 text-emerald-800 dark:text-emerald-400'
+                                      : 'bg-primary/10 text-indigo-800 dark:text-primary'
                                   }`} style={{ fontWeight: 700 }}>
                                     {(item as any).badge}
                                   </span>
@@ -297,12 +298,12 @@ function SidebarContent({ onNavClick }: { onNavClick?: () => void }) {
             <Sparkles className="w-3.5 h-3.5 text-primary" />
           </motion.div>
           <div className="flex-1">
-            <span style={{ fontWeight: 600 }}>Cosmos v1.1</span>
+            <span style={{ fontWeight: 600 }}>Cosmos v1.2</span>
             <span className="text-muted-foreground ml-1.5">is out</span>
           </div>
-          <span className="px-1.5 py-0.5 text-[9px] rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400" style={{ fontWeight: 600 }}>
-            CHANGELOG SOON
-          </span>
+          <NavLink to="/changelog" className="px-1.5 py-0.5 text-[9px] rounded-full bg-primary/10 text-indigo-800 dark:text-primary hover:underline" style={{ fontWeight: 600 }}>
+            WHAT&apos;S NEW
+          </NavLink>
         </div>
         <a
           href="https://github.com/specialkartik1993/Cosmosdesignsystem"

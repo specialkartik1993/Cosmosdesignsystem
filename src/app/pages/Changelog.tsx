@@ -18,79 +18,36 @@ interface ChangelogEntry {
 const changelog: ChangelogEntry[] = [
   {
     version: '1.2.0',
-    date: 'December 9, 2026',
-    title: 'Scale-up: 21 New Components, Variants & AI-Ready Registry',
-    description: 'The component set grows to 85+ with new atoms, molecules and organisms, richer Button and Badge variants, and a machine-readable registry so AI coding tools can use the system correctly.',
+    date: 'December 2026',
+    title: '21 new components, new variants and an AI-ready registry',
+    description: 'The component set grows to 87. Button and Badge gain variants, and the library ships machine-readable files so AI tools can use it. An experimental A2UI catalog and an MCP server let agents render and validate UI.',
     type: 'minor',
     highlights: [
       { icon: Plus, text: 'Atoms: Kbd, Spinner, Heading, Text, InlineCode, Blockquote, TextLink, IconButton', type: 'feature' },
       { icon: Plus, text: 'Molecules: Stat, EmptyState, Stepper, Rating, ButtonGroup, SegmentedControl, NumberInput, PasswordInput, CopyButton, Banner, Combobox', type: 'feature' },
       { icon: Plus, text: 'Organisms: PageHeader, PricingCard, FeatureGrid, DescriptionList', type: 'feature' },
-      { icon: Sparkles, text: 'Button gains success, warning and soft variants, xs and xl sizes, and a loading state', type: 'feature' },
-      { icon: Sparkles, text: 'Badge gains success, warning, info and soft variants plus sm/md/lg sizes', type: 'feature' },
-      { icon: Code2, text: 'registry.json, llms.txt and llms-full.txt generated from source, with rules for AI-generated code', type: 'feature' },
-      { icon: Sparkles, text: 'Experimental A2UI catalog (21 components), validator with repair-loop issue codes, streaming parser and a playground at /ai/a2ui', type: 'feature' },
-      { icon: Code2, text: '@cosmos-ds/mcp: MCP server to list, search and validate components and the A2UI catalog', type: 'feature' },
-      { icon: Accessibility, text: 'WCAG AA contrast for light theme, accessible names on icon-only controls and slider thumbs', type: 'improvement' },
-      { icon: Palette, text: 'Light primary is now #5558e3 (was #6366f1); CardTitle renders an h3 (was h4)', type: 'breaking' },
+      { icon: Sparkles, text: 'Button: success, warning and soft variants, xs and xl sizes, and a loading state', type: 'feature' },
+      { icon: Sparkles, text: 'Badge: success, warning, info and soft variants and sm, md, lg sizes', type: 'feature' },
+      { icon: Code2, text: 'registry.json, llms.txt and llms-full.txt, generated from the source and checked in CI', type: 'feature' },
+      { icon: Code2, text: 'Experimental A2UI catalog (21 components), validator, streaming parser and playground', type: 'feature' },
+      { icon: Code2, text: '@cosmos-ds/mcp server: list, search, read and validate (not yet published)', type: 'feature' },
+      { icon: Accessibility, text: 'Light theme meets WCAG AA contrast. Icon-only controls and slider thumbs have accessible names', type: 'improvement' },
+      { icon: Shield, text: 'RichTextEditor sanitizes HTML and pasted content; chart styles reject unsafe CSS values', type: 'fix' },
+      { icon: Palette, text: 'Light primary is now #5558e3 (was #6366f1). CardTitle renders an h3 (was h4)', type: 'breaking' },
     ],
   },
   {
     version: '1.1.0',
-    date: 'March 13, 2026',
-    title: 'Playground, Accessibility & Contrast Checker',
-    description: 'Major additions to the developer experience with an interactive Component Playground, comprehensive Accessibility audit dashboard, and an advanced Color Contrast Checker with hue-preserving auto-correction.',
+    date: 'December 2026',
+    title: 'First npm release',
+    description: 'The documentation site and the component source became the publishable @cosmos-ds/react package.',
     type: 'minor',
     highlights: [
-      { icon: Play, text: 'Component Playground with live prop editing, presets, and shareable URLs', type: 'feature' },
-      { icon: Accessibility, text: 'WCAG 2.1 AA compliance dashboard with filterable audit table', type: 'feature' },
-      { icon: Palette, text: 'Color Contrast Checker with real-time ratio calculation and pass/fail indicators', type: 'feature' },
-      { icon: Sparkles, text: 'HSL-based auto-correction preserving hue & saturation, adjusting only lightness', type: 'improvement' },
-      { icon: Code2, text: 'Playground supports Button, Badge, Input, Card, Dialog, Tabs, Accordion, Select, Switch', type: 'feature' },
-      { icon: ArrowRight, text: 'Shareable playground URLs with base64-encoded prop state', type: 'feature' },
-      { icon: Eye, text: 'Per-component accessibility checklists with keyboard shortcut reference', type: 'feature' },
-    ],
-  },
-  {
-    version: '1.0.2',
-    date: 'February 28, 2026',
-    title: 'Polish & Performance',
-    description: 'Bug fixes, performance improvements, and visual polish across the entire system.',
-    type: 'patch',
-    highlights: [
-      { icon: Bug, text: 'Fixed Dialog focus trap edge case on mobile Safari', type: 'fix' },
-      { icon: Zap, text: 'Reduced motion bundle size by 18% with tree-shaking improvements', type: 'improvement' },
-      { icon: Wrench, text: 'Improved Tooltip positioning near viewport edges', type: 'fix' },
-      { icon: Palette, text: 'Refined dark mode token contrast for muted-foreground', type: 'improvement' },
-    ],
-  },
-  {
-    version: '1.0.1',
-    date: 'February 10, 2026',
-    title: 'Component Refinements',
-    description: 'Refinements to component APIs and visual consistency across themes.',
-    type: 'patch',
-    highlights: [
-      { icon: Wrench, text: 'Standardized Button padding across all size variants', type: 'improvement' },
-      { icon: Bug, text: 'Fixed Calendar date selection on touch devices', type: 'fix' },
-      { icon: Zap, text: 'Added disabled state animations to Switch component', type: 'improvement' },
-      { icon: Shield, text: 'Improved screen reader announcements for Toast notifications', type: 'fix' },
-    ],
-  },
-  {
-    version: '1.0.0',
-    date: 'January 15, 2026',
-    title: 'Initial Release',
-    description: 'The first stable release of Cosmos Design System, featuring 40+ components, adaptive theming, comprehensive foundations, and full documentation.',
-    type: 'major',
-    highlights: [
-      { icon: Package, text: '40+ production-ready components across atoms, molecules, and organisms', type: 'feature' },
-      { icon: Palette, text: 'Adaptive light & dark themes with CSS custom properties', type: 'feature' },
-      { icon: Sparkles, text: 'Motion library integration with 30+ animation patterns', type: 'feature' },
-      { icon: Code2, text: 'Full design token reference with copy-to-clipboard', type: 'feature' },
-      { icon: Plus, text: 'Foundations: Colors, Typography, Spacing, Shadows, Icons', type: 'feature' },
-      { icon: Zap, text: 'Example pages: Dashboard, Animations showcase', type: 'feature' },
-      { icon: GitBranch, text: 'Built with React 18, TypeScript, Tailwind CSS v4, Radix UI', type: 'feature' },
+      { icon: Package, text: '@cosmos-ds/react on npm with ESM and CommonJS builds, types, and a deep import for every component', type: 'feature' },
+      { icon: Palette, text: 'Light and dark themes from CSS variables in styles.css', type: 'feature' },
+      { icon: Wrench, text: 'Components forward ref on React 18 as well as 19 (Input, Card and Checkbox previously dropped it)', type: 'fix' },
+      { icon: Wrench, text: 'Declared motion, next-themes and react-hook-form as dependencies; they were imported but missing', type: 'fix' },
+      { icon: Wrench, text: 'Fixed duplicate type exports and type errors so declaration files build', type: 'fix' },
     ],
   },
 ];
@@ -139,7 +96,7 @@ export function Changelog() {
             </div>
             <p className="text-muted-foreground text-[15px] max-w-2xl leading-relaxed">
               All notable changes to Cosmos Design System are documented here. We follow
-              <a href="#" className="text-primary hover:underline ml-1">Semantic Versioning</a>.
+              <a href="https://semver.org" className="text-primary underline underline-offset-2 ml-1">Semantic Versioning</a>.
             </p>
           </div>
         </div>

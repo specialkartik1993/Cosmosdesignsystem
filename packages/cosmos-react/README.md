@@ -1,6 +1,6 @@
 # @cosmos-ds/react
 
-Cosmos Design System: 70+ accessible, themeable React components built on Radix UI and Tailwind CSS v4, with light and dark themes, motion primitives, enterprise components and AI-native building blocks.
+Cosmos Design System: 87 accessible, themeable React components built on Radix UI and Tailwind CSS v4, with light and dark themes, motion primitives, enterprise components and AI-native building blocks.
 
 Documentation and live examples: https://github.com/specialkartik1993/Cosmosdesignsystem
 
@@ -68,5 +68,7 @@ The package ships a machine-readable description of every component, generated f
 - `@cosmos-ds/react/llms.txt`: short index and rules (llms.txt convention)
 - `@cosmos-ds/react/llms-full.txt`: every component with exports, variants, when to use and an example
 - `@cosmos-ds/react/registry.json`: the same data as JSON
+
+For an MCP client, run `npx -y @cosmos-ds/mcp` (once published; see the repository's `.mcp.json.example`). It exposes component lookup, search, design rules and an experimental A2UI validator.
 
 Point your tool at `node_modules/@cosmos-ds/react/llms-full.txt` (or paste it into your project's `AGENTS.md` / `CLAUDE.md` / Cursor rules) and it will use the right components, variants and accessibility patterns.

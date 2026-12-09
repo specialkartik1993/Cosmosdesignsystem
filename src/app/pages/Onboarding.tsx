@@ -399,7 +399,7 @@ function Screen2({ onComplete }: { onComplete: () => void }) {
         >
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.06] border border-white/[0.08] text-[11px] text-white/60" style={{ fontWeight: 500 }}>
             <Rocket className="w-3 h-3 text-purple-400" />
-            60+ Components · Dark/Light · Enterprise + AI
+            87 Components · Dark/Light · Enterprise + AI
           </span>
         </motion.div>
 
@@ -422,7 +422,7 @@ function Screen2({ onComplete }: { onComplete: () => void }) {
           transition={{ delay: 0.5 }}
           className="text-[clamp(0.85rem,2vw,1.05rem)] text-white/50 max-w-lg mx-auto mb-10 leading-relaxed"
         >
-          Cosmos gives you production-ready components, adaptive theming, motion
+          Cosmos gives you accessible components, adaptive theming, motion
           primitives, enterprise patterns, and AI-native building blocks, everything
           to ship beautiful products at scale.
         </motion.p>

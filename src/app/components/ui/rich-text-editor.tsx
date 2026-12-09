@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { motion, AnimatePresence } from "motion/react";
+import { sanitizeHtml } from "./sanitize";
 import { cn } from "./utils";
 import {
   Bold, Italic, Underline, Strikethrough, AlignLeft, AlignCenter,
@@ -138,7 +139,14 @@ export function RichTextEditorContent({
       contentEditable={!readOnly}
       suppressContentEditableWarning
       onInput={handleInput}
-      dangerouslySetInnerHTML={{ __html: value }}
+      onPaste={(e) => {
+        // Pasted HTML is untrusted: insert it through the sanitizer instead of the browser default.
+        const html = e.clipboardData.getData("text/html");
+        if (!html) return;
+        e.preventDefault();
+        document.execCommand("insertHTML", false, sanitizeHtml(html));
+      }}
+      dangerouslySetInnerHTML={{ __html: sanitizeHtml(value) }}
       data-placeholder={placeholder}
       className={cn(
         "px-4 py-3 text-[14px] leading-relaxed outline-none focus:ring-0",

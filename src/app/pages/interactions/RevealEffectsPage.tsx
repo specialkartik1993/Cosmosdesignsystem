@@ -212,7 +212,7 @@ export function RevealEffectsPage() {
           <div className="space-y-2">
             <Badge variant="outline" className="text-[9px]">Word-by-Word Reveal</Badge>
             <div className="text-[24px] tracking-tight" style={{ fontWeight: 700 }}>
-              <WordReveal text="Build beautiful interfaces with production-ready components." />
+              <WordReveal text="Build interfaces from small, composable parts." />
             </div>
           </div>
 

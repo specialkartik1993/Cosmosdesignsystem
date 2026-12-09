@@ -6,6 +6,10 @@ import * as RechartsPrimitive from "recharts";
 import { cn } from "./utils";
 
 // Format: { THEME_NAME: CSS_SELECTOR }
+// Chart config is injected into a <style> element, so values must not be able to break out of the rule.
+const isSafeCssValue = (v: string) => !/[;{}<>\\]|\/\*|url\(|@import/i.test(v);
+const isSafeCssIdent = (k: string) => /^[A-Za-z0-9_-]+$/.test(k);
+
 const THEMES = { light: "", dark: ".dark" } as const;
 
 export type ChartConfig = {
@@ -100,7 +104,7 @@ ${colorConfig
     const color =
       itemConfig.theme?.[theme as keyof typeof itemConfig.theme] ||
       itemConfig.color;
-    return color ? `  --color-${key}: ${color};` : null;
+    return color && isSafeCssValue(color) && isSafeCssIdent(key) ? `  --color-${key}: ${color};` : null;
   })
   .join("\n")}
 }

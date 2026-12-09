@@ -36,7 +36,7 @@ interface ComponentAPI {
 }
 
 /* ═══════════════════════════════════════════════════════════════
-   FULL COMPONENT API REGISTRY (64 components)
+   FULL COMPONENT API REGISTRY (87 components)
    ═══════════════════════════════════════════════════════════════ */
 
 const componentAPIs: ComponentAPI[] = [

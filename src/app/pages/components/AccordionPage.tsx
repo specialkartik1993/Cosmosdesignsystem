@@ -6,7 +6,7 @@ import {
 import { ComponentPage, Showcase } from './ComponentPage';
 
 const faqItems = [
-  { q: 'What is Cosmos Design System?', a: 'Cosmos is a comprehensive, modern design system built with React, TypeScript, and Tailwind CSS. It provides 60+ components, design tokens, and patterns for building beautiful interfaces.' },
+  { q: 'What is Cosmos Design System?', a: 'Cosmos is a comprehensive, modern design system built with React, TypeScript, and Tailwind CSS. It provides 87 components, design tokens, and patterns for building beautiful interfaces.' },
   { q: 'Is Cosmos free to use?', a: 'Yes! Cosmos is open source. You can use it in personal and commercial projects without any restrictions.' },
   { q: 'How do I customize the theme?', a: 'Cosmos uses CSS custom properties (design tokens) that can be easily overridden. Simply modify the token values in your configuration file to match your brand.' },
   { q: 'Does it support dark mode?', a: 'Absolutely! Every component is designed with both light and dark themes in mind. The theme automatically adapts based on user preference or manual toggle.' },

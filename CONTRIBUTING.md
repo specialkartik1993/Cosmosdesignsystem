@@ -64,6 +64,16 @@ pnpm lib:build
 | `pnpm test:watch` | Run tests in watch mode |
 | `pnpm test:coverage` | Run tests with coverage report |
 | `pnpm lib:build` | Build the publishable `@cosmos-ds/react` package |
+| `pnpm registry` | Regenerate `registry.json`, `llms.txt` and `llms-full.txt` |
+| `pnpm registry:check` | Fail if those files are out of date (runs in CI) |
+
+## Adding or changing a component
+
+1. Add `src/app/components/ui/<name>.tsx` and export it from `ui/index.ts` under the right section banner.
+2. Add a `./<name>` entry to the exports map in `packages/cosmos-react/package.json`.
+3. Add a description and example for it in `packages/cosmos-react/registry/meta.json`, then run `pnpm registry` and commit the regenerated files.
+4. If it renders user-supplied HTML or CSS, sanitize it (see `ui/sanitize.ts`) and add a test.
+5. Add a changelog entry in `packages/cosmos-react/CHANGELOG.md`.
 
 ## Project Structure
 
@@ -78,7 +88,7 @@ pnpm lib:build
 │   ├── app/
 │   │   ├── components/
 │   │   │   └── ui/            # All UI components live here
-│   │   │       ├── index.ts   # Barrel export (64 components)
+│   │   │       ├── index.ts   # Barrel export (87 components)
 │   │   │       ├── button.tsx
 │   │   │       ├── badge.tsx
 │   │   │       ├── __tests__/ # Component tests

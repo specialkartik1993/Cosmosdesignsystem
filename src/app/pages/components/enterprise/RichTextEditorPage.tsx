@@ -1,4 +1,5 @@
 import { useState, useCallback } from 'react';
+import { sanitizeHtml } from '../../../components/ui/sanitize';
 import { ComponentPage, Showcase } from '../ComponentPage';
 import { motion, AnimatePresence } from 'motion/react';
 import { Button } from '../../../components/ui/button';
@@ -225,12 +226,12 @@ const {
                 suppressContentEditableWarning
                 className="min-h-[320px] max-h-[500px] overflow-y-auto px-6 py-5 outline-none text-[14px] leading-relaxed focus:ring-0 prose prose-sm max-w-none dark:prose-invert"
                 style={{ fontFamily: "'Inter', sans-serif" }}
-                dangerouslySetInnerHTML={{ __html: editorContent }}
+                dangerouslySetInnerHTML={{ __html: sanitizeHtml(editorContent) }}
               />
             )}
             {(viewMode === 'preview' || viewMode === 'split') && (
               <div className="min-h-[320px] max-h-[500px] overflow-y-auto px-6 py-5 text-[14px] leading-relaxed prose prose-sm max-w-none dark:prose-invert bg-muted/10">
-                <div dangerouslySetInnerHTML={{ __html: editorContent }} />
+                <div dangerouslySetInnerHTML={{ __html: sanitizeHtml(editorContent) }} />
               </div>
             )}
           </div>

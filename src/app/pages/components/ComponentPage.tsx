@@ -286,7 +286,10 @@ export function ComponentPage({ title, description, children, badge, aiMeta }: C
 /* ------------------------------------------------------------------ */
 function ImportSnippet({ componentName }: { componentName: string }) {
   const [copied, setCopied] = useState(false);
-  const importText = `import { ${componentName} } from '@cosmos-ds/react'`;
+  // "Toggle & Switch" -> `Toggle, Switch`; titles that are not component names render no chip.
+  const names = componentName.split(/\s*[&,]\s*/).map((t) => t.replace(/[^A-Za-z0-9]/g, '')).filter(Boolean);
+  const importText = `import { ${names.join(', ')} } from '@cosmos-ds/react'`;
+  if (!names.length || names.some((n) => !/^[A-Z][A-Za-z0-9]*$/.test(n)) || names.some((n) => /\d/.test(n))) return null;
 
   const handleCopy = () => {
     navigator.clipboard.writeText(importText);

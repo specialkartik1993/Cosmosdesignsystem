@@ -40,7 +40,6 @@
   "types": "./dist/index.d.ts",
   "files": [
     "dist",
-    "src",
     "CHANGELOG.md",
     "registry.json",
     "llms.txt",
@@ -940,7 +939,17 @@
     },
     "./registry.json": "./registry.json",
     "./llms.txt": "./llms.txt",
-    "./llms-full.txt": "./llms-full.txt"
+    "./llms-full.txt": "./llms-full.txt",
+    "./sanitize": {
+      "import": {
+        "types": "./dist/sanitize.d.ts",
+        "default": "./dist/sanitize.js"
+      },
+      "require": {
+        "types": "./dist/sanitize.d.cts",
+        "default": "./dist/sanitize.cjs"
+      }
+    }
   },
   "scripts": {
     "build": "tsup",

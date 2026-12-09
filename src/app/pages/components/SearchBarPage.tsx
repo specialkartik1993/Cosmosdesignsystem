@@ -537,7 +537,7 @@ function ComposedSearch() {
   }, [query]);
 
   return (
-    <Showcase title="Composed: Full Search Experience" description="A production-ready search combining scope selector, live results, keyboard navigation hints, and search history." delay={0.26} code={`// Full search with scope selector, results, keyboard hints
+    <Showcase title="Composed: Full Search Experience" description="A search combining scope selector, live results, keyboard navigation hints, and search history." delay={0.26} code={`// Full search with scope selector, results, keyboard hints
 <div className="relative">
   <ScopeSelector scope={scope} onChange={setScope} />
   <input value={query} onChange={setQuery} aria-label="Text input"/>

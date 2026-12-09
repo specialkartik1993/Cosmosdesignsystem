@@ -57,3 +57,6 @@ logs/
 # beside it.
 /.plugins/
 /.opencode-skills/
+
+# Local MCP client config (may hold project-specific connections)
+.mcp.json

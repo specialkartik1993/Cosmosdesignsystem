@@ -56,6 +56,8 @@ import { ParallaxPage } from './pages/interactions/ParallaxPage';
 import { RevealEffectsPage } from './pages/interactions/RevealEffectsPage';
 import { AIChatPage } from './pages/ai/AIChatPage';
 import { A2uiPlayground } from './pages/ai/A2uiPlayground';
+import { AIAgents } from './pages/AIAgents';
+import { NewComponentsPage } from './pages/components/NewComponentsPage';
 import { AIPromptPage } from './pages/ai/AIPromptPage';
 import { AIResponsePage } from './pages/ai/AIResponsePage';
 import { AICopilotPage } from './pages/ai/AICopilotPage';
@@ -72,8 +74,9 @@ export const router = createBrowserRouter([
     children: [
       { index: true, Component: Overview },
       { path: 'installation', Component: Installation },
-      // { path: 'changelog', Component: Changelog }, // Coming soon
-      { path: 'changelog', Component: ComingSoon },
+      { path: 'ai-agents', Component: AIAgents },
+      { path: 'components/new', Component: NewComponentsPage },
+      { path: 'changelog', Component: Changelog },
       // Foundations
       { path: 'foundations/colors', Component: Colors },
       { path: 'foundations/typography', Component: Typography },

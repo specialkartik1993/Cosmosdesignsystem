@@ -16,6 +16,7 @@ import {
   ArrowUpRight, Workflow, Wand2, Github
 } from 'lucide-react';
 import { CosmosLogoMark } from '../components/CosmosLogo';
+import registry from '../../../packages/cosmos-react/registry.json';
 import { CosmicAIIcon } from '../components/ui/CosmicAIIcon';
 import {
   Timeline,
@@ -85,42 +86,43 @@ function AnimatedCounter({ value, suffix = '', prefix = '' }: { value: number; s
 /*  DATA                                                                */
 /* ================================================================== */
 
+const componentCount = registry.components.length;
+const countIn = (cat: string) => (registry.categories as Record<string, string[]>)[cat]?.length ?? 0;
+
 const heroStats = [
-  { label: 'Components', value: 64, suffix: '+', icon: Component, gradient: 'from-indigo-500 to-blue-500' },
-  { label: 'Design Tokens', value: 200, suffix: '+', icon: Code2, gradient: 'from-purple-500 to-pink-500' },
-  { label: 'Screen Patterns', value: 25, suffix: '+', icon: LayoutGrid, gradient: 'from-amber-500 to-orange-500' },
-  { label: 'A11y Score', value: 98, suffix: '%', icon: Shield, gradient: 'from-emerald-500 to-teal-500' },
+  { label: 'Components', value: componentCount, suffix: '', icon: Component, gradient: 'from-indigo-500 to-blue-500' },
+  { label: 'AI integrations', value: 4, suffix: '', icon: Cpu, gradient: 'from-purple-500 to-pink-500' },
+  { label: 'React versions', value: 2, suffix: '', icon: LayoutGrid, gradient: 'from-amber-500 to-orange-500' },
+  { label: 'Themes', value: 2, suffix: '', icon: Shield, gradient: 'from-emerald-500 to-teal-500' },
 ];
 
 const enterpriseFeatures = [
-  { icon: Lock, title: 'Enterprise SSO', desc: 'SAML, OAuth 2.0, and OpenID Connect authentication flows out of the box.', gradient: 'from-blue-500 to-cyan-500' },
-  { icon: Globe, title: 'i18n & RTL', desc: 'Full internationalization with bidirectional text and locale-aware formatting.', gradient: 'from-emerald-500 to-teal-500' },
-  { icon: Gauge, title: 'Performance', desc: 'Every component ships under 5KB gzipped. Tree-shakeable, zero bloat.', gradient: 'from-amber-500 to-orange-500' },
-  { icon: Cpu, title: 'Design-to-Code', desc: 'Native Figma plugin syncs tokens. JSON export for Style Dictionary & Tailwind.', gradient: 'from-purple-500 to-pink-500' },
-  { icon: Shield, title: 'WCAG 2.1 AA', desc: 'Every component passes automated & manual accessibility audits.', gradient: 'from-indigo-500 to-blue-500' },
-  { icon: Workflow, title: 'Semantic Versioning', desc: 'Predictable releases. Automated migration codemods for major upgrades.', gradient: 'from-rose-500 to-red-500' },
+  { icon: Shield, title: 'Accessible by default', desc: 'Built on Radix primitives. Contrast and names are checked with axe on every docs page we audit.', gradient: 'from-indigo-500 to-blue-500' },
+  { icon: Cpu, title: 'AI-ready', desc: 'registry.json, llms.txt, an MCP server and an A2UI catalog let agents pick and render the right components.', gradient: 'from-purple-500 to-pink-500' },
+  { icon: Gauge, title: 'Tree-shakeable', desc: 'One deep import per component, ESM and CJS builds, and typed props.', gradient: 'from-amber-500 to-orange-500' },
+  { icon: Globe, title: 'Themeable', desc: 'Light and dark themes from CSS variables. Override tokens, not components.', gradient: 'from-emerald-500 to-teal-500' },
+  { icon: Lock, title: 'Safe by design', desc: 'Rich text and chart styles are sanitized. Agent-generated UI is data, never code.', gradient: 'from-blue-500 to-cyan-500' },
+  { icon: Workflow, title: 'Semantic versioning', desc: 'Changelog for every release. CI builds the package on React 18 and 19.', gradient: 'from-rose-500 to-red-500' },
 ];
 
 const atomicLevels = [
-  { icon: Circle, title: 'Atoms', count: 17, desc: 'Foundational building blocks', color: 'text-blue-500', bg: 'bg-blue-500/10', border: 'border-blue-500/20', items: ['Button', 'Input', 'Badge', 'Avatar', 'Toggle', 'Checkbox', 'Tooltip', 'Skeleton', 'Separator', 'Slider', 'Progress', 'Label', 'Textarea', 'RadioGroup', 'Switch', 'AspectRatio', 'ToggleGroup'], path: '/components/button' },
-  { icon: Shapes, title: 'Molecules', count: 20, desc: 'Composed component groups', color: 'text-purple-500', bg: 'bg-purple-500/10', border: 'border-purple-500/20', items: ['Card', 'Alert', 'Tabs', 'Dropdown', 'Select', 'Dialog', 'Popover', 'Breadcrumb', 'Pagination', 'Accordion', 'Sheet', 'Drawer', 'Command', 'HoverCard', 'ContextMenu', 'Menubar', 'ScrollArea', 'Collapsible', 'InputOTP', 'Sonner'], path: '/components/card' },
-  { icon: Blocks, title: 'Organisms', count: 5, desc: 'Complex page-level patterns', color: 'text-amber-500', bg: 'bg-amber-500/10', border: 'border-amber-500/20', items: ['Table', 'Carousel', 'Timeline', 'Charts', 'Sidebar'], path: '/components/table' },
+  { icon: Circle, title: 'Atoms', count: countIn('Atoms'), desc: 'Foundational building blocks', color: 'text-blue-500', bg: 'bg-blue-500/10', border: 'border-blue-500/20', items: ['Button', 'Input', 'Badge', 'Avatar', 'Toggle', 'Checkbox', 'Tooltip', 'Skeleton', 'Separator', 'Slider', 'Progress', 'Label', 'Textarea', 'RadioGroup', 'Switch', 'AspectRatio', 'ToggleGroup', 'Kbd', 'Spinner', 'Heading', 'Text', 'TextLink', 'IconButton'], path: '/components/button' },
+  { icon: Shapes, title: 'Molecules', count: countIn('Molecules'), desc: 'Composed component groups', color: 'text-purple-500', bg: 'bg-purple-500/10', border: 'border-purple-500/20', items: ['Card', 'Alert', 'Tabs', 'Dropdown', 'Select', 'Dialog', 'Popover', 'Breadcrumb', 'Pagination', 'Accordion', 'Sheet', 'Drawer', 'Command', 'HoverCard', 'ContextMenu', 'Menubar', 'ScrollArea', 'Collapsible', 'InputOTP', 'Sonner', 'Stat', 'EmptyState', 'Stepper', 'Rating', 'Banner', 'Combobox'], path: '/components/card' },
+  { icon: Blocks, title: 'Organisms', count: countIn('Organisms'), desc: 'Complex page-level patterns', color: 'text-amber-500', bg: 'bg-amber-500/10', border: 'border-amber-500/20', items: ['Table', 'Carousel', 'Timeline', 'Charts', 'Sidebar', 'PageHeader', 'PricingCard', 'FeatureGrid', 'DescriptionList'], path: '/components/table' },
 ];
 
 const adoptionTimeline = [
-  { version: 'v1.0', date: 'Jan 2026', title: 'Initial Release', desc: '64 components, light/dark themes, Figma kit', status: 'released' },
-  { version: 'v1.1', date: 'Mar 2026', title: 'Playground & A11y', desc: 'Component Playground, Accessibility audit, Contrast Checker', status: 'released' },
-  { version: 'v1.2', date: 'Q2 2026', title: 'Enterprise Pack', desc: 'Data grid, File upload, Rich text editor, Date range picker', status: 'upcoming' },
-  { version: 'v2.0', date: 'Q3 2026', title: 'Platform Expansion', desc: 'React Native components, Vue adapter, Web Components', status: 'planned' },
+  { version: 'v1.0', date: 'Docs site', title: 'Docs and Figma kit', desc: 'Component docs, light and dark themes, Figma integration guides', status: 'released' },
+  { version: 'v1.1', date: 'npm', title: 'First npm release', desc: '@cosmos-ds/react with a deep import per component and React 18 and 19 support', status: 'released' },
+  { version: 'v1.2', date: 'Current', title: 'AI-ready and 21 new components', desc: 'Registry, llms.txt, MCP server, A2UI catalog and playground, new variants', status: 'released' },
+  { version: 'Next', date: 'Planned', title: 'Docs for every new component', desc: 'Dedicated pages, a wider A2UI catalog and a published MCP package', status: 'planned' },
 ];
-
-const trustedBy = ['Acme Corp', 'NovaTech', 'Quantum Labs', 'Apex Digital', 'Vertex AI', 'Prism Cloud'];
 
 const quickLinks = [
   { icon: Paintbrush, title: 'Foundations', desc: 'Colors, typography, spacing', path: '/foundations/colors', gradient: 'from-blue-500 to-cyan-400' },
-  { icon: Package, title: 'Components', desc: '64 components across 6 tiers', path: '/components/button', gradient: 'from-purple-500 to-pink-400' },
+  { icon: Package, title: 'Components', desc: `${componentCount} components across 7 categories`, path: '/components/button', gradient: 'from-purple-500 to-pink-400' },
   { icon: Zap, title: 'Interactions', desc: 'Parallax, tilt, scroll triggers', path: '/interactions/parallax', gradient: 'from-amber-500 to-orange-400' },
-  { icon: Wand2, title: 'Cosmic AI', desc: 'Chat, copilot, smart widgets', path: '/ai/chat', gradient: 'from-violet-500 to-indigo-400' },
+  { icon: Wand2, title: 'AI & Agents', desc: 'registry, llms.txt, MCP, A2UI', path: '/ai-agents', gradient: 'from-violet-500 to-indigo-400' },
 ];
 
 /* ================================================================== */
@@ -277,8 +279,8 @@ function HeroParallaxInner() {
           transition={{ duration: 0.6, delay: 0.6 }}
           className="text-[clamp(0.95rem,2vw,1.15rem)] text-white/40 max-w-2xl mx-auto mb-12 leading-relaxed"
         >
-          60+ production-ready components, adaptive theming, motion primitives,
-          and full WCAG 2.1 AA compliance. Built for teams that ship fast.
+          {componentCount} accessible React components with light and dark themes, motion
+          primitives and a machine-readable catalog for AI tools.
         </motion.p>
 
         {/* CTA Buttons */}
@@ -403,36 +405,6 @@ function StatsReveal() {
 }
 
 /* ================================================================== */
-/*  3. TRUSTED BY — auto marquee                                       */
-/* ================================================================== */
-function TrustedByMarquee() {
-  const doubled = useMemo(() => [...trustedBy, ...trustedBy, ...trustedBy], []);
-  return (
-    <div className="relative overflow-hidden py-8 border-y border-border/40 bg-muted/10">
-      <p className="text-center text-[10px] text-muted-foreground uppercase tracking-[0.3em] mb-5" style={{ fontWeight: 500 }}>
-        Trusted by teams building the future
-      </p>
-      <div className="relative">
-        <div className="absolute left-0 top-0 bottom-0 w-20 bg-gradient-to-r from-background to-transparent z-10 pointer-events-none" />
-        <div className="absolute right-0 top-0 bottom-0 w-20 bg-gradient-to-l from-background to-transparent z-10 pointer-events-none" />
-        <motion.div
-          animate={{ x: ['0%', '-33.333%'] }}
-          transition={{ duration: 30, repeat: Infinity, ease: 'linear' }}
-          className="flex items-center gap-12 w-max"
-        >
-          {doubled.map((name, i) => (
-            <div key={`${name}-${i}`} className="flex items-center gap-2.5 text-muted-foreground hover:text-muted-foreground transition-colors flex-shrink-0">
-              <CosmosLogoMark size={14} className="opacity-40" />
-              <span className="text-[15px] tracking-tight whitespace-nowrap" style={{ fontWeight: 600 }}>{name}</span>
-            </div>
-          ))}
-        </motion.div>
-      </div>
-    </div>
-  );
-}
-
-/* ================================================================== */
 /*  4. 3D TILT CARD — mouse-driven interactive cards                   */
 /* ================================================================== */
 function TiltCard({ children, className = '' }: { children: React.ReactNode; className?: string }) {
@@ -452,11 +424,11 @@ function EnterpriseSection() {
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-muted/20 to-transparent pointer-events-none" />
       <div className="relative max-w-6xl mx-auto px-4 sm:px-6">
         <SectionHeader
-          badge="Enterprise Ready"
+          badge="Why Cosmos"
           badgeIcon={Building2}
-          title="Engineered for"
-          highlight="scale"
-          description="From startups to Fortune 500s. Reliability, accessibility, and performance at every level."
+          title="Built to be"
+          highlight="used"
+          description="Accessible components, typed props, and machine-readable docs that people and agents can both work from."
         />
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -1039,15 +1011,13 @@ export function Overview() {
         <StatsReveal />
       </section>
 
-      <TrustedByMarquee />
-
       <section className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
         <SectionHeader
           badge="Quick Access"
           badgeIcon={Rocket}
           title="Jump right"
           highlight="in"
-          description="Everything you need is one click away. Start exploring foundations, components, or dive straight into interactions."
+          description="Start with foundations, browse components, or see how agents use the system."
         />
         <QuickAccess />
       </section>
@@ -1060,7 +1030,7 @@ export function Overview() {
           badgeIcon={Layers}
           title="Built on atomic"
           highlight="design"
-          description="Every component fits into a clear hierarchy, from simple atoms to complex organisms, enabling infinite composability."
+          description="Components are grouped from simple atoms to complex organisms so they compose predictably."
         />
         <AtomicReveal />
       </section>
@@ -1071,7 +1041,7 @@ export function Overview() {
           badgeIcon={Eye}
           title="See it in"
           highlight="action"
-          description="Every component is built with real-world usage in mind. Interactive, accessible, and beautiful by default."
+          description="Live components rendered with the same code you install."
         />
         <LivePreview />
       </section>
@@ -1082,7 +1052,7 @@ export function Overview() {
           badgeIcon={Clock}
           title="What's"
           highlight="ahead"
-          description="Transparent versioning and a clear roadmap so your team can plan with confidence."
+          description="What has shipped and what is planned next."
         />
         <RoadmapReveal />
       </section>
