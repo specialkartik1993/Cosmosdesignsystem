@@ -1,7 +1,7 @@
 {
   "name": "@cosmos-ds/react",
-  "version": "1.1.0",
-  "description": "Cosmos Design System - A production-ready React component library following atomic design methodology with 64+ accessible, themeable components.",
+  "version": "1.2.0",
+  "description": "Cosmos Design System - a production-ready, AI-friendly React component library with 85+ accessible, themeable components following atomic design.",
   "type": "module",
   "license": "MIT",
   "repository": {
@@ -27,7 +27,10 @@
     "radix",
     "accessible",
     "atomic-design",
-    "shadcn"
+    "shadcn",
+    "ai",
+    "llm",
+    "mcp"
   ],
   "sideEffects": [
     "**/*.css"
@@ -38,7 +41,10 @@
   "files": [
     "dist",
     "src",
-    "CHANGELOG.md"
+    "CHANGELOG.md",
+    "registry.json",
+    "llms.txt",
+    "llms-full.txt"
   ],
   "exports": {
     ".": {
@@ -731,7 +737,210 @@
         "default": "./dist/CosmicAIIcon.cjs"
       }
     },
-    "./styles.css": "./dist/styles.css"
+    "./styles.css": "./dist/styles.css",
+    "./kbd": {
+      "import": {
+        "types": "./dist/kbd.d.ts",
+        "default": "./dist/kbd.js"
+      },
+      "require": {
+        "types": "./dist/kbd.d.cts",
+        "default": "./dist/kbd.cjs"
+      }
+    },
+    "./spinner": {
+      "import": {
+        "types": "./dist/spinner.d.ts",
+        "default": "./dist/spinner.js"
+      },
+      "require": {
+        "types": "./dist/spinner.d.cts",
+        "default": "./dist/spinner.cjs"
+      }
+    },
+    "./typography": {
+      "import": {
+        "types": "./dist/typography.d.ts",
+        "default": "./dist/typography.js"
+      },
+      "require": {
+        "types": "./dist/typography.d.cts",
+        "default": "./dist/typography.cjs"
+      }
+    },
+    "./text-link": {
+      "import": {
+        "types": "./dist/text-link.d.ts",
+        "default": "./dist/text-link.js"
+      },
+      "require": {
+        "types": "./dist/text-link.d.cts",
+        "default": "./dist/text-link.cjs"
+      }
+    },
+    "./icon-button": {
+      "import": {
+        "types": "./dist/icon-button.d.ts",
+        "default": "./dist/icon-button.js"
+      },
+      "require": {
+        "types": "./dist/icon-button.d.cts",
+        "default": "./dist/icon-button.cjs"
+      }
+    },
+    "./stat": {
+      "import": {
+        "types": "./dist/stat.d.ts",
+        "default": "./dist/stat.js"
+      },
+      "require": {
+        "types": "./dist/stat.d.cts",
+        "default": "./dist/stat.cjs"
+      }
+    },
+    "./empty-state": {
+      "import": {
+        "types": "./dist/empty-state.d.ts",
+        "default": "./dist/empty-state.js"
+      },
+      "require": {
+        "types": "./dist/empty-state.d.cts",
+        "default": "./dist/empty-state.cjs"
+      }
+    },
+    "./stepper": {
+      "import": {
+        "types": "./dist/stepper.d.ts",
+        "default": "./dist/stepper.js"
+      },
+      "require": {
+        "types": "./dist/stepper.d.cts",
+        "default": "./dist/stepper.cjs"
+      }
+    },
+    "./rating": {
+      "import": {
+        "types": "./dist/rating.d.ts",
+        "default": "./dist/rating.js"
+      },
+      "require": {
+        "types": "./dist/rating.d.cts",
+        "default": "./dist/rating.cjs"
+      }
+    },
+    "./button-group": {
+      "import": {
+        "types": "./dist/button-group.d.ts",
+        "default": "./dist/button-group.js"
+      },
+      "require": {
+        "types": "./dist/button-group.d.cts",
+        "default": "./dist/button-group.cjs"
+      }
+    },
+    "./segmented-control": {
+      "import": {
+        "types": "./dist/segmented-control.d.ts",
+        "default": "./dist/segmented-control.js"
+      },
+      "require": {
+        "types": "./dist/segmented-control.d.cts",
+        "default": "./dist/segmented-control.cjs"
+      }
+    },
+    "./number-input": {
+      "import": {
+        "types": "./dist/number-input.d.ts",
+        "default": "./dist/number-input.js"
+      },
+      "require": {
+        "types": "./dist/number-input.d.cts",
+        "default": "./dist/number-input.cjs"
+      }
+    },
+    "./password-input": {
+      "import": {
+        "types": "./dist/password-input.d.ts",
+        "default": "./dist/password-input.js"
+      },
+      "require": {
+        "types": "./dist/password-input.d.cts",
+        "default": "./dist/password-input.cjs"
+      }
+    },
+    "./copy-button": {
+      "import": {
+        "types": "./dist/copy-button.d.ts",
+        "default": "./dist/copy-button.js"
+      },
+      "require": {
+        "types": "./dist/copy-button.d.cts",
+        "default": "./dist/copy-button.cjs"
+      }
+    },
+    "./banner": {
+      "import": {
+        "types": "./dist/banner.d.ts",
+        "default": "./dist/banner.js"
+      },
+      "require": {
+        "types": "./dist/banner.d.cts",
+        "default": "./dist/banner.cjs"
+      }
+    },
+    "./combobox": {
+      "import": {
+        "types": "./dist/combobox.d.ts",
+        "default": "./dist/combobox.js"
+      },
+      "require": {
+        "types": "./dist/combobox.d.cts",
+        "default": "./dist/combobox.cjs"
+      }
+    },
+    "./page-header": {
+      "import": {
+        "types": "./dist/page-header.d.ts",
+        "default": "./dist/page-header.js"
+      },
+      "require": {
+        "types": "./dist/page-header.d.cts",
+        "default": "./dist/page-header.cjs"
+      }
+    },
+    "./pricing-card": {
+      "import": {
+        "types": "./dist/pricing-card.d.ts",
+        "default": "./dist/pricing-card.js"
+      },
+      "require": {
+        "types": "./dist/pricing-card.d.cts",
+        "default": "./dist/pricing-card.cjs"
+      }
+    },
+    "./feature-grid": {
+      "import": {
+        "types": "./dist/feature-grid.d.ts",
+        "default": "./dist/feature-grid.js"
+      },
+      "require": {
+        "types": "./dist/feature-grid.d.cts",
+        "default": "./dist/feature-grid.cjs"
+      }
+    },
+    "./description-list": {
+      "import": {
+        "types": "./dist/description-list.d.ts",
+        "default": "./dist/description-list.js"
+      },
+      "require": {
+        "types": "./dist/description-list.d.cts",
+        "default": "./dist/description-list.cjs"
+      }
+    },
+    "./registry.json": "./registry.json",
+    "./llms.txt": "./llms.txt",
+    "./llms-full.txt": "./llms-full.txt"
   },
   "scripts": {
     "build": "tsup",

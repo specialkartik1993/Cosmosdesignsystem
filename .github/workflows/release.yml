@@ -38,6 +38,8 @@ jobs:
 
       - name: Unit tests
         run: pnpm test
+      - name: AI registry is up to date
+        run: pnpm registry:check
       - name: Type-check the package
         run: npx tsc --noEmit -p packages/cosmos-react
       - name: Smoke test the package (React 18 and 19)

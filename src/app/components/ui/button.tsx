@@ -19,11 +19,16 @@ const buttonVariants = cva(
         ghost:
           "hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50",
         link: "text-primary underline-offset-4 hover:underline",
+        success: "bg-emerald-700 text-white hover:bg-emerald-700/90 focus-visible:ring-emerald-600/30",
+        warning: "bg-amber-500 text-amber-950 hover:bg-amber-500/90 focus-visible:ring-amber-500/30",
+        soft: "bg-primary/10 text-primary hover:bg-primary/15",
       },
       size: {
         default: "h-9 px-4 py-2 has-[>svg]:px-3",
+        xs: "h-7 rounded-md gap-1 px-2 text-xs has-[>svg]:px-1.5",
         sm: "h-8 rounded-md gap-1.5 px-3 has-[>svg]:px-2.5",
         lg: "h-10 rounded-md px-6 has-[>svg]:px-4",
+        xl: "h-12 rounded-lg px-8 text-base has-[>svg]:px-6",
         icon: "size-9 rounded-md",
       },
     },
@@ -39,8 +44,10 @@ const Button = React.forwardRef<
   React.ComponentProps<"button"> &
     VariantProps<typeof buttonVariants> & {
       asChild?: boolean;
+      /** Shows a spinner, disables the button and sets aria-busy. */
+      loading?: boolean;
     }
->(({ className, variant, size, asChild = false, ...props }, ref) => {
+>(({ className, variant, size, asChild = false, loading = false, children, disabled, ...props }, ref) => {
   const Comp = asChild ? Slot : "button";
 
   return (
@@ -48,8 +55,24 @@ const Button = React.forwardRef<
       data-slot="button"
       className={cn(buttonVariants({ variant, size, className }))}
       ref={ref}
+      disabled={disabled || loading}
+      aria-busy={loading || undefined}
       {...props}
-    />
+    >
+      {asChild ? (
+        children
+      ) : (
+        <>
+          {loading && (
+            <span
+              aria-hidden="true"
+              className="size-4 animate-spin rounded-full border-2 border-current border-t-transparent"
+            />
+          )}
+          {children}
+        </>
+      )}
+    </Comp>
   );
 });
 Button.displayName = "Button";

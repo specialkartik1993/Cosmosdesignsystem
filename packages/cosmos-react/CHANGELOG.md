@@ -2,6 +2,35 @@
 
 All notable changes to `@cosmos-ds/react` are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## 1.2.0
+
+A large expansion of the component set, new variants, and a machine-readable layer so AI coding tools can use the library correctly.
+
+### Added: new components (21)
+
+- **Atoms:** `Kbd` / `KbdGroup`, `Spinner`, `Heading`, `Text`, `InlineCode`, `Blockquote` (typography), `TextLink`, `IconButton` (accessible `label` is required).
+- **Molecules:** `Stat` / `StatGroup`, `EmptyState`, `Stepper`, `Rating`, `ButtonGroup`, `SegmentedControl`, `NumberInput`, `PasswordInput`, `CopyButton`, `Banner`, `Combobox`.
+- **Organisms:** `PageHeader`, `PricingCard`, `FeatureGrid` / `FeatureItem`, `DescriptionList`.
+- Every new component has a deep import (for example `@cosmos-ds/react/stepper`) and tests.
+
+### Added: variants
+
+- `Button`: variants `success`, `warning`, `soft`; sizes `xs`, `xl`; a `loading` prop that shows a spinner, disables the button and sets `aria-busy`.
+- `Badge`: variants `success`, `warning`, `info`, `soft`; a `size` prop (`sm`, `md`, `lg`).
+
+### Added: AI-friendly design system
+
+- `registry.json`: structured index of all components (category, exports, import path, variants, when to use, example), generated from the source so it cannot drift.
+- `llms.txt` and `llms-full.txt`: the same content as plain text following the llms.txt convention. Available from the package (`@cosmos-ds/react/llms-full.txt`) and the docs site.
+- A set of explicit rules for generated code (semantic tokens, accessible names, heading order, `variant` over `className`).
+- `pnpm registry` regenerates these files and CI runs `pnpm registry:check` so they stay in sync.
+
+### Changed: accessibility
+
+- Light theme: darker `--primary`, `--destructive` and `--muted-foreground` so text and buttons meet WCAG AA contrast.
+- Icon-only controls and slider thumbs now expose accessible names; `CardTitle` renders an `h3`.
+- Note for upgraders: the light primary is now `#5558e3` (was `#6366f1`) and `CardTitle` is an `h3` (was `h4`).
+
 ## 1.1.0
 
 First public release.

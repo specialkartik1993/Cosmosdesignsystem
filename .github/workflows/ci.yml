@@ -28,6 +28,8 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - name: Unit tests
         run: pnpm test
+      - name: AI registry is up to date
+        run: pnpm registry:check
       - name: Type-check the package
         run: npx tsc --noEmit -p packages/cosmos-react
       - name: Build the documentation site

@@ -1,0 +1,1620 @@
+{
+  "$schema": "https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/packages/cosmos-react/registry/README.md",
+  "name": "@cosmos-ds/react",
+  "version": "1.2.0",
+  "description": "Machine-readable index of every Cosmos Design System component.",
+  "install": "npm install @cosmos-ds/react",
+  "stylesheet": "@cosmos-ds/react/styles.css",
+  "rules": [
+    "Import from '@cosmos-ds/react' (barrel) or a deep path like '@cosmos-ds/react/button'.",
+    "Load the stylesheet once: @import \"@cosmos-ds/react/styles.css\"; and add @source for node_modules/@cosmos-ds/react/dist so Tailwind generates the classes.",
+    "Style with semantic tokens (bg-background, text-foreground, bg-primary, text-muted-foreground, border-border). Never hard-code hex colours; dark mode is automatic via the .dark class.",
+    "Every icon-only control needs an accessible name: use IconButton (label is required) or aria-label.",
+    "Every form control needs a visible Label (htmlFor/id) or aria-label.",
+    "Heading levels must not skip; use <PageHeader> for the page h1 and Heading level={2..6} below it. Visual size is separate from level.",
+    "Use `variant` and `size` props instead of className overrides; use className only for layout (margin, width).",
+    "Components forward refs and spread remaining props onto the root element; compose with `asChild` where offered.",
+    "Do not use text-muted-foreground with opacity modifiers (e.g. /50); it falls below WCAG AA contrast.",
+    "Prefer composition: Card + CardHeader/CardContent, Dialog + DialogTrigger/DialogContent/DialogTitle."
+  ],
+  "categories": {
+    "Atoms": [
+      "aspect-ratio",
+      "avatar",
+      "badge",
+      "button",
+      "checkbox",
+      "icon-button",
+      "input",
+      "kbd",
+      "label",
+      "progress",
+      "radio-group",
+      "separator",
+      "skeleton",
+      "slider",
+      "spinner",
+      "switch",
+      "text-link",
+      "textarea",
+      "toggle",
+      "toggle-group",
+      "tooltip",
+      "typography"
+    ],
+    "Molecules": [
+      "accordion",
+      "alert",
+      "alert-dialog",
+      "banner",
+      "breadcrumb",
+      "button-group",
+      "calendar",
+      "card",
+      "collapsible",
+      "combobox",
+      "command",
+      "context-menu",
+      "copy-button",
+      "dialog",
+      "drawer",
+      "dropdown-menu",
+      "empty-state",
+      "form",
+      "hover-card",
+      "input-otp",
+      "menubar",
+      "navigation-menu",
+      "number-input",
+      "pagination",
+      "password-input",
+      "popover",
+      "rating",
+      "resizable",
+      "scroll-area",
+      "segmented-control",
+      "select",
+      "sheet",
+      "sonner",
+      "stat",
+      "stepper",
+      "tabs"
+    ],
+    "Organisms": [
+      "carousel",
+      "chart",
+      "description-list",
+      "feature-grid",
+      "page-header",
+      "pricing-card",
+      "sidebar",
+      "table",
+      "timeline"
+    ],
+    "Custom": [
+      "error-state",
+      "notification",
+      "search-bar",
+      "status-indicator",
+      "tag"
+    ],
+    "Enterprise": [
+      "data-table",
+      "date-range-picker",
+      "file-upload",
+      "rich-text-editor"
+    ],
+    "Interactions": [
+      "interactive-card",
+      "parallax",
+      "reveal-effects",
+      "scroll-triggered"
+    ],
+    "AI": [
+      "ai-avatar",
+      "ai-chat",
+      "ai-copilot",
+      "ai-prompt",
+      "ai-response",
+      "ai-widgets",
+      "CosmicAIIcon"
+    ]
+  },
+  "components": [
+    {
+      "id": "ai-avatar",
+      "category": "AI",
+      "import": "@cosmos-ds/react/ai-avatar",
+      "exports": [
+        "AIAvatar"
+      ],
+      "description": "Avatar for AI assistants with animated state.",
+      "whenToUse": "Represent the AI speaker in chat or copilot UIs.",
+      "variants": {},
+      "example": null,
+      "source": "src/app/components/ui/ai-avatar.tsx"
+    },
+    {
+      "id": "ai-chat",
+      "category": "AI",
+      "import": "@cosmos-ds/react/ai-chat",
+      "exports": [
+        "TypingIndicator",
+        "StreamingText",
+        "ChatBubble",
+        "ChatInput"
+      ],
+      "description": "Complete chat surface with message list and composer.",
+      "whenToUse": "Embed a conversational assistant in a page or panel.",
+      "variants": {},
+      "example": null,
+      "source": "src/app/components/ui/ai-chat.tsx"
+    },
+    {
+      "id": "ai-copilot",
+      "category": "AI",
+      "import": "@cosmos-ds/react/ai-copilot",
+      "exports": [
+        "CopilotSuggestionCard",
+        "CopilotAuditList",
+        "CopilotPanel"
+      ],
+      "description": "Side-panel copilot shell with suggestions.",
+      "whenToUse": "Add contextual AI help alongside a primary workflow.",
+      "variants": {},
+      "example": null,
+      "source": "src/app/components/ui/ai-copilot.tsx"
+    },
+    {
+      "id": "ai-prompt",
+      "category": "AI",
+      "import": "@cosmos-ds/react/ai-prompt",
+      "exports": [
+        "PromptInput",
+        "PromptTemplateCard"
+      ],
+      "description": "Prompt composer with attachments and suggestions.",
+      "whenToUse": "Collect a free-form instruction for an AI feature.",
+      "variants": {},
+      "example": null,
+      "source": "src/app/components/ui/ai-prompt.tsx"
+    },
+    {
+      "id": "ai-response",
+      "category": "AI",
+      "import": "@cosmos-ds/react/ai-response",
+      "exports": [
+        "AIResponseCodeBlock",
+        "AIResponseSources",
+        "AIResponse",
+        "AISkeletonLoader"
+      ],
+      "description": "Renders streamed or static AI output with actions.",
+      "whenToUse": "Show model output with copy / regenerate / feedback controls.",
+      "variants": {},
+      "example": null,
+      "source": "src/app/components/ui/ai-response.tsx"
+    },
+    {
+      "id": "ai-widgets",
+      "category": "AI",
+      "import": "@cosmos-ds/react/ai-widgets",
+      "exports": [
+        "AI_STATUS_CONFIG",
+        "AIStatusDot",
+        "AIConfidenceMeter",
+        "AITokenCounter",
+        "AIModelSelector",
+        "AIThinkingAnimation"
+      ],
+      "description": "Small AI-flavoured widgets (thinking indicator, suggestion chips, etc.).",
+      "whenToUse": "Compose lightweight AI affordances inside other UI.",
+      "variants": {},
+      "example": null,
+      "source": "src/app/components/ui/ai-widgets.tsx"
+    },
+    {
+      "id": "CosmicAIIcon",
+      "category": "AI",
+      "import": "@cosmos-ds/react/CosmicAIIcon",
+      "exports": [
+        "CosmicAIIcon"
+      ],
+      "description": "Cosmos AI sparkle icon.",
+      "whenToUse": "Mark AI-powered features.",
+      "variants": {},
+      "example": null,
+      "source": "src/app/components/ui/CosmicAIIcon.tsx"
+    },
+    {
+      "id": "aspect-ratio",
+      "category": "Atoms",
+      "import": "@cosmos-ds/react/aspect-ratio",
+      "exports": [
+        "AspectRatio"
+      ],
+      "description": "Constrains children to a fixed aspect ratio.",
+      "whenToUse": "Images, video and embeds that must not shift layout.",
+      "variants": {},
+      "example": null,
+      "source": "src/app/components/ui/aspect-ratio.tsx"
+    },
+    {
+      "id": "avatar",
+      "category": "Atoms",
+      "import": "@cosmos-ds/react/avatar",
+      "exports": [
+        "Avatar",
+        "AvatarImage",
+        "AvatarFallback"
+      ],
+      "description": "User image with fallback initials.",
+      "whenToUse": "Show a person or entity.",
+      "variants": {},
+      "example": null,
+      "source": "src/app/components/ui/avatar.tsx"
+    },
+    {
+      "id": "badge",
+      "category": "Atoms",
+      "import": "@cosmos-ds/react/badge",
+      "exports": [
+        "Badge"
+      ],
+      "description": "Small label for status, counts or categories.",
+      "whenToUse": "Non-interactive status chips. Use Tag for removable/selectable chips.",
+      "variants": {
+        "variant": {
+          "options": [
+            "default",
+            "secondary",
+            "destructive",
+            "outline",
+            "success",
+            "warning",
+            "info",
+            "soft"
+          ],
+          "default": "default"
+        },
+        "size": {
+          "options": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "default": "md"
+        }
+      },
+      "example": null,
+      "source": "src/app/components/ui/badge.tsx"
+    },
+    {
+      "id": "button",
+      "category": "Atoms",
+      "import": "@cosmos-ds/react/button",
+      "exports": [
+        "Button"
+      ],
+      "description": "Primary interactive control for actions.",
+      "whenToUse": "Any action a user triggers. Use IconButton for icon-only, ButtonGroup to fuse related actions.",
+      "variants": {
+        "variant": {
+          "options": [
+            "default",
+            "destructive",
+            "outline",
+            "secondary",
+            "ghost",
+            "link",
+            "success",
+            "warning",
+            "soft"
+          ],
+          "default": "default"
+        },
+        "size": {
+          "options": [
+            "default",
+            "xs",
+            "sm",
+            "lg",
+            "xl",
+            "icon"
+          ],
+          "default": "default"
+        }
+      },
+      "example": "<Button variant=\"default\" size=\"lg\" loading={saving}>Save</Button>",
+      "source": "src/app/components/ui/button.tsx"
+    },
+    {
+      "id": "checkbox",
+      "category": "Atoms",
+      "import": "@cosmos-ds/react/checkbox",
+      "exports": [
+        "Checkbox"
+      ],
+      "description": "Binary or indeterminate selection control.",
+      "whenToUse": "Independent on/off choices or multi-select lists.",
+      "variants": {},
+      "example": null,
+      "source": "src/app/components/ui/checkbox.tsx"
+    },
+    {
+      "id": "icon-button",
+      "category": "Atoms",
+      "import": "@cosmos-ds/react/icon-button",
+      "exports": [
+        "IconButton"
+      ],
+      "description": "Icon-only button with a required accessible label.",
+      "whenToUse": "Any icon-only action. Prefer over Button size=\"icon\" so the label cannot be forgotten.",
+      "variants": {},
+      "example": "<IconButton label=\"Delete\" icon={<Trash2 />} variant=\"ghost\" />",
+      "source": "src/app/components/ui/icon-button.tsx"
+    },
+    {
+      "id": "input",
+      "category": "Atoms",
+      "import": "@cosmos-ds/react/input",
+      "exports": [
+        "Input"
+      ],
+      "description": "Single-line text field.",
+      "whenToUse": "Free text. Needs a Label or aria-label. PasswordInput/NumberInput for specialised cases.",
+      "variants": {},
+      "example": "<Label htmlFor=\"email\">Email</Label>\n<Input id=\"email\" type=\"email\" />",
+      "source": "src/app/components/ui/input.tsx"
+    },
+    {
+      "id": "kbd",
+      "category": "Atoms",
+      "import": "@cosmos-ds/react/kbd",
+      "exports": [
+        "Kbd",
+        "KbdGroup"
+      ],
+      "description": "Keyboard key hint.",
+      "whenToUse": "Show shortcuts: <KbdGroup><Kbd>⌘</Kbd><Kbd>K</Kbd></KbdGroup>.",
+      "variants": {},
+      "example": "<KbdGroup><Kbd>⌘</Kbd><Kbd>K</Kbd></KbdGroup>",
+      "source": "src/app/components/ui/kbd.tsx"
+    },
+    {
+      "id": "label",
+      "category": "Atoms",
+      "import": "@cosmos-ds/react/label",
+      "exports": [
+        "Label"
+      ],
+      "description": "Accessible form label.",
+      "whenToUse": "Pair with every form control via htmlFor.",
+      "variants": {},
+      "example": null,
+      "source": "src/app/components/ui/label.tsx"
+    },
+    {
+      "id": "progress",
+      "category": "Atoms",
+      "import": "@cosmos-ds/react/progress",
+      "exports": [
+        "Progress"
+      ],
+      "description": "Determinate progress bar.",
+      "whenToUse": "Uploads and multi-step progress. Provide an accessible label.",
+      "variants": {},
+      "example": null,
+      "source": "src/app/components/ui/progress.tsx"
+    },
+    {
+      "id": "radio-group",
+      "category": "Atoms",
+      "import": "@cosmos-ds/react/radio-group",
+      "exports": [
+        "RadioGroup",
+        "RadioGroupItem"
+      ],
+      "description": "Single choice among a few options.",
+      "whenToUse": "2-5 mutually exclusive options.",
+      "variants": {},
+      "example": null,
+      "source": "src/app/components/ui/radio-group.tsx"
+    },
+    {
+      "id": "separator",
+      "category": "Atoms",
+      "import": "@cosmos-ds/react/separator",
+      "exports": [
+        "Separator"
+      ],
+      "description": "Visual divider.",
+      "whenToUse": "Separate groups of content.",
+      "variants": {},
+      "example": null,
+      "source": "src/app/components/ui/separator.tsx"
+    },
+    {
+      "id": "skeleton",
+      "category": "Atoms",
+      "import": "@cosmos-ds/react/skeleton",
+      "exports": [
+        "Skeleton"
+      ],
+      "description": "Loading placeholder.",
+      "whenToUse": "Content-shaped loading states.",
+      "variants": {},
+      "example": null,
+      "source": "src/app/components/ui/skeleton.tsx"
+    },
+    {
+      "id": "slider",
+      "category": "Atoms",
+      "import": "@cosmos-ds/react/slider",
+      "exports": [
+        "Slider"
+      ],
+      "description": "Range slider (single or dual thumb).",
+      "whenToUse": "Choose a numeric value or range. Thumbs get default accessible names.",
+      "variants": {},
+      "example": null,
+      "source": "src/app/components/ui/slider.tsx"
+    },
+    {
+      "id": "spinner",
+      "category": "Atoms",
+      "import": "@cosmos-ds/react/spinner",
+      "exports": [
+        "Spinner"
+      ],
+      "description": "Indeterminate loading spinner with accessible label.",
+      "whenToUse": "Short unknown-duration waits.",
+      "variants": {},
+      "example": "<Spinner size=\"lg\" label=\"Loading results\" />",
+      "source": "src/app/components/ui/spinner.tsx"
+    },
+    {
+      "id": "switch",
+      "category": "Atoms",
+      "import": "@cosmos-ds/react/switch",
+      "exports": [
+        "Switch"
+      ],
+      "description": "On/off toggle.",
+      "whenToUse": "Settings that apply immediately.",
+      "variants": {},
+      "example": null,
+      "source": "src/app/components/ui/switch.tsx"
+    },
+    {
+      "id": "text-link",
+      "category": "Atoms",
+      "import": "@cosmos-ds/react/text-link",
+      "exports": [
+        "TextLink"
+      ],
+      "description": "Styled inline anchor with external-link handling.",
+      "whenToUse": "Links in running text. Use asChild with router links.",
+      "variants": {
+        "variant": {
+          "options": [
+            "default",
+            "muted",
+            "underline"
+          ],
+          "default": "default"
+        }
+      },
+      "example": "<TextLink href=\"https://example.com\" external>Docs</TextLink>",
+      "source": "src/app/components/ui/text-link.tsx"
+    },
+    {
+      "id": "textarea",
+      "category": "Atoms",
+      "import": "@cosmos-ds/react/textarea",
+      "exports": [
+        "Textarea"
+      ],
+      "description": "Multi-line text field.",
+      "whenToUse": "Longer free text.",
+      "variants": {},
+      "example": null,
+      "source": "src/app/components/ui/textarea.tsx"
+    },
+    {
+      "id": "toggle",
+      "category": "Atoms",
+      "import": "@cosmos-ds/react/toggle",
+      "exports": [
+        "Toggle"
+      ],
+      "description": "Pressable two-state button.",
+      "whenToUse": "Toolbar toggles.",
+      "variants": {
+        "variant": {
+          "options": [
+            "default",
+            "outline"
+          ],
+          "default": "default"
+        },
+        "size": {
+          "options": [
+            "default",
+            "sm",
+            "lg"
+          ],
+          "default": "default"
+        }
+      },
+      "example": null,
+      "source": "src/app/components/ui/toggle.tsx"
+    },
+    {
+      "id": "toggle-group",
+      "category": "Atoms",
+      "import": "@cosmos-ds/react/toggle-group",
+      "exports": [
+        "ToggleGroup",
+        "ToggleGroupItem"
+      ],
+      "description": "Group of toggles (single or multiple).",
+      "whenToUse": "Formatting toolbars, view modes.",
+      "variants": {},
+      "example": null,
+      "source": "src/app/components/ui/toggle-group.tsx"
+    },
+    {
+      "id": "tooltip",
+      "category": "Atoms",
+      "import": "@cosmos-ds/react/tooltip",
+      "exports": [
+        "Tooltip",
+        "TooltipTrigger",
+        "TooltipContent",
+        "TooltipProvider"
+      ],
+      "description": "Short hint on hover/focus.",
+      "whenToUse": "Label icon-only controls. Wrap app in TooltipProvider.",
+      "variants": {},
+      "example": null,
+      "source": "src/app/components/ui/tooltip.tsx"
+    },
+    {
+      "id": "typography",
+      "category": "Atoms",
+      "import": "@cosmos-ds/react/typography",
+      "exports": [
+        "Heading",
+        "Text",
+        "InlineCode",
+        "Blockquote"
+      ],
+      "description": "Heading, Text, InlineCode, Blockquote.",
+      "whenToUse": "All page text. Heading separates semantic level from visual size.",
+      "variants": {},
+      "example": "<Heading level={1} size=\"display\">Welcome</Heading>\n<Text variant=\"lead\">Build faster.</Text>",
+      "source": "src/app/components/ui/typography.tsx"
+    },
+    {
+      "id": "error-state",
+      "category": "Custom",
+      "import": "@cosmos-ds/react/error-state",
+      "exports": [
+        "ERROR_PRESETS",
+        "PulsingErrorIcon",
+        "ErrorState",
+        "InlineFieldError"
+      ],
+      "description": "Full error display with retry.",
+      "whenToUse": "Failed loads and unrecoverable errors.",
+      "variants": {},
+      "example": null,
+      "source": "src/app/components/ui/error-state.tsx"
+    },
+    {
+      "id": "notification",
+      "category": "Custom",
+      "import": "@cosmos-ds/react/notification",
+      "exports": [
+        "NOTIFICATION_ICONS",
+        "NOTIFICATION_COLORS",
+        "Notification",
+        "NotificationStack",
+        "NotificationBell",
+        "InlineNotification"
+      ],
+      "description": "Notification list items and toasts.",
+      "whenToUse": "In-app activity feed.",
+      "variants": {},
+      "example": null,
+      "source": "src/app/components/ui/notification.tsx"
+    },
+    {
+      "id": "search-bar",
+      "category": "Custom",
+      "import": "@cosmos-ds/react/search-bar",
+      "exports": [
+        "SearchBar"
+      ],
+      "description": "Search field with suggestions and voice option.",
+      "whenToUse": "Site or list search.",
+      "variants": {},
+      "example": null,
+      "source": "src/app/components/ui/search-bar.tsx"
+    },
+    {
+      "id": "status-indicator",
+      "category": "Custom",
+      "import": "@cosmos-ds/react/status-indicator",
+      "exports": [
+        "STATUS_COLORS",
+        "STATUS_TEXT",
+        "STATUS_BG",
+        "STATUS_LABELS",
+        "StatusDot",
+        "StatusBadge",
+        "UptimeBar",
+        "TrendIndicator",
+        "SystemHealthCard"
+      ],
+      "description": "Dot + label status.",
+      "whenToUse": "Online/offline, health states.",
+      "variants": {},
+      "example": null,
+      "source": "src/app/components/ui/status-indicator.tsx"
+    },
+    {
+      "id": "tag",
+      "category": "Custom",
+      "import": "@cosmos-ds/react/tag",
+      "exports": [
+        "Tag",
+        "TagInput",
+        "TagGroup",
+        "TAG_COLORS"
+      ],
+      "description": "Removable or selectable chip.",
+      "whenToUse": "Filters and token lists.",
+      "variants": {},
+      "example": null,
+      "source": "src/app/components/ui/tag.tsx"
+    },
+    {
+      "id": "data-table",
+      "category": "Enterprise",
+      "import": "@cosmos-ds/react/data-table",
+      "exports": [
+        "DATA_TABLE_DENSITY_PADDING",
+        "DATA_TABLE_DENSITY_TEXT",
+        "FILTER_OPERATORS",
+        "DataTableHeaderMenu",
+        "DataTableInlineEditor",
+        "DataTableMiniBar",
+        "DataTableRatingStars",
+        "DataTableFilterBuilder",
+        "DataTableEmptyState",
+        "DataTableAggregationFooter"
+      ],
+      "description": "Sortable, filterable, paginated table.",
+      "whenToUse": "Data-heavy listings. Use Table for static markup.",
+      "variants": {},
+      "example": null,
+      "source": "src/app/components/ui/data-table.tsx"
+    },
+    {
+      "id": "date-range-picker",
+      "category": "Enterprise",
+      "import": "@cosmos-ds/react/date-range-picker",
+      "exports": [
+        "CalendarMonth"
+      ],
+      "description": "Pick a start and end date.",
+      "whenToUse": "Reporting filters, bookings.",
+      "variants": {},
+      "example": null,
+      "source": "src/app/components/ui/date-range-picker.tsx"
+    },
+    {
+      "id": "file-upload",
+      "category": "Enterprise",
+      "import": "@cosmos-ds/react/file-upload",
+      "exports": [
+        "FileUploadDropzone",
+        "FileUploadItem",
+        "FileUploadList",
+        "FileUploadAvatarZone"
+      ],
+      "description": "Drag-and-drop upload with previews and progress.",
+      "whenToUse": "Attach files to a form.",
+      "variants": {},
+      "example": null,
+      "source": "src/app/components/ui/file-upload.tsx"
+    },
+    {
+      "id": "rich-text-editor",
+      "category": "Enterprise",
+      "import": "@cosmos-ds/react/rich-text-editor",
+      "exports": [
+        "RichTextToolbar",
+        "RichTextEditorContent",
+        "RichTextStatusBar"
+      ],
+      "description": "WYSIWYG editor with toolbar.",
+      "whenToUse": "Long-form formatted content.",
+      "variants": {},
+      "example": null,
+      "source": "src/app/components/ui/rich-text-editor.tsx"
+    },
+    {
+      "id": "interactive-card",
+      "category": "Interactions",
+      "import": "@cosmos-ds/react/interactive-card",
+      "exports": [
+        "TiltCard",
+        "FlipCard",
+        "HoverRevealCard",
+        "MagneticButton",
+        "SpotlightCard"
+      ],
+      "description": "Card with hover/tilt/flip motion.",
+      "whenToUse": "Showcase or marketing cards.",
+      "variants": {},
+      "example": null,
+      "source": "src/app/components/ui/interactive-card.tsx"
+    },
+    {
+      "id": "parallax",
+      "category": "Interactions",
+      "import": "@cosmos-ds/react/parallax",
+      "exports": [
+        "ParallaxContainer",
+        "ParallaxLayer",
+        "ParallaxHero",
+        "FloatingElement"
+      ],
+      "description": "Scroll-driven parallax layers.",
+      "whenToUse": "Decorative depth effects. Respect prefers-reduced-motion.",
+      "variants": {},
+      "example": null,
+      "source": "src/app/components/ui/parallax.tsx"
+    },
+    {
+      "id": "reveal-effects",
+      "category": "Interactions",
+      "import": "@cosmos-ds/react/reveal-effects",
+      "exports": [
+        "CLIP_PATHS",
+        "ClipReveal",
+        "TextReveal",
+        "GradientReveal",
+        "CounterReveal",
+        "HighlightReveal"
+      ],
+      "description": "Scroll/enter reveal animations.",
+      "whenToUse": "Decorative entrance motion.",
+      "variants": {},
+      "example": null,
+      "source": "src/app/components/ui/reveal-effects.tsx"
+    },
+    {
+      "id": "scroll-triggered",
+      "category": "Interactions",
+      "import": "@cosmos-ds/react/scroll-triggered",
+      "exports": [
+        "ANIMATION_VARIANTS",
+        "AnimateInView",
+        "StaggerChildren",
+        "CountUp",
+        "ScrollProgress",
+        "TextRevealOnScroll"
+      ],
+      "description": "Scroll-linked animation helpers.",
+      "whenToUse": "Progress on scroll, sticky reveals.",
+      "variants": {},
+      "example": null,
+      "source": "src/app/components/ui/scroll-triggered.tsx"
+    },
+    {
+      "id": "accordion",
+      "category": "Molecules",
+      "import": "@cosmos-ds/react/accordion",
+      "exports": [
+        "Accordion",
+        "AccordionItem",
+        "AccordionTrigger",
+        "AccordionContent"
+      ],
+      "description": "Vertically stacked expandable sections.",
+      "whenToUse": "Group related content where only one or a few panels need to be visible at once (FAQs, settings).",
+      "variants": {},
+      "example": null,
+      "source": "src/app/components/ui/accordion.tsx"
+    },
+    {
+      "id": "alert",
+      "category": "Molecules",
+      "import": "@cosmos-ds/react/alert",
+      "exports": [
+        "Alert",
+        "AlertTitle",
+        "AlertDescription"
+      ],
+      "description": "Inline callout for important information.",
+      "whenToUse": "Static message inside a page or form. For dismissible or page-level messages prefer Banner.",
+      "variants": {
+        "variant": {
+          "options": [
+            "default",
+            "destructive"
+          ],
+          "default": "default"
+        }
+      },
+      "example": null,
+      "source": "src/app/components/ui/alert.tsx"
+    },
+    {
+      "id": "alert-dialog",
+      "category": "Molecules",
+      "import": "@cosmos-ds/react/alert-dialog",
+      "exports": [
+        "AlertDialog",
+        "AlertDialogPortal",
+        "AlertDialogOverlay",
+        "AlertDialogTrigger",
+        "AlertDialogContent",
+        "AlertDialogHeader",
+        "AlertDialogFooter",
+        "AlertDialogTitle",
+        "AlertDialogDescription",
+        "AlertDialogAction",
+        "AlertDialogCancel"
+      ],
+      "description": "Modal that interrupts to confirm a destructive or irreversible action.",
+      "whenToUse": "Confirm delete / discard. Use Dialog for non-critical modals.",
+      "variants": {},
+      "example": null,
+      "source": "src/app/components/ui/alert-dialog.tsx"
+    },
+    {
+      "id": "banner",
+      "category": "Molecules",
+      "import": "@cosmos-ds/react/banner",
+      "exports": [
+        "Banner"
+      ],
+      "description": "Dismissible info/success/warning/danger message.",
+      "whenToUse": "Page- or section-level notices.",
+      "variants": {},
+      "example": "<Banner variant=\"warning\" title=\"Maintenance tonight\" onDismiss={close}>Expect brief downtime.</Banner>",
+      "source": "src/app/components/ui/banner.tsx"
+    },
+    {
+      "id": "breadcrumb",
+      "category": "Molecules",
+      "import": "@cosmos-ds/react/breadcrumb",
+      "exports": [
+        "Breadcrumb",
+        "BreadcrumbList",
+        "BreadcrumbItem",
+        "BreadcrumbLink",
+        "BreadcrumbPage",
+        "BreadcrumbSeparator",
+        "BreadcrumbEllipsis"
+      ],
+      "description": "Hierarchical navigation trail.",
+      "whenToUse": "Show location inside nested pages. Pair with PageHeader.",
+      "variants": {},
+      "example": null,
+      "source": "src/app/components/ui/breadcrumb.tsx"
+    },
+    {
+      "id": "button-group",
+      "category": "Molecules",
+      "import": "@cosmos-ds/react/button-group",
+      "exports": [
+        "ButtonGroup"
+      ],
+      "description": "Fuses adjacent buttons.",
+      "whenToUse": "Related actions or split buttons.",
+      "variants": {},
+      "example": "<ButtonGroup><Button variant=\"outline\">Day</Button><Button variant=\"outline\">Week</Button></ButtonGroup>",
+      "source": "src/app/components/ui/button-group.tsx"
+    },
+    {
+      "id": "calendar",
+      "category": "Molecules",
+      "import": "@cosmos-ds/react/calendar",
+      "exports": [
+        "Calendar"
+      ],
+      "description": "Month grid date picker (react-day-picker).",
+      "whenToUse": "Pick a single date, multiple dates or a range inline.",
+      "variants": {},
+      "example": null,
+      "source": "src/app/components/ui/calendar.tsx"
+    },
+    {
+      "id": "card",
+      "category": "Molecules",
+      "import": "@cosmos-ds/react/card",
+      "exports": [
+        "Card",
+        "CardHeader",
+        "CardFooter",
+        "CardTitle",
+        "CardAction",
+        "CardDescription",
+        "CardContent"
+      ],
+      "description": "Surface container with header, content, footer slots.",
+      "whenToUse": "Group related content. Compose with CardHeader, CardTitle, CardContent, CardFooter.",
+      "variants": {},
+      "example": null,
+      "source": "src/app/components/ui/card.tsx"
+    },
+    {
+      "id": "collapsible",
+      "category": "Molecules",
+      "import": "@cosmos-ds/react/collapsible",
+      "exports": [
+        "Collapsible",
+        "CollapsibleTrigger",
+        "CollapsibleContent"
+      ],
+      "description": "Single show/hide region.",
+      "whenToUse": "One disclosure; for several use Accordion.",
+      "variants": {},
+      "example": null,
+      "source": "src/app/components/ui/collapsible.tsx"
+    },
+    {
+      "id": "combobox",
+      "category": "Molecules",
+      "import": "@cosmos-ds/react/combobox",
+      "exports": [
+        "Combobox"
+      ],
+      "description": "Searchable single-select built on Popover + Command.",
+      "whenToUse": "Long option lists.",
+      "variants": {},
+      "example": "<Combobox aria-label=\"Country\" options={[{value:\"in\",label:\"India\"},{value:\"us\",label:\"United States\"}]} />",
+      "source": "src/app/components/ui/combobox.tsx"
+    },
+    {
+      "id": "command",
+      "category": "Molecules",
+      "import": "@cosmos-ds/react/command",
+      "exports": [
+        "Command",
+        "CommandDialog",
+        "CommandInput",
+        "CommandList",
+        "CommandEmpty",
+        "CommandGroup",
+        "CommandItem",
+        "CommandShortcut",
+        "CommandSeparator"
+      ],
+      "description": "Searchable command palette / list.",
+      "whenToUse": "Keyboard-driven navigation and actions. Combobox is built on it.",
+      "variants": {},
+      "example": null,
+      "source": "src/app/components/ui/command.tsx"
+    },
+    {
+      "id": "context-menu",
+      "category": "Molecules",
+      "import": "@cosmos-ds/react/context-menu",
+      "exports": [
+        "ContextMenu",
+        "ContextMenuTrigger",
+        "ContextMenuContent",
+        "ContextMenuItem",
+        "ContextMenuCheckboxItem",
+        "ContextMenuRadioItem",
+        "ContextMenuLabel",
+        "ContextMenuSeparator",
+        "ContextMenuShortcut",
+        "ContextMenuGroup",
+        "ContextMenuPortal",
+        "ContextMenuSub",
+        "ContextMenuSubContent",
+        "ContextMenuSubTrigger",
+        "ContextMenuRadioGroup"
+      ],
+      "description": "Right-click menu.",
+      "whenToUse": "Secondary actions on an element.",
+      "variants": {},
+      "example": null,
+      "source": "src/app/components/ui/context-menu.tsx"
+    },
+    {
+      "id": "copy-button",
+      "category": "Molecules",
+      "import": "@cosmos-ds/react/copy-button",
+      "exports": [
+        "CopyButton"
+      ],
+      "description": "Copies text to the clipboard with confirmation.",
+      "whenToUse": "Code snippets, API keys, share links.",
+      "variants": {},
+      "example": "<CopyButton value=\"npm i @cosmos-ds/react\" />",
+      "source": "src/app/components/ui/copy-button.tsx"
+    },
+    {
+      "id": "dialog",
+      "category": "Molecules",
+      "import": "@cosmos-ds/react/dialog",
+      "exports": [
+        "Dialog",
+        "DialogClose",
+        "DialogContent",
+        "DialogDescription",
+        "DialogFooter",
+        "DialogHeader",
+        "DialogOverlay",
+        "DialogPortal",
+        "DialogTitle",
+        "DialogTrigger"
+      ],
+      "description": "Modal dialog.",
+      "whenToUse": "Focused task or detail that blocks the page. Always include DialogTitle.",
+      "variants": {},
+      "example": null,
+      "source": "src/app/components/ui/dialog.tsx"
+    },
+    {
+      "id": "drawer",
+      "category": "Molecules",
+      "import": "@cosmos-ds/react/drawer",
+      "exports": [
+        "Drawer",
+        "DrawerPortal",
+        "DrawerOverlay",
+        "DrawerTrigger",
+        "DrawerClose",
+        "DrawerContent",
+        "DrawerHeader",
+        "DrawerFooter",
+        "DrawerTitle",
+        "DrawerDescription"
+      ],
+      "description": "Bottom/side drawer (vaul).",
+      "whenToUse": "Mobile-friendly overlays.",
+      "variants": {},
+      "example": null,
+      "source": "src/app/components/ui/drawer.tsx"
+    },
+    {
+      "id": "dropdown-menu",
+      "category": "Molecules",
+      "import": "@cosmos-ds/react/dropdown-menu",
+      "exports": [
+        "DropdownMenu",
+        "DropdownMenuPortal",
+        "DropdownMenuTrigger",
+        "DropdownMenuContent",
+        "DropdownMenuGroup",
+        "DropdownMenuLabel",
+        "DropdownMenuItem",
+        "DropdownMenuCheckboxItem",
+        "DropdownMenuRadioGroup",
+        "DropdownMenuRadioItem",
+        "DropdownMenuSeparator",
+        "DropdownMenuShortcut",
+        "DropdownMenuSub",
+        "DropdownMenuSubTrigger",
+        "DropdownMenuSubContent"
+      ],
+      "description": "Menu opened from a trigger.",
+      "whenToUse": "Overflow and row actions.",
+      "variants": {},
+      "example": null,
+      "source": "src/app/components/ui/dropdown-menu.tsx"
+    },
+    {
+      "id": "empty-state",
+      "category": "Molecules",
+      "import": "@cosmos-ds/react/empty-state",
+      "exports": [
+        "EmptyState"
+      ],
+      "description": "Placeholder for empty lists/searches.",
+      "whenToUse": "When there is no content yet; always include a next action.",
+      "variants": {},
+      "example": "<EmptyState title=\"No projects\" description=\"Create your first project.\" actions={<Button>New project</Button>} />",
+      "source": "src/app/components/ui/empty-state.tsx"
+    },
+    {
+      "id": "form",
+      "category": "Molecules",
+      "import": "@cosmos-ds/react/form",
+      "exports": [
+        "Form",
+        "FormItem",
+        "FormLabel",
+        "FormControl",
+        "FormDescription",
+        "FormMessage",
+        "FormField"
+      ],
+      "description": "react-hook-form integration (Form, FormField, FormItem, FormMessage).",
+      "whenToUse": "Validated forms with accessible error wiring.",
+      "variants": {},
+      "example": null,
+      "source": "src/app/components/ui/form.tsx"
+    },
+    {
+      "id": "hover-card",
+      "category": "Molecules",
+      "import": "@cosmos-ds/react/hover-card",
+      "exports": [
+        "HoverCard",
+        "HoverCardTrigger",
+        "HoverCardContent"
+      ],
+      "description": "Rich preview on hover/focus.",
+      "whenToUse": "Previews of users or links.",
+      "variants": {},
+      "example": null,
+      "source": "src/app/components/ui/hover-card.tsx"
+    },
+    {
+      "id": "input-otp",
+      "category": "Molecules",
+      "import": "@cosmos-ds/react/input-otp",
+      "exports": [
+        "InputOTP",
+        "InputOTPGroup",
+        "InputOTPSlot",
+        "InputOTPSeparator"
+      ],
+      "description": "One-time-code input.",
+      "whenToUse": "Verification codes.",
+      "variants": {},
+      "example": null,
+      "source": "src/app/components/ui/input-otp.tsx"
+    },
+    {
+      "id": "menubar",
+      "category": "Molecules",
+      "import": "@cosmos-ds/react/menubar",
+      "exports": [
+        "Menubar",
+        "MenubarPortal",
+        "MenubarMenu",
+        "MenubarTrigger",
+        "MenubarContent",
+        "MenubarGroup",
+        "MenubarSeparator",
+        "MenubarLabel",
+        "MenubarItem",
+        "MenubarShortcut",
+        "MenubarCheckboxItem",
+        "MenubarRadioGroup",
+        "MenubarRadioItem",
+        "MenubarSub",
+        "MenubarSubTrigger",
+        "MenubarSubContent"
+      ],
+      "description": "Desktop application-style menu bar.",
+      "whenToUse": "App-level menus.",
+      "variants": {},
+      "example": null,
+      "source": "src/app/components/ui/menubar.tsx"
+    },
+    {
+      "id": "navigation-menu",
+      "category": "Molecules",
+      "import": "@cosmos-ds/react/navigation-menu",
+      "exports": [
+        "NavigationMenu",
+        "NavigationMenuList",
+        "NavigationMenuItem",
+        "NavigationMenuContent",
+        "NavigationMenuTrigger",
+        "NavigationMenuLink",
+        "NavigationMenuIndicator",
+        "NavigationMenuViewport"
+      ],
+      "description": "Top-level site navigation with flyouts.",
+      "whenToUse": "Primary site navigation.",
+      "variants": {},
+      "example": null,
+      "source": "src/app/components/ui/navigation-menu.tsx"
+    },
+    {
+      "id": "number-input",
+      "category": "Molecules",
+      "import": "@cosmos-ds/react/number-input",
+      "exports": [
+        "NumberInput"
+      ],
+      "description": "Numeric field with +/- buttons.",
+      "whenToUse": "Quantities, counts with bounds.",
+      "variants": {},
+      "example": "<NumberInput min={0} max={10} defaultValue={1} />",
+      "source": "src/app/components/ui/number-input.tsx"
+    },
+    {
+      "id": "pagination",
+      "category": "Molecules",
+      "import": "@cosmos-ds/react/pagination",
+      "exports": [
+        "Pagination",
+        "PaginationContent",
+        "PaginationLink",
+        "PaginationItem",
+        "PaginationPrevious",
+        "PaginationNext",
+        "PaginationEllipsis"
+      ],
+      "description": "Page navigation controls.",
+      "whenToUse": "Move through paged lists.",
+      "variants": {},
+      "example": null,
+      "source": "src/app/components/ui/pagination.tsx"
+    },
+    {
+      "id": "password-input",
+      "category": "Molecules",
+      "import": "@cosmos-ds/react/password-input",
+      "exports": [
+        "PasswordInput"
+      ],
+      "description": "Input with show/hide toggle.",
+      "whenToUse": "Password fields.",
+      "variants": {},
+      "example": "<PasswordInput aria-label=\"Password\" />",
+      "source": "src/app/components/ui/password-input.tsx"
+    },
+    {
+      "id": "popover",
+      "category": "Molecules",
+      "import": "@cosmos-ds/react/popover",
+      "exports": [
+        "Popover",
+        "PopoverTrigger",
+        "PopoverContent",
+        "PopoverAnchor"
+      ],
+      "description": "Floating panel anchored to a trigger.",
+      "whenToUse": "Small forms and menus that are not modal.",
+      "variants": {},
+      "example": null,
+      "source": "src/app/components/ui/popover.tsx"
+    },
+    {
+      "id": "rating",
+      "category": "Molecules",
+      "import": "@cosmos-ds/react/rating",
+      "exports": [
+        "Rating"
+      ],
+      "description": "Star rating input/display.",
+      "whenToUse": "Collect or show reviews.",
+      "variants": {},
+      "example": "<Rating defaultValue={4} onValueChange={setScore} />",
+      "source": "src/app/components/ui/rating.tsx"
+    },
+    {
+      "id": "resizable",
+      "category": "Molecules",
+      "import": "@cosmos-ds/react/resizable",
+      "exports": [
+        "ResizablePanelGroup",
+        "ResizablePanel",
+        "ResizableHandle"
+      ],
+      "description": "Resizable panel layout.",
+      "whenToUse": "Split panes.",
+      "variants": {},
+      "example": null,
+      "source": "src/app/components/ui/resizable.tsx"
+    },
+    {
+      "id": "scroll-area",
+      "category": "Molecules",
+      "import": "@cosmos-ds/react/scroll-area",
+      "exports": [
+        "ScrollArea",
+        "ScrollBar"
+      ],
+      "description": "Custom scrollbars.",
+      "whenToUse": "Constrained scrolling regions.",
+      "variants": {},
+      "example": null,
+      "source": "src/app/components/ui/scroll-area.tsx"
+    },
+    {
+      "id": "segmented-control",
+      "category": "Molecules",
+      "import": "@cosmos-ds/react/segmented-control",
+      "exports": [
+        "SegmentedControl"
+      ],
+      "description": "Single-choice pill selector.",
+      "whenToUse": "2-5 views/modes. Needs aria-label.",
+      "variants": {},
+      "example": "<SegmentedControl aria-label=\"View\" options={[{value:\"grid\",label:\"Grid\"},{value:\"list\",label:\"List\"}]} />",
+      "source": "src/app/components/ui/segmented-control.tsx"
+    },
+    {
+      "id": "select",
+      "category": "Molecules",
+      "import": "@cosmos-ds/react/select",
+      "exports": [
+        "Select",
+        "SelectContent",
+        "SelectGroup",
+        "SelectItem",
+        "SelectLabel",
+        "SelectScrollDownButton",
+        "SelectScrollUpButton",
+        "SelectSeparator",
+        "SelectTrigger",
+        "SelectValue"
+      ],
+      "description": "Dropdown single-select.",
+      "whenToUse": "3-7 options. Use Combobox for longer searchable lists.",
+      "variants": {},
+      "example": null,
+      "source": "src/app/components/ui/select.tsx"
+    },
+    {
+      "id": "sheet",
+      "category": "Molecules",
+      "import": "@cosmos-ds/react/sheet",
+      "exports": [
+        "Sheet",
+        "SheetTrigger",
+        "SheetClose",
+        "SheetContent",
+        "SheetHeader",
+        "SheetFooter",
+        "SheetTitle",
+        "SheetDescription"
+      ],
+      "description": "Edge-anchored slide-over panel.",
+      "whenToUse": "Side panels for detail or filters.",
+      "variants": {},
+      "example": null,
+      "source": "src/app/components/ui/sheet.tsx"
+    },
+    {
+      "id": "sonner",
+      "category": "Molecules",
+      "import": "@cosmos-ds/react/sonner",
+      "exports": [
+        "Toaster"
+      ],
+      "description": "Toast notifications (sonner).",
+      "whenToUse": "Transient feedback. Mount <Toaster /> once.",
+      "variants": {},
+      "example": null,
+      "source": "src/app/components/ui/sonner.tsx"
+    },
+    {
+      "id": "stat",
+      "category": "Molecules",
+      "import": "@cosmos-ds/react/stat",
+      "exports": [
+        "Stat",
+        "StatGroup"
+      ],
+      "description": "KPI tile with trend (Stat, StatGroup).",
+      "whenToUse": "Dashboards and summaries.",
+      "variants": {},
+      "example": "<StatGroup><Stat label=\"Revenue\" value=\"$48k\" delta=\"+12%\" trend=\"up\" description=\"vs last month\" /></StatGroup>",
+      "source": "src/app/components/ui/stat.tsx"
+    },
+    {
+      "id": "stepper",
+      "category": "Molecules",
+      "import": "@cosmos-ds/react/stepper",
+      "exports": [
+        "Stepper"
+      ],
+      "description": "Multi-step progress indicator.",
+      "whenToUse": "Wizards and onboarding flows.",
+      "variants": {},
+      "example": "<Stepper current={1} steps={[{id:\"a\",title:\"Account\"},{id:\"b\",title:\"Plan\"},{id:\"c\",title:\"Done\"}]} />",
+      "source": "src/app/components/ui/stepper.tsx"
+    },
+    {
+      "id": "tabs",
+      "category": "Molecules",
+      "import": "@cosmos-ds/react/tabs",
+      "exports": [
+        "Tabs",
+        "TabsList",
+        "TabsTrigger",
+        "TabsContent"
+      ],
+      "description": "Tabbed content panels.",
+      "whenToUse": "Switch between peer views.",
+      "variants": {},
+      "example": null,
+      "source": "src/app/components/ui/tabs.tsx"
+    },
+    {
+      "id": "carousel",
+      "category": "Organisms",
+      "import": "@cosmos-ds/react/carousel",
+      "exports": [
+        "Carousel",
+        "CarouselContent",
+        "CarouselItem",
+        "CarouselPrevious",
+        "CarouselNext"
+      ],
+      "description": "Swipeable content slider.",
+      "whenToUse": "Browse a small set of equal-weight items.",
+      "variants": {},
+      "example": null,
+      "source": "src/app/components/ui/carousel.tsx"
+    },
+    {
+      "id": "chart",
+      "category": "Organisms",
+      "import": "@cosmos-ds/react/chart",
+      "exports": [
+        "ChartContainer",
+        "ChartTooltip",
+        "ChartTooltipContent",
+        "ChartLegend",
+        "ChartLegendContent",
+        "ChartStyle"
+      ],
+      "description": "Recharts wrapper with themed tooltips and legends.",
+      "whenToUse": "Bar, line, area, pie charts with design-system colors.",
+      "variants": {},
+      "example": null,
+      "source": "src/app/components/ui/chart.tsx"
+    },
+    {
+      "id": "description-list",
+      "category": "Organisms",
+      "import": "@cosmos-ds/react/description-list",
+      "exports": [
+        "DescriptionList"
+      ],
+      "description": "Semantic key-value list.",
+      "whenToUse": "Profile details, order summaries, metadata.",
+      "variants": {},
+      "example": "<DescriptionList items={[{term:\"Plan\",details:\"Pro\"}]} />",
+      "source": "src/app/components/ui/description-list.tsx"
+    },
+    {
+      "id": "feature-grid",
+      "category": "Organisms",
+      "import": "@cosmos-ds/react/feature-grid",
+      "exports": [
+        "FeatureGrid",
+        "FeatureItem"
+      ],
+      "description": "Responsive grid of icon + title + description (FeatureGrid, FeatureItem).",
+      "whenToUse": "Marketing and overview sections.",
+      "variants": {},
+      "example": "<FeatureGrid columns={3}><FeatureItem icon={<Zap />} title=\"Fast\" description=\"Built on Vite.\" /></FeatureGrid>",
+      "source": "src/app/components/ui/feature-grid.tsx"
+    },
+    {
+      "id": "page-header",
+      "category": "Organisms",
+      "import": "@cosmos-ds/react/page-header",
+      "exports": [
+        "PageHeader"
+      ],
+      "description": "Page title row with breadcrumb, description, actions.",
+      "whenToUse": "Top of every page; renders the single h1.",
+      "variants": {},
+      "example": "<PageHeader title=\"Projects\" description=\"Manage your projects\" actions={<Button>New</Button>} />",
+      "source": "src/app/components/ui/page-header.tsx"
+    },
+    {
+      "id": "pricing-card",
+      "category": "Organisms",
+      "import": "@cosmos-ds/react/pricing-card",
+      "exports": [
+        "PricingCard"
+      ],
+      "description": "One plan in a pricing table.",
+      "whenToUse": "Pricing pages.",
+      "variants": {},
+      "example": "<PricingCard name=\"Pro\" price=\"$20\" period=\"/mo\" features={[\"Unlimited projects\"]} action={<Button className=\"w-full\">Choose</Button>} featured />",
+      "source": "src/app/components/ui/pricing-card.tsx"
+    },
+    {
+      "id": "sidebar",
+      "category": "Organisms",
+      "import": "@cosmos-ds/react/sidebar",
+      "exports": [
+        "Sidebar",
+        "SidebarContent",
+        "SidebarFooter",
+        "SidebarGroup",
+        "SidebarGroupAction",
+        "SidebarGroupContent",
+        "SidebarGroupLabel",
+        "SidebarHeader",
+        "SidebarInput",
+        "SidebarInset",
+        "SidebarMenu",
+        "SidebarMenuAction",
+        "SidebarMenuBadge",
+        "SidebarMenuButton",
+        "SidebarMenuItem",
+        "SidebarMenuSkeleton",
+        "SidebarMenuSub",
+        "SidebarMenuSubButton",
+        "SidebarMenuSubItem",
+        "SidebarProvider",
+        "SidebarRail",
+        "SidebarSeparator",
+        "SidebarTrigger"
+      ],
+      "description": "Collapsible app sidebar system.",
+      "whenToUse": "App shell navigation.",
+      "variants": {
+        "variant": {
+          "options": [
+            "default",
+            "outline"
+          ],
+          "default": "default"
+        },
+        "size": {
+          "options": [
+            "default",
+            "sm",
+            "lg"
+          ],
+          "default": "default"
+        }
+      },
+      "example": null,
+      "source": "src/app/components/ui/sidebar.tsx"
+    },
+    {
+      "id": "table",
+      "category": "Organisms",
+      "import": "@cosmos-ds/react/table",
+      "exports": [
+        "Table",
+        "TableHeader",
+        "TableBody",
+        "TableFooter",
+        "TableHead",
+        "TableRow",
+        "TableCell",
+        "TableCaption"
+      ],
+      "description": "Semantic table primitives.",
+      "whenToUse": "Static tabular data.",
+      "variants": {},
+      "example": null,
+      "source": "src/app/components/ui/table.tsx"
+    },
+    {
+      "id": "timeline",
+      "category": "Organisms",
+      "import": "@cosmos-ds/react/timeline",
+      "exports": [
+        "Timeline",
+        "TimelineItem",
+        "TimelineIcon",
+        "TimelineConnector",
+        "TimelineContent",
+        "TimelineLine"
+      ],
+      "description": "Chronological event list.",
+      "whenToUse": "Activity history, roadmaps.",
+      "variants": {},
+      "example": null,
+      "source": "src/app/components/ui/timeline.tsx"
+    }
+  ]
+}

@@ -10,6 +10,8 @@
     "test:coverage": "vitest run --coverage",
     "test:ui": "vitest --ui",
     "lib:build": "cd packages/cosmos-react && tsup",
+    "registry": "node scripts/generate-registry.mjs",
+    "registry:check": "node scripts/generate-registry.mjs --check",
     "dev": "vite --config vite.figma.config.ts",
     "preview": "vite preview --config vite.figma.config.ts",
     "format": "oxfmt"

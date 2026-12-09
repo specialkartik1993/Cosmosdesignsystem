@@ -60,3 +60,13 @@ Dark mode is class based. Add the `dark` class to `<html>` (or any ancestor) to 
 ## License
 
 MIT. Some components are adapted from [shadcn/ui](https://ui.shadcn.com/) (MIT). See `LICENSE` and the repository's `ATTRIBUTIONS.md`.
+
+## Using with AI coding tools
+
+The package ships a machine-readable description of every component, generated from the source:
+
+- `@cosmos-ds/react/llms.txt`: short index and rules (llms.txt convention)
+- `@cosmos-ds/react/llms-full.txt`: every component with exports, variants, when to use and an example
+- `@cosmos-ds/react/registry.json`: the same data as JSON
+
+Point your tool at `node_modules/@cosmos-ds/react/llms-full.txt` (or paste it into your project's `AGENTS.md` / `CLAUDE.md` / Cursor rules) and it will use the right components, variants and accessibility patterns.

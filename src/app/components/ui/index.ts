@@ -31,6 +31,11 @@ export * from "./separator";
 export * from "./avatar";
 export * from "./tooltip";
 export * from "./aspect-ratio";
+export * from "./kbd";
+export * from "./spinner";
+export * from "./typography";
+export * from "./text-link";
+export * from "./icon-button";
 
 // ================================================================
 // MOLECULES: Composed patterns
@@ -60,6 +65,17 @@ export * from "./command";
 export * from "./input-otp";
 export * from "./sonner";
 export * from "./resizable";
+export * from "./stat";
+export * from "./empty-state";
+export * from "./stepper";
+export * from "./rating";
+export * from "./button-group";
+export * from "./segmented-control";
+export * from "./number-input";
+export * from "./password-input";
+export * from "./copy-button";
+export * from "./banner";
+export * from "./combobox";
 
 // ================================================================
 // ORGANISMS: Complex compositions
@@ -69,6 +85,10 @@ export * from "./carousel";
 export * from "./timeline";
 export * from "./chart";
 export * from "./sidebar";
+export * from "./page-header";
+export * from "./pricing-card";
+export * from "./feature-grid";
+export * from "./description-list";
 
 // ================================================================
 // CUSTOM COMPONENTS: Cosmos-specific

@@ -1,0 +1,372 @@
+{
+  "accordion": {
+    "description": "Vertically stacked expandable sections.",
+    "whenToUse": "Group related content where only one or a few panels need to be visible at once (FAQs, settings)."
+  },
+  "ai-avatar": {
+    "description": "Avatar for AI assistants with animated state.",
+    "whenToUse": "Represent the AI speaker in chat or copilot UIs."
+  },
+  "ai-chat": {
+    "description": "Complete chat surface with message list and composer.",
+    "whenToUse": "Embed a conversational assistant in a page or panel."
+  },
+  "ai-copilot": {
+    "description": "Side-panel copilot shell with suggestions.",
+    "whenToUse": "Add contextual AI help alongside a primary workflow."
+  },
+  "ai-prompt": {
+    "description": "Prompt composer with attachments and suggestions.",
+    "whenToUse": "Collect a free-form instruction for an AI feature."
+  },
+  "ai-response": {
+    "description": "Renders streamed or static AI output with actions.",
+    "whenToUse": "Show model output with copy / regenerate / feedback controls."
+  },
+  "ai-widgets": {
+    "description": "Small AI-flavoured widgets (thinking indicator, suggestion chips, etc.).",
+    "whenToUse": "Compose lightweight AI affordances inside other UI."
+  },
+  "alert": {
+    "description": "Inline callout for important information.",
+    "whenToUse": "Static message inside a page or form. For dismissible or page-level messages prefer Banner."
+  },
+  "alert-dialog": {
+    "description": "Modal that interrupts to confirm a destructive or irreversible action.",
+    "whenToUse": "Confirm delete / discard. Use Dialog for non-critical modals."
+  },
+  "aspect-ratio": {
+    "description": "Constrains children to a fixed aspect ratio.",
+    "whenToUse": "Images, video and embeds that must not shift layout."
+  },
+  "avatar": {
+    "description": "User image with fallback initials.",
+    "whenToUse": "Show a person or entity."
+  },
+  "badge": {
+    "description": "Small label for status, counts or categories.",
+    "whenToUse": "Non-interactive status chips. Use Tag for removable/selectable chips."
+  },
+  "breadcrumb": {
+    "description": "Hierarchical navigation trail.",
+    "whenToUse": "Show location inside nested pages. Pair with PageHeader."
+  },
+  "button": {
+    "description": "Primary interactive control for actions.",
+    "whenToUse": "Any action a user triggers. Use IconButton for icon-only, ButtonGroup to fuse related actions.",
+    "example": "<Button variant=\"default\" size=\"lg\" loading={saving}>Save</Button>"
+  },
+  "calendar": {
+    "description": "Month grid date picker (react-day-picker).",
+    "whenToUse": "Pick a single date, multiple dates or a range inline."
+  },
+  "card": {
+    "description": "Surface container with header, content, footer slots.",
+    "whenToUse": "Group related content. Compose with CardHeader, CardTitle, CardContent, CardFooter."
+  },
+  "carousel": {
+    "description": "Swipeable content slider.",
+    "whenToUse": "Browse a small set of equal-weight items."
+  },
+  "chart": {
+    "description": "Recharts wrapper with themed tooltips and legends.",
+    "whenToUse": "Bar, line, area, pie charts with design-system colors."
+  },
+  "checkbox": {
+    "description": "Binary or indeterminate selection control.",
+    "whenToUse": "Independent on/off choices or multi-select lists."
+  },
+  "collapsible": {
+    "description": "Single show/hide region.",
+    "whenToUse": "One disclosure; for several use Accordion."
+  },
+  "command": {
+    "description": "Searchable command palette / list.",
+    "whenToUse": "Keyboard-driven navigation and actions. Combobox is built on it."
+  },
+  "context-menu": {
+    "description": "Right-click menu.",
+    "whenToUse": "Secondary actions on an element."
+  },
+  "data-table": {
+    "description": "Sortable, filterable, paginated table.",
+    "whenToUse": "Data-heavy listings. Use Table for static markup."
+  },
+  "date-range-picker": {
+    "description": "Pick a start and end date.",
+    "whenToUse": "Reporting filters, bookings."
+  },
+  "dialog": {
+    "description": "Modal dialog.",
+    "whenToUse": "Focused task or detail that blocks the page. Always include DialogTitle."
+  },
+  "drawer": {
+    "description": "Bottom/side drawer (vaul).",
+    "whenToUse": "Mobile-friendly overlays."
+  },
+  "dropdown-menu": {
+    "description": "Menu opened from a trigger.",
+    "whenToUse": "Overflow and row actions."
+  },
+  "error-state": {
+    "description": "Full error display with retry.",
+    "whenToUse": "Failed loads and unrecoverable errors."
+  },
+  "file-upload": {
+    "description": "Drag-and-drop upload with previews and progress.",
+    "whenToUse": "Attach files to a form."
+  },
+  "form": {
+    "description": "react-hook-form integration (Form, FormField, FormItem, FormMessage).",
+    "whenToUse": "Validated forms with accessible error wiring."
+  },
+  "hover-card": {
+    "description": "Rich preview on hover/focus.",
+    "whenToUse": "Previews of users or links."
+  },
+  "input": {
+    "description": "Single-line text field.",
+    "whenToUse": "Free text. Needs a Label or aria-label. PasswordInput/NumberInput for specialised cases.",
+    "example": "<Label htmlFor=\"email\">Email</Label>\n<Input id=\"email\" type=\"email\" />"
+  },
+  "input-otp": {
+    "description": "One-time-code input.",
+    "whenToUse": "Verification codes."
+  },
+  "interactive-card": {
+    "description": "Card with hover/tilt/flip motion.",
+    "whenToUse": "Showcase or marketing cards."
+  },
+  "label": {
+    "description": "Accessible form label.",
+    "whenToUse": "Pair with every form control via htmlFor."
+  },
+  "menubar": {
+    "description": "Desktop application-style menu bar.",
+    "whenToUse": "App-level menus."
+  },
+  "navigation-menu": {
+    "description": "Top-level site navigation with flyouts.",
+    "whenToUse": "Primary site navigation."
+  },
+  "notification": {
+    "description": "Notification list items and toasts.",
+    "whenToUse": "In-app activity feed."
+  },
+  "pagination": {
+    "description": "Page navigation controls.",
+    "whenToUse": "Move through paged lists."
+  },
+  "parallax": {
+    "description": "Scroll-driven parallax layers.",
+    "whenToUse": "Decorative depth effects. Respect prefers-reduced-motion."
+  },
+  "popover": {
+    "description": "Floating panel anchored to a trigger.",
+    "whenToUse": "Small forms and menus that are not modal."
+  },
+  "progress": {
+    "description": "Determinate progress bar.",
+    "whenToUse": "Uploads and multi-step progress. Provide an accessible label."
+  },
+  "radio-group": {
+    "description": "Single choice among a few options.",
+    "whenToUse": "2-5 mutually exclusive options."
+  },
+  "resizable": {
+    "description": "Resizable panel layout.",
+    "whenToUse": "Split panes."
+  },
+  "reveal-effects": {
+    "description": "Scroll/enter reveal animations.",
+    "whenToUse": "Decorative entrance motion."
+  },
+  "rich-text-editor": {
+    "description": "WYSIWYG editor with toolbar.",
+    "whenToUse": "Long-form formatted content."
+  },
+  "scroll-area": {
+    "description": "Custom scrollbars.",
+    "whenToUse": "Constrained scrolling regions."
+  },
+  "scroll-triggered": {
+    "description": "Scroll-linked animation helpers.",
+    "whenToUse": "Progress on scroll, sticky reveals."
+  },
+  "search-bar": {
+    "description": "Search field with suggestions and voice option.",
+    "whenToUse": "Site or list search."
+  },
+  "select": {
+    "description": "Dropdown single-select.",
+    "whenToUse": "3-7 options. Use Combobox for longer searchable lists."
+  },
+  "separator": {
+    "description": "Visual divider.",
+    "whenToUse": "Separate groups of content."
+  },
+  "sheet": {
+    "description": "Edge-anchored slide-over panel.",
+    "whenToUse": "Side panels for detail or filters."
+  },
+  "sidebar": {
+    "description": "Collapsible app sidebar system.",
+    "whenToUse": "App shell navigation."
+  },
+  "skeleton": {
+    "description": "Loading placeholder.",
+    "whenToUse": "Content-shaped loading states."
+  },
+  "slider": {
+    "description": "Range slider (single or dual thumb).",
+    "whenToUse": "Choose a numeric value or range. Thumbs get default accessible names."
+  },
+  "sonner": {
+    "description": "Toast notifications (sonner).",
+    "whenToUse": "Transient feedback. Mount <Toaster /> once."
+  },
+  "status-indicator": {
+    "description": "Dot + label status.",
+    "whenToUse": "Online/offline, health states."
+  },
+  "switch": {
+    "description": "On/off toggle.",
+    "whenToUse": "Settings that apply immediately."
+  },
+  "table": {
+    "description": "Semantic table primitives.",
+    "whenToUse": "Static tabular data."
+  },
+  "tabs": {
+    "description": "Tabbed content panels.",
+    "whenToUse": "Switch between peer views."
+  },
+  "tag": {
+    "description": "Removable or selectable chip.",
+    "whenToUse": "Filters and token lists."
+  },
+  "textarea": {
+    "description": "Multi-line text field.",
+    "whenToUse": "Longer free text."
+  },
+  "timeline": {
+    "description": "Chronological event list.",
+    "whenToUse": "Activity history, roadmaps."
+  },
+  "toggle": {
+    "description": "Pressable two-state button.",
+    "whenToUse": "Toolbar toggles."
+  },
+  "toggle-group": {
+    "description": "Group of toggles (single or multiple).",
+    "whenToUse": "Formatting toolbars, view modes."
+  },
+  "tooltip": {
+    "description": "Short hint on hover/focus.",
+    "whenToUse": "Label icon-only controls. Wrap app in TooltipProvider."
+  },
+  "CosmicAIIcon": {
+    "description": "Cosmos AI sparkle icon.",
+    "whenToUse": "Mark AI-powered features."
+  },
+  "kbd": {
+    "description": "Keyboard key hint.",
+    "whenToUse": "Show shortcuts: <KbdGroup><Kbd>⌘</Kbd><Kbd>K</Kbd></KbdGroup>.",
+    "example": "<KbdGroup><Kbd>⌘</Kbd><Kbd>K</Kbd></KbdGroup>"
+  },
+  "spinner": {
+    "description": "Indeterminate loading spinner with accessible label.",
+    "whenToUse": "Short unknown-duration waits.",
+    "example": "<Spinner size=\"lg\" label=\"Loading results\" />"
+  },
+  "typography": {
+    "description": "Heading, Text, InlineCode, Blockquote.",
+    "whenToUse": "All page text. Heading separates semantic level from visual size.",
+    "example": "<Heading level={1} size=\"display\">Welcome</Heading>\n<Text variant=\"lead\">Build faster.</Text>"
+  },
+  "text-link": {
+    "description": "Styled inline anchor with external-link handling.",
+    "whenToUse": "Links in running text. Use asChild with router links.",
+    "example": "<TextLink href=\"https://example.com\" external>Docs</TextLink>"
+  },
+  "icon-button": {
+    "description": "Icon-only button with a required accessible label.",
+    "whenToUse": "Any icon-only action. Prefer over Button size=\"icon\" so the label cannot be forgotten.",
+    "example": "<IconButton label=\"Delete\" icon={<Trash2 />} variant=\"ghost\" />"
+  },
+  "stat": {
+    "description": "KPI tile with trend (Stat, StatGroup).",
+    "whenToUse": "Dashboards and summaries.",
+    "example": "<StatGroup><Stat label=\"Revenue\" value=\"$48k\" delta=\"+12%\" trend=\"up\" description=\"vs last month\" /></StatGroup>"
+  },
+  "empty-state": {
+    "description": "Placeholder for empty lists/searches.",
+    "whenToUse": "When there is no content yet; always include a next action.",
+    "example": "<EmptyState title=\"No projects\" description=\"Create your first project.\" actions={<Button>New project</Button>} />"
+  },
+  "stepper": {
+    "description": "Multi-step progress indicator.",
+    "whenToUse": "Wizards and onboarding flows.",
+    "example": "<Stepper current={1} steps={[{id:\"a\",title:\"Account\"},{id:\"b\",title:\"Plan\"},{id:\"c\",title:\"Done\"}]} />"
+  },
+  "rating": {
+    "description": "Star rating input/display.",
+    "whenToUse": "Collect or show reviews.",
+    "example": "<Rating defaultValue={4} onValueChange={setScore} />"
+  },
+  "button-group": {
+    "description": "Fuses adjacent buttons.",
+    "whenToUse": "Related actions or split buttons.",
+    "example": "<ButtonGroup><Button variant=\"outline\">Day</Button><Button variant=\"outline\">Week</Button></ButtonGroup>"
+  },
+  "segmented-control": {
+    "description": "Single-choice pill selector.",
+    "whenToUse": "2-5 views/modes. Needs aria-label.",
+    "example": "<SegmentedControl aria-label=\"View\" options={[{value:\"grid\",label:\"Grid\"},{value:\"list\",label:\"List\"}]} />"
+  },
+  "number-input": {
+    "description": "Numeric field with +/- buttons.",
+    "whenToUse": "Quantities, counts with bounds.",
+    "example": "<NumberInput min={0} max={10} defaultValue={1} />"
+  },
+  "password-input": {
+    "description": "Input with show/hide toggle.",
+    "whenToUse": "Password fields.",
+    "example": "<PasswordInput aria-label=\"Password\" />"
+  },
+  "copy-button": {
+    "description": "Copies text to the clipboard with confirmation.",
+    "whenToUse": "Code snippets, API keys, share links.",
+    "example": "<CopyButton value=\"npm i @cosmos-ds/react\" />"
+  },
+  "banner": {
+    "description": "Dismissible info/success/warning/danger message.",
+    "whenToUse": "Page- or section-level notices.",
+    "example": "<Banner variant=\"warning\" title=\"Maintenance tonight\" onDismiss={close}>Expect brief downtime.</Banner>"
+  },
+  "combobox": {
+    "description": "Searchable single-select built on Popover + Command.",
+    "whenToUse": "Long option lists.",
+    "example": "<Combobox aria-label=\"Country\" options={[{value:\"in\",label:\"India\"},{value:\"us\",label:\"United States\"}]} />"
+  },
+  "page-header": {
+    "description": "Page title row with breadcrumb, description, actions.",
+    "whenToUse": "Top of every page; renders the single h1.",
+    "example": "<PageHeader title=\"Projects\" description=\"Manage your projects\" actions={<Button>New</Button>} />"
+  },
+  "pricing-card": {
+    "description": "One plan in a pricing table.",
+    "whenToUse": "Pricing pages.",
+    "example": "<PricingCard name=\"Pro\" price=\"$20\" period=\"/mo\" features={[\"Unlimited projects\"]} action={<Button className=\"w-full\">Choose</Button>} featured />"
+  },
+  "feature-grid": {
+    "description": "Responsive grid of icon + title + description (FeatureGrid, FeatureItem).",
+    "whenToUse": "Marketing and overview sections.",
+    "example": "<FeatureGrid columns={3}><FeatureItem icon={<Zap />} title=\"Fast\" description=\"Built on Vite.\" /></FeatureGrid>"
+  },
+  "description-list": {
+    "description": "Semantic key-value list.",
+    "whenToUse": "Profile details, order summaries, metadata.",
+    "example": "<DescriptionList items={[{term:\"Plan\",details:\"Pro\"}]} />"
+  }
+}

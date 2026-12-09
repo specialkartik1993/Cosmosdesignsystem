@@ -1,0 +1,132 @@
+# @cosmos-ds/react
+
+> Cosmos Design System: 87 accessible, themeable React components (atoms, molecules, organisms, enterprise, interactions, AI) built on Radix UI and Tailwind CSS v4. Version 1.2.0.
+
+Install: `npm install @cosmos-ds/react`. Import from the barrel (`import { Button } from "@cosmos-ds/react"`) or deep paths (`@cosmos-ds/react/button`).
+
+## Rules for generating code
+
+- Import from '@cosmos-ds/react' (barrel) or a deep path like '@cosmos-ds/react/button'.
+- Load the stylesheet once: @import "@cosmos-ds/react/styles.css"; and add @source for node_modules/@cosmos-ds/react/dist so Tailwind generates the classes.
+- Style with semantic tokens (bg-background, text-foreground, bg-primary, text-muted-foreground, border-border). Never hard-code hex colours; dark mode is automatic via the .dark class.
+- Every icon-only control needs an accessible name: use IconButton (label is required) or aria-label.
+- Every form control needs a visible Label (htmlFor/id) or aria-label.
+- Heading levels must not skip; use <PageHeader> for the page h1 and Heading level={2..6} below it. Visual size is separate from level.
+- Use `variant` and `size` props instead of className overrides; use className only for layout (margin, width).
+- Components forward refs and spread remaining props onto the root element; compose with `asChild` where offered.
+- Do not use text-muted-foreground with opacity modifiers (e.g. /50); it falls below WCAG AA contrast.
+- Prefer composition: Card + CardHeader/CardContent, Dialog + DialogTrigger/DialogContent/DialogTitle.
+
+## Atoms
+
+- [AspectRatio](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/aspect-ratio.tsx): Constrains children to a fixed aspect ratio.
+- [Avatar](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/avatar.tsx): User image with fallback initials.
+- [Badge](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/badge.tsx): Small label for status, counts or categories.
+- [Button](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/button.tsx): Primary interactive control for actions.
+- [Checkbox](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/checkbox.tsx): Binary or indeterminate selection control.
+- [IconButton](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/icon-button.tsx): Icon-only button with a required accessible label.
+- [Input](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/input.tsx): Single-line text field.
+- [Kbd](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/kbd.tsx): Keyboard key hint.
+- [Label](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/label.tsx): Accessible form label.
+- [Progress](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/progress.tsx): Determinate progress bar.
+- [RadioGroup](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/radio-group.tsx): Single choice among a few options.
+- [Separator](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/separator.tsx): Visual divider.
+- [Skeleton](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/skeleton.tsx): Loading placeholder.
+- [Slider](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/slider.tsx): Range slider (single or dual thumb).
+- [Spinner](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/spinner.tsx): Indeterminate loading spinner with accessible label.
+- [Switch](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/switch.tsx): On/off toggle.
+- [TextLink](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/text-link.tsx): Styled inline anchor with external-link handling.
+- [Textarea](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/textarea.tsx): Multi-line text field.
+- [Toggle](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/toggle.tsx): Pressable two-state button.
+- [ToggleGroup](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/toggle-group.tsx): Group of toggles (single or multiple).
+- [Tooltip](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/tooltip.tsx): Short hint on hover/focus.
+- [Heading](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/typography.tsx): Heading, Text, InlineCode, Blockquote.
+
+## Molecules
+
+- [Accordion](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/accordion.tsx): Vertically stacked expandable sections.
+- [Alert](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/alert.tsx): Inline callout for important information.
+- [AlertDialog](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/alert-dialog.tsx): Modal that interrupts to confirm a destructive or irreversible action.
+- [Banner](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/banner.tsx): Dismissible info/success/warning/danger message.
+- [Breadcrumb](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/breadcrumb.tsx): Hierarchical navigation trail.
+- [ButtonGroup](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/button-group.tsx): Fuses adjacent buttons.
+- [Calendar](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/calendar.tsx): Month grid date picker (react-day-picker).
+- [Card](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/card.tsx): Surface container with header, content, footer slots.
+- [Collapsible](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/collapsible.tsx): Single show/hide region.
+- [Combobox](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/combobox.tsx): Searchable single-select built on Popover + Command.
+- [Command](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/command.tsx): Searchable command palette / list.
+- [ContextMenu](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/context-menu.tsx): Right-click menu.
+- [CopyButton](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/copy-button.tsx): Copies text to the clipboard with confirmation.
+- [Dialog](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/dialog.tsx): Modal dialog.
+- [Drawer](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/drawer.tsx): Bottom/side drawer (vaul).
+- [DropdownMenu](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/dropdown-menu.tsx): Menu opened from a trigger.
+- [EmptyState](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/empty-state.tsx): Placeholder for empty lists/searches.
+- [Form](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/form.tsx): react-hook-form integration (Form, FormField, FormItem, FormMessage).
+- [HoverCard](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/hover-card.tsx): Rich preview on hover/focus.
+- [InputOTP](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/input-otp.tsx): One-time-code input.
+- [Menubar](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/menubar.tsx): Desktop application-style menu bar.
+- [NavigationMenu](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/navigation-menu.tsx): Top-level site navigation with flyouts.
+- [NumberInput](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/number-input.tsx): Numeric field with +/- buttons.
+- [Pagination](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/pagination.tsx): Page navigation controls.
+- [PasswordInput](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/password-input.tsx): Input with show/hide toggle.
+- [Popover](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/popover.tsx): Floating panel anchored to a trigger.
+- [Rating](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/rating.tsx): Star rating input/display.
+- [ResizablePanelGroup](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/resizable.tsx): Resizable panel layout.
+- [ScrollArea](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/scroll-area.tsx): Custom scrollbars.
+- [SegmentedControl](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/segmented-control.tsx): Single-choice pill selector.
+- [Select](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/select.tsx): Dropdown single-select.
+- [Sheet](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/sheet.tsx): Edge-anchored slide-over panel.
+- [Toaster](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/sonner.tsx): Toast notifications (sonner).
+- [Stat](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/stat.tsx): KPI tile with trend (Stat, StatGroup).
+- [Stepper](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/stepper.tsx): Multi-step progress indicator.
+- [Tabs](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/tabs.tsx): Tabbed content panels.
+
+## Organisms
+
+- [Carousel](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/carousel.tsx): Swipeable content slider.
+- [ChartContainer](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/chart.tsx): Recharts wrapper with themed tooltips and legends.
+- [DescriptionList](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/description-list.tsx): Semantic key-value list.
+- [FeatureGrid](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/feature-grid.tsx): Responsive grid of icon + title + description (FeatureGrid, FeatureItem).
+- [PageHeader](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/page-header.tsx): Page title row with breadcrumb, description, actions.
+- [PricingCard](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/pricing-card.tsx): One plan in a pricing table.
+- [Sidebar](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/sidebar.tsx): Collapsible app sidebar system.
+- [Table](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/table.tsx): Semantic table primitives.
+- [Timeline](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/timeline.tsx): Chronological event list.
+
+## Custom
+
+- [ERROR_PRESETS](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/error-state.tsx): Full error display with retry.
+- [NOTIFICATION_ICONS](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/notification.tsx): Notification list items and toasts.
+- [SearchBar](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/search-bar.tsx): Search field with suggestions and voice option.
+- [STATUS_COLORS](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/status-indicator.tsx): Dot + label status.
+- [Tag](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/tag.tsx): Removable or selectable chip.
+
+## Enterprise
+
+- [DATA_TABLE_DENSITY_PADDING](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/data-table.tsx): Sortable, filterable, paginated table.
+- [CalendarMonth](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/date-range-picker.tsx): Pick a start and end date.
+- [FileUploadDropzone](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/file-upload.tsx): Drag-and-drop upload with previews and progress.
+- [RichTextToolbar](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/rich-text-editor.tsx): WYSIWYG editor with toolbar.
+
+## Interactions
+
+- [TiltCard](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/interactive-card.tsx): Card with hover/tilt/flip motion.
+- [ParallaxContainer](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/parallax.tsx): Scroll-driven parallax layers.
+- [CLIP_PATHS](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/reveal-effects.tsx): Scroll/enter reveal animations.
+- [ANIMATION_VARIANTS](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/scroll-triggered.tsx): Scroll-linked animation helpers.
+
+## AI
+
+- [AIAvatar](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/ai-avatar.tsx): Avatar for AI assistants with animated state.
+- [TypingIndicator](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/ai-chat.tsx): Complete chat surface with message list and composer.
+- [CopilotSuggestionCard](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/ai-copilot.tsx): Side-panel copilot shell with suggestions.
+- [PromptInput](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/ai-prompt.tsx): Prompt composer with attachments and suggestions.
+- [AIResponseCodeBlock](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/ai-response.tsx): Renders streamed or static AI output with actions.
+- [AI_STATUS_CONFIG](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/ai-widgets.tsx): Small AI-flavoured widgets (thinking indicator, suggestion chips, etc.).
+- [CosmicAIIcon](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/CosmicAIIcon.tsx): Cosmos AI sparkle icon.
+
+## Optional
+
+- [Full reference](llms-full.txt): every component with exports, variants, when to use and an example.
+- [registry.json](registry.json): the same data as JSON.
+- [Changelog](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/packages/cosmos-react/CHANGELOG.md)

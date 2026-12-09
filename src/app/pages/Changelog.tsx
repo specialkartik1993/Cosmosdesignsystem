@@ -17,6 +17,23 @@ interface ChangelogEntry {
 
 const changelog: ChangelogEntry[] = [
   {
+    version: '1.2.0',
+    date: 'December 9, 2026',
+    title: 'Scale-up: 21 New Components, Variants & AI-Ready Registry',
+    description: 'The component set grows to 85+ with new atoms, molecules and organisms, richer Button and Badge variants, and a machine-readable registry so AI coding tools can use the system correctly.',
+    type: 'minor',
+    highlights: [
+      { icon: Plus, text: 'Atoms: Kbd, Spinner, Heading, Text, InlineCode, Blockquote, TextLink, IconButton', type: 'feature' },
+      { icon: Plus, text: 'Molecules: Stat, EmptyState, Stepper, Rating, ButtonGroup, SegmentedControl, NumberInput, PasswordInput, CopyButton, Banner, Combobox', type: 'feature' },
+      { icon: Plus, text: 'Organisms: PageHeader, PricingCard, FeatureGrid, DescriptionList', type: 'feature' },
+      { icon: Sparkles, text: 'Button gains success, warning and soft variants, xs and xl sizes, and a loading state', type: 'feature' },
+      { icon: Sparkles, text: 'Badge gains success, warning, info and soft variants plus sm/md/lg sizes', type: 'feature' },
+      { icon: Code2, text: 'registry.json, llms.txt and llms-full.txt generated from source, with rules for AI-generated code', type: 'feature' },
+      { icon: Accessibility, text: 'WCAG AA contrast for light theme, accessible names on icon-only controls and slider thumbs', type: 'improvement' },
+      { icon: Palette, text: 'Light primary is now #5558e3 (was #6366f1); CardTitle renders an h3 (was h4)', type: 'breaking' },
+    ],
+  },
+  {
     version: '1.1.0',
     date: 'March 13, 2026',
     title: 'Playground, Accessibility & Contrast Checker',

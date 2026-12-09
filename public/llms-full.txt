@@ -1,0 +1,829 @@
+# @cosmos-ds/react v1.2.0: complete component reference
+
+- Import from '@cosmos-ds/react' (barrel) or a deep path like '@cosmos-ds/react/button'.
+- Load the stylesheet once: @import "@cosmos-ds/react/styles.css"; and add @source for node_modules/@cosmos-ds/react/dist so Tailwind generates the classes.
+- Style with semantic tokens (bg-background, text-foreground, bg-primary, text-muted-foreground, border-border). Never hard-code hex colours; dark mode is automatic via the .dark class.
+- Every icon-only control needs an accessible name: use IconButton (label is required) or aria-label.
+- Every form control needs a visible Label (htmlFor/id) or aria-label.
+- Heading levels must not skip; use <PageHeader> for the page h1 and Heading level={2..6} below it. Visual size is separate from level.
+- Use `variant` and `size` props instead of className overrides; use className only for layout (margin, width).
+- Components forward refs and spread remaining props onto the root element; compose with `asChild` where offered.
+- Do not use text-muted-foreground with opacity modifiers (e.g. /50); it falls below WCAG AA contrast.
+- Prefer composition: Card + CardHeader/CardContent, Dialog + DialogTrigger/DialogContent/DialogTitle.
+
+
+# Atoms
+
+## AspectRatio
+
+Constrains children to a fixed aspect ratio.
+
+- Import: `import { AspectRatio } from "@cosmos-ds/react/aspect-ratio"`
+- Exports: AspectRatio
+- When to use: Images, video and embeds that must not shift layout.
+
+## Avatar
+
+User image with fallback initials.
+
+- Import: `import { Avatar, AvatarImage, AvatarFallback } from "@cosmos-ds/react/avatar"`
+- Exports: Avatar, AvatarImage, AvatarFallback
+- When to use: Show a person or entity.
+
+## Badge
+
+Small label for status, counts or categories.
+
+- Import: `import { Badge } from "@cosmos-ds/react/badge"`
+- Exports: Badge
+- When to use: Non-interactive status chips. Use Tag for removable/selectable chips.
+- variant: default | secondary | destructive | outline | success | warning | info | soft (default: default)
+- size: sm | md | lg (default: md)
+
+## Button
+
+Primary interactive control for actions.
+
+- Import: `import { Button } from "@cosmos-ds/react/button"`
+- Exports: Button
+- When to use: Any action a user triggers. Use IconButton for icon-only, ButtonGroup to fuse related actions.
+- variant: default | destructive | outline | secondary | ghost | link | success | warning | soft (default: default)
+- size: default | xs | sm | lg | xl | icon (default: default)
+
+```tsx
+<Button variant="default" size="lg" loading={saving}>Save</Button>
+```
+
+## Checkbox
+
+Binary or indeterminate selection control.
+
+- Import: `import { Checkbox } from "@cosmos-ds/react/checkbox"`
+- Exports: Checkbox
+- When to use: Independent on/off choices or multi-select lists.
+
+## IconButton
+
+Icon-only button with a required accessible label.
+
+- Import: `import { IconButton } from "@cosmos-ds/react/icon-button"`
+- Exports: IconButton
+- When to use: Any icon-only action. Prefer over Button size="icon" so the label cannot be forgotten.
+
+```tsx
+<IconButton label="Delete" icon={<Trash2 />} variant="ghost" />
+```
+
+## Input
+
+Single-line text field.
+
+- Import: `import { Input } from "@cosmos-ds/react/input"`
+- Exports: Input
+- When to use: Free text. Needs a Label or aria-label. PasswordInput/NumberInput for specialised cases.
+
+```tsx
+<Label htmlFor="email">Email</Label>
+<Input id="email" type="email" />
+```
+
+## Kbd
+
+Keyboard key hint.
+
+- Import: `import { Kbd, KbdGroup } from "@cosmos-ds/react/kbd"`
+- Exports: Kbd, KbdGroup
+- When to use: Show shortcuts: <KbdGroup><Kbd>⌘</Kbd><Kbd>K</Kbd></KbdGroup>.
+
+```tsx
+<KbdGroup><Kbd>⌘</Kbd><Kbd>K</Kbd></KbdGroup>
+```
+
+## Label
+
+Accessible form label.
+
+- Import: `import { Label } from "@cosmos-ds/react/label"`
+- Exports: Label
+- When to use: Pair with every form control via htmlFor.
+
+## Progress
+
+Determinate progress bar.
+
+- Import: `import { Progress } from "@cosmos-ds/react/progress"`
+- Exports: Progress
+- When to use: Uploads and multi-step progress. Provide an accessible label.
+
+## RadioGroup
+
+Single choice among a few options.
+
+- Import: `import { RadioGroup, RadioGroupItem } from "@cosmos-ds/react/radio-group"`
+- Exports: RadioGroup, RadioGroupItem
+- When to use: 2-5 mutually exclusive options.
+
+## Separator
+
+Visual divider.
+
+- Import: `import { Separator } from "@cosmos-ds/react/separator"`
+- Exports: Separator
+- When to use: Separate groups of content.
+
+## Skeleton
+
+Loading placeholder.
+
+- Import: `import { Skeleton } from "@cosmos-ds/react/skeleton"`
+- Exports: Skeleton
+- When to use: Content-shaped loading states.
+
+## Slider
+
+Range slider (single or dual thumb).
+
+- Import: `import { Slider } from "@cosmos-ds/react/slider"`
+- Exports: Slider
+- When to use: Choose a numeric value or range. Thumbs get default accessible names.
+
+## Spinner
+
+Indeterminate loading spinner with accessible label.
+
+- Import: `import { Spinner } from "@cosmos-ds/react/spinner"`
+- Exports: Spinner
+- When to use: Short unknown-duration waits.
+
+```tsx
+<Spinner size="lg" label="Loading results" />
+```
+
+## Switch
+
+On/off toggle.
+
+- Import: `import { Switch } from "@cosmos-ds/react/switch"`
+- Exports: Switch
+- When to use: Settings that apply immediately.
+
+## TextLink
+
+Styled inline anchor with external-link handling.
+
+- Import: `import { TextLink } from "@cosmos-ds/react/text-link"`
+- Exports: TextLink
+- When to use: Links in running text. Use asChild with router links.
+- variant: default | muted | underline (default: default)
+
+```tsx
+<TextLink href="https://example.com" external>Docs</TextLink>
+```
+
+## Textarea
+
+Multi-line text field.
+
+- Import: `import { Textarea } from "@cosmos-ds/react/textarea"`
+- Exports: Textarea
+- When to use: Longer free text.
+
+## Toggle
+
+Pressable two-state button.
+
+- Import: `import { Toggle } from "@cosmos-ds/react/toggle"`
+- Exports: Toggle
+- When to use: Toolbar toggles.
+- variant: default | outline (default: default)
+- size: default | sm | lg (default: default)
+
+## ToggleGroup
+
+Group of toggles (single or multiple).
+
+- Import: `import { ToggleGroup, ToggleGroupItem } from "@cosmos-ds/react/toggle-group"`
+- Exports: ToggleGroup, ToggleGroupItem
+- When to use: Formatting toolbars, view modes.
+
+## Tooltip
+
+Short hint on hover/focus.
+
+- Import: `import { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider } from "@cosmos-ds/react/tooltip"`
+- Exports: Tooltip, TooltipTrigger, TooltipContent, TooltipProvider
+- When to use: Label icon-only controls. Wrap app in TooltipProvider.
+
+## Heading
+
+Heading, Text, InlineCode, Blockquote.
+
+- Import: `import { Heading, Text, InlineCode, Blockquote } from "@cosmos-ds/react/typography"`
+- Exports: Heading, Text, InlineCode, Blockquote
+- When to use: All page text. Heading separates semantic level from visual size.
+
+```tsx
+<Heading level={1} size="display">Welcome</Heading>
+<Text variant="lead">Build faster.</Text>
+```
+
+
+# Molecules
+
+## Accordion
+
+Vertically stacked expandable sections.
+
+- Import: `import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@cosmos-ds/react/accordion"`
+- Exports: Accordion, AccordionItem, AccordionTrigger, AccordionContent
+- When to use: Group related content where only one or a few panels need to be visible at once (FAQs, settings).
+
+## Alert
+
+Inline callout for important information.
+
+- Import: `import { Alert, AlertTitle, AlertDescription } from "@cosmos-ds/react/alert"`
+- Exports: Alert, AlertTitle, AlertDescription
+- When to use: Static message inside a page or form. For dismissible or page-level messages prefer Banner.
+- variant: default | destructive (default: default)
+
+## AlertDialog
+
+Modal that interrupts to confirm a destructive or irreversible action.
+
+- Import: `import { AlertDialog, AlertDialogPortal, AlertDialogOverlay, AlertDialogTrigger, AlertDialogContent, AlertDialogHeader } from "@cosmos-ds/react/alert-dialog"`
+- Exports: AlertDialog, AlertDialogPortal, AlertDialogOverlay, AlertDialogTrigger, AlertDialogContent, AlertDialogHeader, AlertDialogFooter, AlertDialogTitle, AlertDialogDescription, AlertDialogAction, AlertDialogCancel
+- When to use: Confirm delete / discard. Use Dialog for non-critical modals.
+
+## Banner
+
+Dismissible info/success/warning/danger message.
+
+- Import: `import { Banner } from "@cosmos-ds/react/banner"`
+- Exports: Banner
+- When to use: Page- or section-level notices.
+
+```tsx
+<Banner variant="warning" title="Maintenance tonight" onDismiss={close}>Expect brief downtime.</Banner>
+```
+
+## Breadcrumb
+
+Hierarchical navigation trail.
+
+- Import: `import { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator } from "@cosmos-ds/react/breadcrumb"`
+- Exports: Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator, BreadcrumbEllipsis
+- When to use: Show location inside nested pages. Pair with PageHeader.
+
+## ButtonGroup
+
+Fuses adjacent buttons.
+
+- Import: `import { ButtonGroup } from "@cosmos-ds/react/button-group"`
+- Exports: ButtonGroup
+- When to use: Related actions or split buttons.
+
+```tsx
+<ButtonGroup><Button variant="outline">Day</Button><Button variant="outline">Week</Button></ButtonGroup>
+```
+
+## Calendar
+
+Month grid date picker (react-day-picker).
+
+- Import: `import { Calendar } from "@cosmos-ds/react/calendar"`
+- Exports: Calendar
+- When to use: Pick a single date, multiple dates or a range inline.
+
+## Card
+
+Surface container with header, content, footer slots.
+
+- Import: `import { Card, CardHeader, CardFooter, CardTitle, CardAction, CardDescription } from "@cosmos-ds/react/card"`
+- Exports: Card, CardHeader, CardFooter, CardTitle, CardAction, CardDescription, CardContent
+- When to use: Group related content. Compose with CardHeader, CardTitle, CardContent, CardFooter.
+
+## Collapsible
+
+Single show/hide region.
+
+- Import: `import { Collapsible, CollapsibleTrigger, CollapsibleContent } from "@cosmos-ds/react/collapsible"`
+- Exports: Collapsible, CollapsibleTrigger, CollapsibleContent
+- When to use: One disclosure; for several use Accordion.
+
+## Combobox
+
+Searchable single-select built on Popover + Command.
+
+- Import: `import { Combobox } from "@cosmos-ds/react/combobox"`
+- Exports: Combobox
+- When to use: Long option lists.
+
+```tsx
+<Combobox aria-label="Country" options={[{value:"in",label:"India"},{value:"us",label:"United States"}]} />
+```
+
+## Command
+
+Searchable command palette / list.
+
+- Import: `import { Command, CommandDialog, CommandInput, CommandList, CommandEmpty, CommandGroup } from "@cosmos-ds/react/command"`
+- Exports: Command, CommandDialog, CommandInput, CommandList, CommandEmpty, CommandGroup, CommandItem, CommandShortcut, CommandSeparator
+- When to use: Keyboard-driven navigation and actions. Combobox is built on it.
+
+## ContextMenu
+
+Right-click menu.
+
+- Import: `import { ContextMenu, ContextMenuTrigger, ContextMenuContent, ContextMenuItem, ContextMenuCheckboxItem, ContextMenuRadioItem } from "@cosmos-ds/react/context-menu"`
+- Exports: ContextMenu, ContextMenuTrigger, ContextMenuContent, ContextMenuItem, ContextMenuCheckboxItem, ContextMenuRadioItem, ContextMenuLabel, ContextMenuSeparator, ContextMenuShortcut, ContextMenuGroup, ContextMenuPortal, ContextMenuSub, ContextMenuSubContent, ContextMenuSubTrigger, ContextMenuRadioGroup
+- When to use: Secondary actions on an element.
+
+## CopyButton
+
+Copies text to the clipboard with confirmation.
+
+- Import: `import { CopyButton } from "@cosmos-ds/react/copy-button"`
+- Exports: CopyButton
+- When to use: Code snippets, API keys, share links.
+
+```tsx
+<CopyButton value="npm i @cosmos-ds/react" />
+```
+
+## Dialog
+
+Modal dialog.
+
+- Import: `import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader } from "@cosmos-ds/react/dialog"`
+- Exports: Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogOverlay, DialogPortal, DialogTitle, DialogTrigger
+- When to use: Focused task or detail that blocks the page. Always include DialogTitle.
+
+## Drawer
+
+Bottom/side drawer (vaul).
+
+- Import: `import { Drawer, DrawerPortal, DrawerOverlay, DrawerTrigger, DrawerClose, DrawerContent } from "@cosmos-ds/react/drawer"`
+- Exports: Drawer, DrawerPortal, DrawerOverlay, DrawerTrigger, DrawerClose, DrawerContent, DrawerHeader, DrawerFooter, DrawerTitle, DrawerDescription
+- When to use: Mobile-friendly overlays.
+
+## DropdownMenu
+
+Menu opened from a trigger.
+
+- Import: `import { DropdownMenu, DropdownMenuPortal, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuGroup, DropdownMenuLabel } from "@cosmos-ds/react/dropdown-menu"`
+- Exports: DropdownMenu, DropdownMenuPortal, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuGroup, DropdownMenuLabel, DropdownMenuItem, DropdownMenuCheckboxItem, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuSeparator, DropdownMenuShortcut, DropdownMenuSub, DropdownMenuSubTrigger, DropdownMenuSubContent
+- When to use: Overflow and row actions.
+
+## EmptyState
+
+Placeholder for empty lists/searches.
+
+- Import: `import { EmptyState } from "@cosmos-ds/react/empty-state"`
+- Exports: EmptyState
+- When to use: When there is no content yet; always include a next action.
+
+```tsx
+<EmptyState title="No projects" description="Create your first project." actions={<Button>New project</Button>} />
+```
+
+## Form
+
+react-hook-form integration (Form, FormField, FormItem, FormMessage).
+
+- Import: `import { Form, FormItem, FormLabel, FormControl, FormDescription, FormMessage } from "@cosmos-ds/react/form"`
+- Exports: Form, FormItem, FormLabel, FormControl, FormDescription, FormMessage, FormField
+- When to use: Validated forms with accessible error wiring.
+
+## HoverCard
+
+Rich preview on hover/focus.
+
+- Import: `import { HoverCard, HoverCardTrigger, HoverCardContent } from "@cosmos-ds/react/hover-card"`
+- Exports: HoverCard, HoverCardTrigger, HoverCardContent
+- When to use: Previews of users or links.
+
+## InputOTP
+
+One-time-code input.
+
+- Import: `import { InputOTP, InputOTPGroup, InputOTPSlot, InputOTPSeparator } from "@cosmos-ds/react/input-otp"`
+- Exports: InputOTP, InputOTPGroup, InputOTPSlot, InputOTPSeparator
+- When to use: Verification codes.
+
+## Menubar
+
+Desktop application-style menu bar.
+
+- Import: `import { Menubar, MenubarPortal, MenubarMenu, MenubarTrigger, MenubarContent, MenubarGroup } from "@cosmos-ds/react/menubar"`
+- Exports: Menubar, MenubarPortal, MenubarMenu, MenubarTrigger, MenubarContent, MenubarGroup, MenubarSeparator, MenubarLabel, MenubarItem, MenubarShortcut, MenubarCheckboxItem, MenubarRadioGroup, MenubarRadioItem, MenubarSub, MenubarSubTrigger, MenubarSubContent
+- When to use: App-level menus.
+
+## NavigationMenu
+
+Top-level site navigation with flyouts.
+
+- Import: `import { NavigationMenu, NavigationMenuList, NavigationMenuItem, NavigationMenuContent, NavigationMenuTrigger, NavigationMenuLink } from "@cosmos-ds/react/navigation-menu"`
+- Exports: NavigationMenu, NavigationMenuList, NavigationMenuItem, NavigationMenuContent, NavigationMenuTrigger, NavigationMenuLink, NavigationMenuIndicator, NavigationMenuViewport
+- When to use: Primary site navigation.
+
+## NumberInput
+
+Numeric field with +/- buttons.
+
+- Import: `import { NumberInput } from "@cosmos-ds/react/number-input"`
+- Exports: NumberInput
+- When to use: Quantities, counts with bounds.
+
+```tsx
+<NumberInput min={0} max={10} defaultValue={1} />
+```
+
+## Pagination
+
+Page navigation controls.
+
+- Import: `import { Pagination, PaginationContent, PaginationLink, PaginationItem, PaginationPrevious, PaginationNext } from "@cosmos-ds/react/pagination"`
+- Exports: Pagination, PaginationContent, PaginationLink, PaginationItem, PaginationPrevious, PaginationNext, PaginationEllipsis
+- When to use: Move through paged lists.
+
+## PasswordInput
+
+Input with show/hide toggle.
+
+- Import: `import { PasswordInput } from "@cosmos-ds/react/password-input"`
+- Exports: PasswordInput
+- When to use: Password fields.
+
+```tsx
+<PasswordInput aria-label="Password" />
+```
+
+## Popover
+
+Floating panel anchored to a trigger.
+
+- Import: `import { Popover, PopoverTrigger, PopoverContent, PopoverAnchor } from "@cosmos-ds/react/popover"`
+- Exports: Popover, PopoverTrigger, PopoverContent, PopoverAnchor
+- When to use: Small forms and menus that are not modal.
+
+## Rating
+
+Star rating input/display.
+
+- Import: `import { Rating } from "@cosmos-ds/react/rating"`
+- Exports: Rating
+- When to use: Collect or show reviews.
+
+```tsx
+<Rating defaultValue={4} onValueChange={setScore} />
+```
+
+## ResizablePanelGroup
+
+Resizable panel layout.
+
+- Import: `import { ResizablePanelGroup, ResizablePanel, ResizableHandle } from "@cosmos-ds/react/resizable"`
+- Exports: ResizablePanelGroup, ResizablePanel, ResizableHandle
+- When to use: Split panes.
+
+## ScrollArea
+
+Custom scrollbars.
+
+- Import: `import { ScrollArea, ScrollBar } from "@cosmos-ds/react/scroll-area"`
+- Exports: ScrollArea, ScrollBar
+- When to use: Constrained scrolling regions.
+
+## SegmentedControl
+
+Single-choice pill selector.
+
+- Import: `import { SegmentedControl } from "@cosmos-ds/react/segmented-control"`
+- Exports: SegmentedControl
+- When to use: 2-5 views/modes. Needs aria-label.
+
+```tsx
+<SegmentedControl aria-label="View" options={[{value:"grid",label:"Grid"},{value:"list",label:"List"}]} />
+```
+
+## Select
+
+Dropdown single-select.
+
+- Import: `import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectScrollDownButton } from "@cosmos-ds/react/select"`
+- Exports: Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectScrollDownButton, SelectScrollUpButton, SelectSeparator, SelectTrigger, SelectValue
+- When to use: 3-7 options. Use Combobox for longer searchable lists.
+
+## Sheet
+
+Edge-anchored slide-over panel.
+
+- Import: `import { Sheet, SheetTrigger, SheetClose, SheetContent, SheetHeader, SheetFooter } from "@cosmos-ds/react/sheet"`
+- Exports: Sheet, SheetTrigger, SheetClose, SheetContent, SheetHeader, SheetFooter, SheetTitle, SheetDescription
+- When to use: Side panels for detail or filters.
+
+## Toaster
+
+Toast notifications (sonner).
+
+- Import: `import { Toaster } from "@cosmos-ds/react/sonner"`
+- Exports: Toaster
+- When to use: Transient feedback. Mount <Toaster /> once.
+
+## Stat
+
+KPI tile with trend (Stat, StatGroup).
+
+- Import: `import { Stat, StatGroup } from "@cosmos-ds/react/stat"`
+- Exports: Stat, StatGroup
+- When to use: Dashboards and summaries.
+
+```tsx
+<StatGroup><Stat label="Revenue" value="$48k" delta="+12%" trend="up" description="vs last month" /></StatGroup>
+```
+
+## Stepper
+
+Multi-step progress indicator.
+
+- Import: `import { Stepper } from "@cosmos-ds/react/stepper"`
+- Exports: Stepper
+- When to use: Wizards and onboarding flows.
+
+```tsx
+<Stepper current={1} steps={[{id:"a",title:"Account"},{id:"b",title:"Plan"},{id:"c",title:"Done"}]} />
+```
+
+## Tabs
+
+Tabbed content panels.
+
+- Import: `import { Tabs, TabsList, TabsTrigger, TabsContent } from "@cosmos-ds/react/tabs"`
+- Exports: Tabs, TabsList, TabsTrigger, TabsContent
+- When to use: Switch between peer views.
+
+
+# Organisms
+
+## Carousel
+
+Swipeable content slider.
+
+- Import: `import { Carousel, CarouselContent, CarouselItem, CarouselPrevious, CarouselNext } from "@cosmos-ds/react/carousel"`
+- Exports: Carousel, CarouselContent, CarouselItem, CarouselPrevious, CarouselNext
+- When to use: Browse a small set of equal-weight items.
+
+## ChartContainer
+
+Recharts wrapper with themed tooltips and legends.
+
+- Import: `import { ChartContainer, ChartTooltip, ChartTooltipContent, ChartLegend, ChartLegendContent, ChartStyle } from "@cosmos-ds/react/chart"`
+- Exports: ChartContainer, ChartTooltip, ChartTooltipContent, ChartLegend, ChartLegendContent, ChartStyle
+- When to use: Bar, line, area, pie charts with design-system colors.
+
+## DescriptionList
+
+Semantic key-value list.
+
+- Import: `import { DescriptionList } from "@cosmos-ds/react/description-list"`
+- Exports: DescriptionList
+- When to use: Profile details, order summaries, metadata.
+
+```tsx
+<DescriptionList items={[{term:"Plan",details:"Pro"}]} />
+```
+
+## FeatureGrid
+
+Responsive grid of icon + title + description (FeatureGrid, FeatureItem).
+
+- Import: `import { FeatureGrid, FeatureItem } from "@cosmos-ds/react/feature-grid"`
+- Exports: FeatureGrid, FeatureItem
+- When to use: Marketing and overview sections.
+
+```tsx
+<FeatureGrid columns={3}><FeatureItem icon={<Zap />} title="Fast" description="Built on Vite." /></FeatureGrid>
+```
+
+## PageHeader
+
+Page title row with breadcrumb, description, actions.
+
+- Import: `import { PageHeader } from "@cosmos-ds/react/page-header"`
+- Exports: PageHeader
+- When to use: Top of every page; renders the single h1.
+
+```tsx
+<PageHeader title="Projects" description="Manage your projects" actions={<Button>New</Button>} />
+```
+
+## PricingCard
+
+One plan in a pricing table.
+
+- Import: `import { PricingCard } from "@cosmos-ds/react/pricing-card"`
+- Exports: PricingCard
+- When to use: Pricing pages.
+
+```tsx
+<PricingCard name="Pro" price="$20" period="/mo" features={["Unlimited projects"]} action={<Button className="w-full">Choose</Button>} featured />
+```
+
+## Sidebar
+
+Collapsible app sidebar system.
+
+- Import: `import { Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupAction, SidebarGroupContent } from "@cosmos-ds/react/sidebar"`
+- Exports: Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupAction, SidebarGroupContent, SidebarGroupLabel, SidebarHeader, SidebarInput, SidebarInset, SidebarMenu, SidebarMenuAction, SidebarMenuBadge, SidebarMenuButton, SidebarMenuItem, SidebarMenuSkeleton, SidebarMenuSub, SidebarMenuSubButton, SidebarMenuSubItem, SidebarProvider, SidebarRail, SidebarSeparator, SidebarTrigger
+- When to use: App shell navigation.
+- variant: default | outline (default: default)
+- size: default | sm | lg (default: default)
+
+## Table
+
+Semantic table primitives.
+
+- Import: `import { Table, TableHeader, TableBody, TableFooter, TableHead, TableRow } from "@cosmos-ds/react/table"`
+- Exports: Table, TableHeader, TableBody, TableFooter, TableHead, TableRow, TableCell, TableCaption
+- When to use: Static tabular data.
+
+## Timeline
+
+Chronological event list.
+
+- Import: `import { Timeline, TimelineItem, TimelineIcon, TimelineConnector, TimelineContent, TimelineLine } from "@cosmos-ds/react/timeline"`
+- Exports: Timeline, TimelineItem, TimelineIcon, TimelineConnector, TimelineContent, TimelineLine
+- When to use: Activity history, roadmaps.
+
+
+# Custom
+
+## ERROR_PRESETS
+
+Full error display with retry.
+
+- Import: `import { ERROR_PRESETS, PulsingErrorIcon, ErrorState, InlineFieldError } from "@cosmos-ds/react/error-state"`
+- Exports: ERROR_PRESETS, PulsingErrorIcon, ErrorState, InlineFieldError
+- When to use: Failed loads and unrecoverable errors.
+
+## NOTIFICATION_ICONS
+
+Notification list items and toasts.
+
+- Import: `import { NOTIFICATION_ICONS, NOTIFICATION_COLORS, Notification, NotificationStack, NotificationBell, InlineNotification } from "@cosmos-ds/react/notification"`
+- Exports: NOTIFICATION_ICONS, NOTIFICATION_COLORS, Notification, NotificationStack, NotificationBell, InlineNotification
+- When to use: In-app activity feed.
+
+## SearchBar
+
+Search field with suggestions and voice option.
+
+- Import: `import { SearchBar } from "@cosmos-ds/react/search-bar"`
+- Exports: SearchBar
+- When to use: Site or list search.
+
+## STATUS_COLORS
+
+Dot + label status.
+
+- Import: `import { STATUS_COLORS, STATUS_TEXT, STATUS_BG, STATUS_LABELS, StatusDot, StatusBadge } from "@cosmos-ds/react/status-indicator"`
+- Exports: STATUS_COLORS, STATUS_TEXT, STATUS_BG, STATUS_LABELS, StatusDot, StatusBadge, UptimeBar, TrendIndicator, SystemHealthCard
+- When to use: Online/offline, health states.
+
+## Tag
+
+Removable or selectable chip.
+
+- Import: `import { Tag, TagInput, TagGroup, TAG_COLORS } from "@cosmos-ds/react/tag"`
+- Exports: Tag, TagInput, TagGroup, TAG_COLORS
+- When to use: Filters and token lists.
+
+
+# Enterprise
+
+## DATA_TABLE_DENSITY_PADDING
+
+Sortable, filterable, paginated table.
+
+- Import: `import { DATA_TABLE_DENSITY_PADDING, DATA_TABLE_DENSITY_TEXT, FILTER_OPERATORS, DataTableHeaderMenu, DataTableInlineEditor, DataTableMiniBar } from "@cosmos-ds/react/data-table"`
+- Exports: DATA_TABLE_DENSITY_PADDING, DATA_TABLE_DENSITY_TEXT, FILTER_OPERATORS, DataTableHeaderMenu, DataTableInlineEditor, DataTableMiniBar, DataTableRatingStars, DataTableFilterBuilder, DataTableEmptyState, DataTableAggregationFooter
+- When to use: Data-heavy listings. Use Table for static markup.
+
+## CalendarMonth
+
+Pick a start and end date.
+
+- Import: `import { CalendarMonth } from "@cosmos-ds/react/date-range-picker"`
+- Exports: CalendarMonth
+- When to use: Reporting filters, bookings.
+
+## FileUploadDropzone
+
+Drag-and-drop upload with previews and progress.
+
+- Import: `import { FileUploadDropzone, FileUploadItem, FileUploadList, FileUploadAvatarZone } from "@cosmos-ds/react/file-upload"`
+- Exports: FileUploadDropzone, FileUploadItem, FileUploadList, FileUploadAvatarZone
+- When to use: Attach files to a form.
+
+## RichTextToolbar
+
+WYSIWYG editor with toolbar.
+
+- Import: `import { RichTextToolbar, RichTextEditorContent, RichTextStatusBar } from "@cosmos-ds/react/rich-text-editor"`
+- Exports: RichTextToolbar, RichTextEditorContent, RichTextStatusBar
+- When to use: Long-form formatted content.
+
+
+# Interactions
+
+## TiltCard
+
+Card with hover/tilt/flip motion.
+
+- Import: `import { TiltCard, FlipCard, HoverRevealCard, MagneticButton, SpotlightCard } from "@cosmos-ds/react/interactive-card"`
+- Exports: TiltCard, FlipCard, HoverRevealCard, MagneticButton, SpotlightCard
+- When to use: Showcase or marketing cards.
+
+## ParallaxContainer
+
+Scroll-driven parallax layers.
+
+- Import: `import { ParallaxContainer, ParallaxLayer, ParallaxHero, FloatingElement } from "@cosmos-ds/react/parallax"`
+- Exports: ParallaxContainer, ParallaxLayer, ParallaxHero, FloatingElement
+- When to use: Decorative depth effects. Respect prefers-reduced-motion.
+
+## CLIP_PATHS
+
+Scroll/enter reveal animations.
+
+- Import: `import { CLIP_PATHS, ClipReveal, TextReveal, GradientReveal, CounterReveal, HighlightReveal } from "@cosmos-ds/react/reveal-effects"`
+- Exports: CLIP_PATHS, ClipReveal, TextReveal, GradientReveal, CounterReveal, HighlightReveal
+- When to use: Decorative entrance motion.
+
+## ANIMATION_VARIANTS
+
+Scroll-linked animation helpers.
+
+- Import: `import { ANIMATION_VARIANTS, AnimateInView, StaggerChildren, CountUp, ScrollProgress, TextRevealOnScroll } from "@cosmos-ds/react/scroll-triggered"`
+- Exports: ANIMATION_VARIANTS, AnimateInView, StaggerChildren, CountUp, ScrollProgress, TextRevealOnScroll
+- When to use: Progress on scroll, sticky reveals.
+
+
+# AI
+
+## AIAvatar
+
+Avatar for AI assistants with animated state.
+
+- Import: `import { AIAvatar } from "@cosmos-ds/react/ai-avatar"`
+- Exports: AIAvatar
+- When to use: Represent the AI speaker in chat or copilot UIs.
+
+## TypingIndicator
+
+Complete chat surface with message list and composer.
+
+- Import: `import { TypingIndicator, StreamingText, ChatBubble, ChatInput } from "@cosmos-ds/react/ai-chat"`
+- Exports: TypingIndicator, StreamingText, ChatBubble, ChatInput
+- When to use: Embed a conversational assistant in a page or panel.
+
+## CopilotSuggestionCard
+
+Side-panel copilot shell with suggestions.
+
+- Import: `import { CopilotSuggestionCard, CopilotAuditList, CopilotPanel } from "@cosmos-ds/react/ai-copilot"`
+- Exports: CopilotSuggestionCard, CopilotAuditList, CopilotPanel
+- When to use: Add contextual AI help alongside a primary workflow.
+
+## PromptInput
+
+Prompt composer with attachments and suggestions.
+
+- Import: `import { PromptInput, PromptTemplateCard } from "@cosmos-ds/react/ai-prompt"`
+- Exports: PromptInput, PromptTemplateCard
+- When to use: Collect a free-form instruction for an AI feature.
+
+## AIResponseCodeBlock
+
+Renders streamed or static AI output with actions.
+
+- Import: `import { AIResponseCodeBlock, AIResponseSources, AIResponse, AISkeletonLoader } from "@cosmos-ds/react/ai-response"`
+- Exports: AIResponseCodeBlock, AIResponseSources, AIResponse, AISkeletonLoader
+- When to use: Show model output with copy / regenerate / feedback controls.
+
+## AI_STATUS_CONFIG
+
+Small AI-flavoured widgets (thinking indicator, suggestion chips, etc.).
+
+- Import: `import { AI_STATUS_CONFIG, AIStatusDot, AIConfidenceMeter, AITokenCounter, AIModelSelector, AIThinkingAnimation } from "@cosmos-ds/react/ai-widgets"`
+- Exports: AI_STATUS_CONFIG, AIStatusDot, AIConfidenceMeter, AITokenCounter, AIModelSelector, AIThinkingAnimation
+- When to use: Compose lightweight AI affordances inside other UI.
+
+## CosmicAIIcon
+
+Cosmos AI sparkle icon.
+
+- Import: `import { CosmicAIIcon } from "@cosmos-ds/react/CosmicAIIcon"`
+- Exports: CosmicAIIcon
+- When to use: Mark AI-powered features.

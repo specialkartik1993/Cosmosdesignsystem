@@ -1,61 +1,37 @@
-**Add your own guidelines here**
-<!--
+# Cosmos Design System: guidelines for AI and contributors
 
-System Guidelines
+The authoritative, always-current component list is `packages/cosmos-react/llms-full.txt` (also `registry.json`). Read it before creating UI. Regenerate it with `pnpm registry` after adding or changing a component.
 
-Use this file to provide the AI with rules and guidelines you want it to follow.
-This template outlines a few examples of things you can add. You can add your own sections and format it to suit your needs
+## General
 
-TIP: More context isn't always better. It can confuse the LLM. Try and add the most important rules you need
+- Use flexbox and grid for layout; avoid absolute positioning unless necessary.
+- Keep files small. One component per file in `src/app/components/ui/`, exported from `ui/index.ts` under its atomic-design section.
+- Prefer composing existing components over writing new markup.
 
-# General guidelines
+## Using the design system
 
-Any general rules you want the AI to follow.
-For example:
+- Style only with semantic tokens: `bg-background`, `text-foreground`, `bg-primary`, `text-muted-foreground`, `border-border`. Never hard-code hex values; dark mode works through the `.dark` class.
+- Choose `variant` and `size` props over `className` overrides. Use `className` for layout only (margin, width, grid placement).
+- Never apply opacity modifiers to `text-muted-foreground` (for example `/50`); it fails WCAG AA contrast.
+- Base font size is 14-16px; body text uses `Text`, headings use `Heading` (semantic `level` is independent of visual `size`).
+- Icon-only controls use `IconButton` (its `label` is required) or carry an `aria-label`.
+- Every form control has a `Label` (`htmlFor` + `id`) or an `aria-label`.
+- One `h1` per page (`PageHeader`); heading levels never skip.
+- Use `Select` for 3-7 options, `Combobox` for more, `RadioGroup` or `SegmentedControl` for 2-5, never a dropdown for 2 or fewer.
+- Destructive confirmations use `AlertDialog`; other modals use `Dialog` with a `DialogTitle`.
+- Transient feedback uses `toast` (Sonner); persistent page messages use `Banner`; inline form messages use `Alert`.
+- Empty lists use `EmptyState` with a next action; loading uses `Skeleton` (shaped content) or `Spinner` (short waits).
+- Respect `prefers-reduced-motion` for motion components.
 
-* Only use absolute positioning when necessary. Opt for responsive and well structured layouts that use flexbox and grid by default
-* Refactor code as you go to keep code clean
-* Keep file sizes small and put helper functions and components in their own files.
+## Adding a component
 
---------------
+1. Create `src/app/components/ui/<name>.tsx`: `React.forwardRef`, `data-slot`, `cva` for variants, `cn()` for classes, a `displayName`, and a JSDoc line describing it.
+2. Export it from `ui/index.ts` in the right section, and add its `./<name>` entry to `packages/cosmos-react/package.json` `exports`.
+3. Add an entry to `packages/cosmos-react/registry/meta.json` (`description`, `whenToUse`, `example`).
+4. Add tests (render, accessible name/role, keyboard behaviour where relevant).
+5. Run `pnpm registry`, `pnpm test`, `npx tsc --noEmit -p packages/cosmos-react`.
+6. Add a line to `packages/cosmos-react/CHANGELOG.md`.
 
-# Design system guidelines
-Rules for how the AI should make generations look like your company's design system
+## Accessibility bar
 
-Additionally, if you select a design system to use in the prompt box, you can reference
-your design system's components, tokens, variables and components.
-For example:
-
-* Use a base font-size of 14px
-* Date formats should always be in the format “Jun 10”
-* The bottom toolbar should only ever have a maximum of 4 items
-* Never use the floating action button with the bottom toolbar
-* Chips should always come in sets of 3 or more
-* Don't use a dropdown if there are 2 or fewer options
-
-You can also create sub sections and add more specific details
-For example:
-
-
-## Button
-The Button component is a fundamental interactive element in our design system, designed to trigger actions or navigate
-users through the application. It provides visual feedback and clear affordances to enhance user experience.
-
-### Usage
-Buttons should be used for important actions that users need to take, such as form submissions, confirming choices,
-or initiating processes. They communicate interactivity and should have clear, action-oriented labels.
-
-### Variants
-* Primary Button
-  * Purpose : Used for the main action in a section or page
-  * Visual Style : Bold, filled with the primary brand color
-  * Usage : One primary button per section to guide users toward the most important action
-* Secondary Button
-  * Purpose : Used for alternative or supporting actions
-  * Visual Style : Outlined with the primary color, transparent background
-  * Usage : Can appear alongside a primary button for less important actions
-* Tertiary Button
-  * Purpose : Used for the least important actions
-  * Visual Style : Text-only with no border, using primary color
-  * Usage : For actions that should be available but not emphasized
--->
+WCAG 2.1 AA: 4.5:1 text contrast, visible focus (`focus-visible:ring`), keyboard operable, correct roles, accessible names. Run axe on any new docs page before merging.
