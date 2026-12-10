@@ -1,0 +1,48 @@
+name: Release MCP
+
+# Publishes @cosmos-ds/mcp to npm when an "mcp-v*" tag is pushed.
+#   1. Bump "version" in packages/cosmos-mcp/package.json
+#   2. Commit, then: git tag mcp-v0.1.0 && git push origin mcp-v0.1.0
+# Uses the same NPM_TOKEN secret as the main release.
+
+on:
+  push:
+    tags: ['mcp-v*.*.*']
+
+permissions:
+  contents: write
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/cosmos-mcp
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+
+      - name: Tag must match the package version
+        run: |
+          PKG="$(node -p "require('./package.json').version")"
+          if [ "mcp-v$PKG" != "${GITHUB_REF_NAME}" ]; then
+            echo "Tag ${GITHUB_REF_NAME} does not match package version mcp-v$PKG" >&2
+            exit 1
+          fi
+      - run: npm install --no-audit --no-fund
+      - run: node scripts/sync-data.mjs
+      - name: Tests
+        run: npm test
+      - name: Publish to npm
+        run: npm publish --access public --provenance
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      - name: Create GitHub release
+        run: |
+          gh release view "${GITHUB_REF_NAME}" >/dev/null 2>&1 || gh release create "${GITHUB_REF_NAME}" --generate-notes --title "@cosmos-ds/mcp ${GITHUB_REF_NAME#mcp-v}"
+        env:
+          GH_TOKEN: ${{ github.token }}
