@@ -17,6 +17,22 @@ interface ChangelogEntry {
 
 const changelog: ChangelogEntry[] = [
   {
+    version: '1.3.0',
+    date: 'December 2026',
+    title: 'Type fixes and a wider, tested A2UI catalog',
+    description: 'No breaking changes. The published types for Accordion and Calendar are corrected, AccordionTrigger can set its heading level, and the A2UI catalog grows to 31 components with an evaluation set.',
+    type: 'minor',
+    highlights: [
+      { icon: Wrench, text: 'Accordion and Calendar accept collapsible, onSelect and mode-specific props in TypeScript again', type: 'fix' },
+      { icon: Accessibility, text: 'AccordionTrigger headingLevel (2 to 6) keeps the heading outline in order', type: 'feature' },
+      { icon: Code2, text: 'A2UI catalog: Switch, Textarea, Select, Avatar, Tag, Link, Skeleton, Breadcrumb, Accordion, Table (31 components, experimental)', type: 'feature' },
+      { icon: Code2, text: '12-prompt evaluation set: every reference surface validates, renders and passes axe in CI', type: 'improvement' },
+      { icon: Package, text: 'Size budgets for key entry points, site type-check and coverage report in CI', type: 'improvement' },
+      { icon: Shield, text: 'Fonts are bundled with the docs site; nothing is requested from Google', type: 'improvement' },
+      { icon: Package, text: '@cosmos-ds/mcp 0.1.0 is on npm', type: 'feature' },
+    ],
+  },
+  {
     version: '1.2.0',
     date: 'December 2026',
     title: '21 new components, new variants and an AI-ready registry',
@@ -30,7 +46,7 @@ const changelog: ChangelogEntry[] = [
       { icon: Sparkles, text: 'Badge: success, warning, info and soft variants and sm, md, lg sizes', type: 'feature' },
       { icon: Code2, text: 'registry.json, llms.txt and llms-full.txt, generated from the source and checked in CI', type: 'feature' },
       { icon: Code2, text: 'Experimental A2UI catalog (21 components), validator, streaming parser and playground', type: 'feature' },
-      { icon: Code2, text: '@cosmos-ds/mcp server: list, search, read and validate (not yet published)', type: 'feature' },
+      { icon: Code2, text: '@cosmos-ds/mcp server: list, search, read and validate (published separately in December 2026)', type: 'feature' },
       { icon: Accessibility, text: 'Light theme meets WCAG AA contrast. Icon-only controls and slider thumbs have accessible names', type: 'improvement' },
       { icon: Shield, text: 'RichTextEditor sanitizes HTML and pasted content; chart styles reject unsafe CSS values', type: 'fix' },
       { icon: Palette, text: 'Light primary is now #5558e3 (was #6366f1). CardTitle renders an h3 (was h4)', type: 'breaking' },

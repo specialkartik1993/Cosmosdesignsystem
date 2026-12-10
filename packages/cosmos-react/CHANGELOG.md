@@ -2,6 +2,26 @@
 
 All notable changes to `@cosmos-ds/react` are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## 1.3.0
+
+Fixes to published types, one new accessibility option, and a wider, tested A2UI catalog. No breaking changes.
+
+### Fixed
+
+- `Accordion` and `Calendar` lost their union props in the published type declarations, so `collapsible`, `onSelect` and the `mode`-specific props were rejected by TypeScript. The wrappers now use `ComponentPropsWithoutRef`.
+
+### Added
+
+- `AccordionTrigger` accepts `headingLevel` (2 to 6, default 3) so each trigger sits at the right place in the page's heading outline.
+
+### Docs and tooling (not part of the package)
+
+- The A2UI catalog grows from 21 to 31 components: `Switch`, `Textarea`, `Select`, `Avatar`, `Tag`, `Link`, `Skeleton`, `Breadcrumb`, `Accordion`, `Table`. It is still experimental and lives in the docs app.
+- An evaluation set of 12 prompts with reference surfaces is validated, rendered and checked with axe in CI. Setting `ANTHROPIC_API_KEY` runs the same prompts against a live model.
+- CI checks gzip size budgets for key entry points, type-checks the docs site and reports test coverage.
+- The docs site bundles its fonts instead of loading them from Google.
+- `@cosmos-ds/mcp` 0.1.0 is published.
+
 ## 1.2.0
 
 A large expansion of the component set, new variants, and a machine-readable layer so AI coding tools can use the library correctly.

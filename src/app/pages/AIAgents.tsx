@@ -68,7 +68,7 @@ export function AIAgents() {
           <code> search_components</code>, <code>get_design_rules</code>, <code>get_a2ui_catalog</code>, <code>validate_a2ui</code>.
         </p>
         <Code label="MCP configuration" code={`{\n  "mcpServers": {\n    "cosmos": { "command": "npx", "args": ["-y", "@cosmos-ds/mcp"] }\n  }\n}`} />
-        <p className="text-[13px] text-muted-foreground">The package is not published to npm yet. Until it is, run <code>node packages/cosmos-mcp/bin/cosmos-mcp.mjs</code> from a clone of the repository.</p>
+        <p className="text-[13px] text-muted-foreground">Published as <code>@cosmos-ds/mcp</code> 0.1.0. To run from a clone instead, use <code>node packages/cosmos-mcp/bin/cosmos-mcp.mjs</code>.</p>
       </section>
 
       <section aria-labelledby="a2ui" className="space-y-4">

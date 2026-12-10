@@ -1,4 +1,4 @@
-# @cosmos-ds/react v1.2.0: complete component reference
+# @cosmos-ds/react v1.3.0: complete component reference
 
 - Import from '@cosmos-ds/react' (barrel) or a deep path like '@cosmos-ds/react/button'.
 - Load the stylesheet once: @import "@cosmos-ds/react/styles.css"; and add @source for node_modules/@cosmos-ds/react/dist so Tailwind generates the classes.

@@ -27,7 +27,7 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - name: Unit tests
-        run: pnpm test
+        run: pnpm test:coverage
       - name: AI registry is up to date
         run: pnpm registry:check
       - name: MCP server data is in sync and tests pass
@@ -43,6 +43,8 @@ jobs:
         run: pnpm build
       - name: Build the package
         run: pnpm lib:build
+      - name: Bundle size budgets
+        run: pnpm size
 
   package:
     name: Package works in a fresh app (React ${{ matrix.react }})

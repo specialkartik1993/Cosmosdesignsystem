@@ -114,8 +114,9 @@ const atomicLevels = [
 const adoptionTimeline = [
   { version: 'v1.0', date: 'Docs site', title: 'Docs and Figma kit', desc: 'Component docs, light and dark themes, Figma integration guides', status: 'released' },
   { version: 'v1.1', date: 'npm', title: 'First npm release', desc: '@cosmos-ds/react with a deep import per component and React 18 and 19 support', status: 'released' },
-  { version: 'v1.2', date: 'Current', title: 'AI-ready and 21 new components', desc: 'Registry, llms.txt, MCP server, A2UI catalog and playground, new variants', status: 'released' },
-  { version: 'Next', date: 'Planned', title: 'Docs for every new component', desc: 'Dedicated pages, a wider A2UI catalog and a published MCP package', status: 'planned' },
+  { version: 'v1.2', date: 'Released', title: 'AI-ready and 21 new components', desc: 'Registry, llms.txt, MCP server, A2UI catalog and playground, new variants', status: 'released' },
+  { version: 'v1.3', date: 'Current', title: 'Type fixes and a wider A2UI catalog', desc: '31 A2UI components, an evaluation set run in CI, size budgets and bundled fonts', status: 'released' },
+  { version: 'Next', date: 'Planned', title: 'Docs for every new component', desc: 'Dedicated pages and more A2UI coverage', status: 'planned' },
 ];
 
 const quickLinks = [

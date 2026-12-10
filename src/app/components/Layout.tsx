@@ -22,7 +22,7 @@ const navSections = [
       { label: 'Overview', path: '/' },
       { label: 'Installation', path: '/installation' },
       { label: 'AI & Agents', path: '/ai-agents', badge: 'NEW' },
-      { label: 'Changelog', path: '/changelog', badge: 'v1.2' },
+      { label: 'Changelog', path: '/changelog', badge: 'v1.3' },
     ]
   },
   {
@@ -298,7 +298,7 @@ function SidebarContent({ onNavClick }: { onNavClick?: () => void }) {
             <Sparkles className="w-3.5 h-3.5 text-primary" />
           </motion.div>
           <div className="flex-1">
-            <span style={{ fontWeight: 600 }}>Cosmos v1.2</span>
+            <span style={{ fontWeight: 600 }}>Cosmos v1.3</span>
             <span className="text-muted-foreground ml-1.5">is out</span>
           </div>
           <NavLink to="/changelog" className="px-1.5 py-0.5 text-[9px] rounded-full bg-primary/10 text-indigo-800 dark:text-primary hover:underline" style={{ fontWeight: 600 }}>
