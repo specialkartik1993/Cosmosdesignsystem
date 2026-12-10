@@ -394,8 +394,7 @@ export function ChartsPage() {
             dataKey="size"
             nameKey="name"
             stroke="var(--card)"
-            strokeWidth={3}
-            content={({ x, y, width, height, name, fill }: any) => {
+            content={(({ x, y, width, height, name, fill }: any) => {
               if (width < 40 || height < 30) return null;
               return (
                 <g>
@@ -404,7 +403,7 @@ export function ChartsPage() {
                   <text x={x + width / 2} y={y + height / 2 + 10} textAnchor="middle" fill="white" fontSize={10} opacity={0.7}>{((treemapData.find(d => d.name === name)?.size || 0)).toLocaleString()}</text>
                 </g>
               );
-            }}
+            }) as any}
           />
         </ResponsiveContainer>
       </Showcase>

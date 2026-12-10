@@ -72,7 +72,7 @@ function CalendarBase({
   );
 }
 
-const Calendar = React.forwardRef<React.ElementRef<typeof DayPicker>, Omit<React.ComponentProps<typeof DayPicker>, "ref">>(
+const Calendar = React.forwardRef<React.ElementRef<typeof DayPicker>, React.ComponentPropsWithoutRef<typeof DayPicker>>(
   (props, ref) => CalendarBase({ ...props, ref } as any),
 );
 Calendar.displayName = "Calendar";

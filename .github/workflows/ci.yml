@@ -37,6 +37,8 @@ jobs:
           cd packages/cosmos-mcp && npm install --no-audit --no-fund && npm test
       - name: Type-check the package
         run: npx tsc --noEmit -p packages/cosmos-react
+      - name: Type-check the docs site
+        run: npx tsc --noEmit -p .
       - name: Build the documentation site
         run: pnpm build
       - name: Build the package

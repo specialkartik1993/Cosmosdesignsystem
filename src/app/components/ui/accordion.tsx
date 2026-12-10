@@ -12,7 +12,7 @@ function AccordionBase({
   return <AccordionPrimitive.Root data-slot="accordion" {...props} />;
 }
 
-const Accordion = React.forwardRef<React.ElementRef<typeof AccordionPrimitive.Root>, Omit<React.ComponentProps<typeof AccordionPrimitive.Root>, "ref">>(
+const Accordion = React.forwardRef<React.ElementRef<typeof AccordionPrimitive.Root>, React.ComponentPropsWithoutRef<typeof AccordionPrimitive.Root>>(
   (props, ref) => AccordionBase({ ...props, ref } as any),
 );
 Accordion.displayName = "Accordion";

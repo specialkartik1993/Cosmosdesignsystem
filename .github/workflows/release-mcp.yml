@@ -8,6 +8,7 @@ name: Release MCP
 on:
   push:
     tags: ['mcp-v*.*.*']
+  workflow_dispatch:   # re-run from the Actions tab; select the tag as the ref
 
 permissions:
   contents: write

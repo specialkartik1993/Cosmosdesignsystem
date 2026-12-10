@@ -25,7 +25,7 @@ interface PropDef {
 
 interface ComponentAPI {
   name: string;
-  category: 'atom' | 'molecule' | 'organism' | 'enterprise' | 'ai';
+  category: 'atom' | 'molecule' | 'organism' | 'enterprise' | 'ai' | 'interaction';
   path: string;
   description: string;
   importPath: string;

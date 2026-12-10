@@ -8,6 +8,7 @@ name: Release
 on:
   push:
     tags: ['v*.*.*']
+  workflow_dispatch:   # re-run from the Actions tab; select the tag as the ref
 
 permissions:
   contents: write   # create the GitHub release
