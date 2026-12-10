@@ -35,13 +35,21 @@ const AccordionItem = React.forwardRef<React.ElementRef<typeof AccordionPrimitiv
 );
 AccordionItem.displayName = "AccordionItem";
 
+type AccordionTriggerExtra = {
+  /** Heading level of the wrapper element (default 3). Pick the level that follows the section heading above the accordion. */
+  headingLevel?: 2 | 3 | 4 | 5 | 6;
+};
+
 function AccordionTriggerBase({
   className,
   children,
+  headingLevel = 3,
   ...props
-}: React.ComponentProps<typeof AccordionPrimitive.Trigger>) {
+}: React.ComponentProps<typeof AccordionPrimitive.Trigger> & AccordionTriggerExtra) {
+  const Heading = `h${headingLevel}` as "h3";
   return (
-    <AccordionPrimitive.Header className="flex">
+    <AccordionPrimitive.Header asChild>
+      <Heading className="flex">
       <AccordionPrimitive.Trigger
         data-slot="accordion-trigger"
         className={cn(
@@ -53,11 +61,12 @@ function AccordionTriggerBase({
         {children}
         <ChevronDownIcon className="text-muted-foreground pointer-events-none size-4 shrink-0 translate-y-0.5 transition-transform duration-200" />
       </AccordionPrimitive.Trigger>
+      </Heading>
     </AccordionPrimitive.Header>
   );
 }
 
-const AccordionTrigger = React.forwardRef<React.ElementRef<typeof AccordionPrimitive.Trigger>, Omit<React.ComponentProps<typeof AccordionPrimitive.Trigger>, "ref">>(
+const AccordionTrigger = React.forwardRef<React.ElementRef<typeof AccordionPrimitive.Trigger>, Omit<React.ComponentProps<typeof AccordionPrimitive.Trigger>, "ref"> & AccordionTriggerExtra>(
   (props, ref) => AccordionTriggerBase({ ...props, ref } as any),
 );
 AccordionTrigger.displayName = "AccordionTrigger";

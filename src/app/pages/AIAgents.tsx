@@ -97,7 +97,7 @@ export function AIAgents() {
       <section aria-labelledby="status" className="space-y-2">
         <h2 id="status" className="flex items-center gap-2 text-xl font-semibold"><Cpu className="size-5 text-primary" aria-hidden="true" /> Status</h2>
         <p className="text-[13px] text-muted-foreground">
-          The registry and llms files are stable and ship in the package. The A2UI catalog covers 21 components and is experimental; it lives in the docs app, not the npm package.
+          The registry and llms files are stable and ship in the package. The A2UI catalog covers 31 of the 87 components and is experimental; it lives in the docs app, not the npm package.
           The playground can call Claude with your own API key (kept in memory, sent only to api.anthropic.com).
         </p>
       </section>

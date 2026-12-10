@@ -26,6 +26,7 @@ function childIds(c: Record<string, any>): string[] {
   for (const k of ["child", "trigger", "content"]) if (typeof c[k] === "string") out.push(c[k]);
   if (Array.isArray(c.children)) out.push(...c.children.filter((x: unknown) => typeof x === "string"));
   if (Array.isArray(c.tabs)) for (const t of c.tabs) if (typeof t?.child === "string") out.push(t.child);
+  if (Array.isArray(c.items)) for (const t of c.items) if (typeof t?.child === "string") out.push(t.child);
   if (c.component === "EmptyState" && typeof c.action === "string") out.push(c.action);
   return out;
 }

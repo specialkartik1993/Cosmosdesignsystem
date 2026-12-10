@@ -11,6 +11,10 @@ import {
   Badge, Banner, Button, Card, CardContent, Checkbox, Dialog, DialogContent, DialogDescription, DialogTitle,
   EmptyState, Heading, Input, Label, Progress, RadioGroup, RadioGroupItem, Separator, Slider, Spinner, Stat,
   Stepper, Tabs, TabsContent, TabsList, TabsTrigger, Text,
+  Accordion, AccordionContent, AccordionItem, AccordionTrigger, Avatar, AvatarFallback, AvatarImage,
+  Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator,
+  Select, SelectContent, SelectItem, SelectTrigger, SelectValue, Skeleton, Switch, Table, TableBody,
+  TableCell, TableHead, TableHeader, TableRow, Tag, TextLink, Textarea,
 } from "../components/ui";
 
 /**
@@ -272,10 +276,187 @@ const CosmosEmptyState = createComponentImplementation(EmptyStateApi as any, (({
   <EmptyState title={props.title} description={props.text} actions={props.action ? buildChild(props.action) : undefined} />
 )) as any);
 
+// ---- Form and content components (v1.3) --------------------------------------------
+const SwitchApi = {
+  name: "Switch",
+  schema: z.object({
+    label: CommonSchemas.DynamicString.describe("Visible label. Required."),
+    value: CommonSchemas.DynamicBoolean,
+  }),
+};
+const CosmosSwitch = createComponentImplementation(SwitchApi as any, (({ props }: any) => {
+  const id = React.useId();
+  return (
+    <div className="flex items-center gap-2">
+      <Switch id={id} checked={!!props.value} onCheckedChange={(v: boolean) => props.setValue?.(v)} />
+      <Label htmlFor={id}>{props.label}</Label>
+    </div>
+  );
+}) as any);
+
+const TextareaApi = {
+  name: "Textarea",
+  schema: z.object({
+    label: CommonSchemas.DynamicString.describe("Visible label. Required."),
+    value: CommonSchemas.DynamicString,
+    placeholder: CommonSchemas.DynamicString.optional(),
+  }),
+};
+const CosmosTextarea = createComponentImplementation(TextareaApi as any, (({ props }: any) => {
+  const id = React.useId();
+  return (
+    <div className="flex flex-col gap-1.5">
+      <Label htmlFor={id}>{props.label}</Label>
+      <Textarea id={id} placeholder={props.placeholder} value={props.value ?? ""} onChange={(e) => props.setValue?.(e.target.value)} />
+    </div>
+  );
+}) as any);
+
+const SelectApi = {
+  name: "Select",
+  schema: z.object({
+    label: CommonSchemas.DynamicString.describe("Visible label. Required."),
+    options: z.array(z.object({ label: z.string(), value: z.string() })).min(1),
+    value: CommonSchemas.DynamicString,
+    placeholder: CommonSchemas.DynamicString.optional(),
+  }),
+};
+const CosmosSelect = createComponentImplementation(SelectApi as any, (({ props }: any) => {
+  const id = React.useId();
+  return (
+    <div className="flex flex-col gap-1.5">
+      <Label htmlFor={id}>{props.label}</Label>
+      <Select value={props.value || undefined} onValueChange={(v: string) => props.setValue?.(v)}>
+        <SelectTrigger id={id}><SelectValue placeholder={props.placeholder ?? "Select an option"} /></SelectTrigger>
+        <SelectContent>
+          {(props.options ?? []).map((o: any) => <SelectItem key={o.value} value={o.value}>{o.label}</SelectItem>)}
+        </SelectContent>
+      </Select>
+    </div>
+  );
+}) as any);
+
+const AvatarApi = {
+  name: "Avatar",
+  schema: z.object({
+    name: CommonSchemas.DynamicString.describe("Person's name. Used for the fallback initials and the accessible name."),
+    src: CommonSchemas.DynamicString.optional().describe("Image URL (https:, or a data:image URL)."),
+  }),
+};
+const initials = (n: string) => n.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]!.toUpperCase()).join("");
+const CosmosAvatar = createComponentImplementation(AvatarApi as any, (({ props }: any) => (
+  <Avatar aria-label={props.name} role="img">
+    {props.src ? <AvatarImage src={props.src} alt="" /> : null}
+    <AvatarFallback aria-hidden="true">{initials(String(props.name ?? ""))}</AvatarFallback>
+  </Avatar>
+)) as any);
+
+const TagApi = {
+  name: "Tag",
+  schema: z.object({
+    text: CommonSchemas.DynamicString,
+    color: z.enum(["default", "blue", "emerald", "amber", "red", "purple", "pink", "cyan"]).default("default"),
+  }),
+};
+const CosmosTag = createComponentImplementation(TagApi as any, (({ props }: any) => (
+  <Tag label={props.text} color={props.color} />
+)) as any);
+
+const safeHref = (h: unknown) => (typeof h === "string" && /^(https?:|mailto:|tel:|#|\/)/i.test(h) ? h : undefined);
+const LinkApi = {
+  name: "Link",
+  schema: z.object({
+    text: CommonSchemas.DynamicString,
+    href: CommonSchemas.DynamicString.describe("https:, mailto:, tel:, #anchor or a /path. Other schemes are dropped."),
+    external: z.boolean().optional().describe("Open in a new tab."),
+  }),
+};
+const CosmosLink = createComponentImplementation(LinkApi as any, (({ props }: any) => (
+  <TextLink href={safeHref(props.href)} external={!!props.external}>{props.text}</TextLink>
+)) as any);
+
+const SkeletonApi = {
+  name: "Skeleton",
+  schema: z.object({
+    lines: z.number().int().min(1).max(8).default(3),
+    label: CommonSchemas.DynamicString.optional().describe("Announced to screen readers while loading."),
+  }),
+};
+const CosmosSkeleton = createComponentImplementation(SkeletonApi as any, (({ props }: any) => (
+  <div role="status" aria-label={props.label ?? "Loading"} className="flex flex-col gap-2">
+    {Array.from({ length: props.lines ?? 3 }, (_, i) => <Skeleton key={i} className={i === (props.lines ?? 3) - 1 ? "h-4 w-2/3" : "h-4 w-full"} />)}
+  </div>
+)) as any);
+
+const BreadcrumbApi = {
+  name: "Breadcrumb",
+  schema: z.object({
+    items: z.array(z.object({ label: z.string(), href: z.string().optional() })).min(1).describe("Last item is the current page."),
+  }),
+};
+const CosmosBreadcrumb = createComponentImplementation(BreadcrumbApi as any, (({ props }: any) => {
+  const items: { label: string; href?: string }[] = props.items ?? [];
+  return (
+    <Breadcrumb>
+      <BreadcrumbList>
+        {items.map((it, i) => (
+          <React.Fragment key={i}>
+            <BreadcrumbItem>
+              {i === items.length - 1 ? <BreadcrumbPage>{it.label}</BreadcrumbPage> : <BreadcrumbLink href={safeHref(it.href)}>{it.label}</BreadcrumbLink>}
+            </BreadcrumbItem>
+            {i < items.length - 1 && <BreadcrumbSeparator />}
+          </React.Fragment>
+        ))}
+      </BreadcrumbList>
+    </Breadcrumb>
+  );
+}) as any);
+
+const AccordionApi = {
+  name: "Accordion",
+  schema: z.object({
+    items: z.array(z.object({ title: z.string(), child: CommonSchemas.ComponentId })).min(1),
+    headingLevel: z.number().int().min(2).max(6).default(2).describe("Heading level of each title. Use the level after the section heading above."),
+  }),
+};
+const CosmosAccordion = createComponentImplementation(AccordionApi as any, (({ props, buildChild }: any) => (
+  <Accordion type="single" collapsible>
+    {(props.items ?? []).map((it: any, i: number) => (
+      <AccordionItem key={i} value={String(i)}>
+        <AccordionTrigger headingLevel={(props.headingLevel ?? 2) as 2}>{it.title}</AccordionTrigger>
+        <AccordionContent>{buildChild(it.child)}</AccordionContent>
+      </AccordionItem>
+    ))}
+  </Accordion>
+)) as any);
+
+const TableApi = {
+  name: "Table",
+  schema: z.object({
+    caption: CommonSchemas.DynamicString.describe("Accessible description of the table. Required."),
+    columns: z.array(z.string()).min(1),
+    rows: z.array(z.array(z.string())).describe("Each row has one string per column."),
+  }),
+};
+const CosmosTable = createComponentImplementation(TableApi as any, (({ props }: any) => (
+  <Table aria-label={props.caption}>
+    <TableHeader>
+      <TableRow>{(props.columns ?? []).map((c: string, i: number) => <TableHead key={i} scope="col">{c}</TableHead>)}</TableRow>
+    </TableHeader>
+    <TableBody>
+      {(props.rows ?? []).map((r: string[], ri: number) => (
+        <TableRow key={ri}>{r.map((cell, ci) => <TableCell key={ci}>{cell}</TableCell>)}</TableRow>
+      ))}
+    </TableBody>
+  </Table>
+)) as any);
+
 export const cosmosComponents: ReactComponentImplementation[] = [
   CosmosColumn, CosmosRow, CosmosCard, CosmosText, CosmosDivider, CosmosButton, CosmosTextField,
   CosmosCheckBox, CosmosHeading, CosmosBanner, CosmosStat, CosmosList, CosmosTabs, CosmosModal,
   CosmosChoicePicker, CosmosSlider, CosmosBadge, CosmosProgress, CosmosSpinner, CosmosStepper, CosmosEmptyState,
+  CosmosSwitch, CosmosTextarea, CosmosSelect, CosmosAvatar, CosmosTag, CosmosLink, CosmosSkeleton,
+  CosmosBreadcrumb, CosmosAccordion, CosmosTable,
 ];
 
 export const COSMOS_CATALOG_INSTRUCTIONS = `Cosmos Design System catalog. Components render with accessible, themeable Cosmos components.
@@ -284,6 +465,8 @@ Rules:
 - Use Column and Row for layout and Card to group related content. Every UI needs exactly one component with id "root".
 - Use Heading for titles (set \`level\` semantically; never skip levels, start at 1 for the page title) and Text for body copy.
 - Every TextField and CheckBox needs a clear \`label\`. Buttons need a Text child (no icon-only buttons).
+- Use Table for tabular data (always give it a caption), Accordion for optional detail, Breadcrumb for location, Select for 5+ options and ChoicePicker for fewer.
+- Switch, Select, Textarea and Avatar need a visible label or name. Link href must be https:, mailto:, tel:, #anchor or a /path.
 - Use Banner for messages (variant: info | success | warning | danger) and Stat for key numbers with an optional trend.
 - Prefer variants over styling: Button variant is primary | default | borderless; do not invent properties.
 - Put user-editable values in the data model with @path bindings, and send them back through Button action.event.context.

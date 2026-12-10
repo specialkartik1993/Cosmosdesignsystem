@@ -18,7 +18,7 @@ See the [package README](packages/cosmos-react/README.md) for Tailwind setup and
 
 - `registry.json`, `llms.txt`, `llms-full.txt`: generated from the component source by `pnpm registry`. CI fails if they drift (`pnpm registry:check`).
 - `packages/cosmos-mcp`: stdio MCP server with `list_components`, `get_component`, `search_components`, `get_design_rules`, `get_a2ui_catalog` and `validate_a2ui`. Copy `.mcp.json.example` to `.mcp.json` to try it. Published separately as `@cosmos-ds/mcp` by pushing a tag such as `mcp-v0.1.0` (see `.github/workflows/release-mcp.yml`).
-- `src/app/a2ui`: an experimental [A2UI](https://a2ui.org) catalog (about 21 components), a validator, a stream parser and a playground at `/ai/a2ui`. It covers a subset of the library, not all of it.
+- `src/app/a2ui`: an experimental [A2UI](https://a2ui.org) catalog (31 of the 87 components), a validator, a stream parser and a playground at `/ai/a2ui`. It covers a subset of the library, not all of it.
 
 ## Develop this repository
 
