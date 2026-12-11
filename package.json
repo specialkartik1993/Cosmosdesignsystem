@@ -1,10 +1,10 @@
 {
-  "name": "@figma/my-make-file",
+  "name": "cosmos-design-system-docs",
   "private": true,
   "version": "0.0.1",
   "type": "module",
   "scripts": {
-    "build": "vite build --config vite.figma.config.ts",
+    "build": "vite build",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
@@ -12,8 +12,8 @@
     "lib:build": "cd packages/cosmos-react && tsup",
     "registry": "node scripts/generate-registry.mjs",
     "registry:check": "node scripts/generate-registry.mjs --check",
-    "dev": "vite --config vite.figma.config.ts",
-    "preview": "vite preview --config vite.figma.config.ts",
+    "dev": "vite",
+    "preview": "vite preview",
     "format": "oxfmt",
     "size": "node scripts/check-bundle-size.mjs"
   },
