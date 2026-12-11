@@ -29,7 +29,7 @@ const pageMeta: Record<string, PageMeta> = {
       'A comprehensive timeline of every Cosmos release, covering new components, breaking changes, migration guides, and contributor highlights. Track the evolution of the design system.',
     icon: Tag,
     category: 'Getting Started',
-    eta: 'Q2 2026',
+    eta: 'date to be announced',
     features: [
       'Semantic versioning with diff highlights',
       'Migration guides per major release',
@@ -45,7 +45,7 @@ const pageMeta: Record<string, PageMeta> = {
       'Seamlessly sync your Figma design tokens, components, and styles with Cosmos. Bi-directional updates keep design and engineering in perfect harmony.',
     icon: Palette,
     category: 'Design Tokens',
-    eta: 'Q2 2026',
+    eta: 'date to be announced',
     features: [
       'Bi-directional token sync',
       'Auto-generate code from Figma components',
@@ -61,7 +61,7 @@ const pageMeta: Record<string, PageMeta> = {
       'Everything you need to extend the Cosmos Figma plugin: custom inspectors, token resolvers, and component generators. Ship design tooling faster.',
     icon: Puzzle,
     category: 'Design Tokens',
-    eta: 'Q2 2026',
+    eta: 'date to be announced',
     features: [
       'Plugin architecture & lifecycle',
       'Custom inspector panels',
@@ -77,7 +77,7 @@ const pageMeta: Record<string, PageMeta> = {
       'A purpose-built button variant for icon-only actions like toolbar controls, close buttons, and compact UI affordances with full accessibility baked in.',
     icon: MousePointerClick,
     category: 'Atoms',
-    eta: 'Q2 2026',
+    eta: 'date to be announced',
     features: [
       '4 sizes: xs, sm, md, lg',
       'Ghost, outline, solid, and subtle variants',
@@ -93,7 +93,7 @@ const pageMeta: Record<string, PageMeta> = {
       'A fully interactive Figma plugin simulator showcasing the Cosmos design system integration with live token inspection, component preview, and code generation right inside Figma.',
     icon: Figma,
     category: 'Examples',
-    eta: 'Q2 2026',
+    eta: 'date to be announced',
     features: [
       '6 interactive tabs with live previews',
       'Token inspector with real-time resolution',
@@ -257,7 +257,7 @@ export function ComingSoon() {
             style={{ fontWeight: 600 }}
           >
             <Clock className="w-3.5 h-3.5" />
-            Expected {meta.eta}
+            Planned, {meta.eta}
           </span>
           <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/20 text-[12px] text-amber-600 dark:text-amber-400"
             style={{ fontWeight: 600 }}

@@ -50,7 +50,8 @@ function useScrollContainerRef(): React.RefObject<HTMLElement | null> {
 /*  ANIMATED COUNTER (Intersection Observer triggered)                  */
 /* ================================================================== */
 function AnimatedCounter({ value, suffix = '', prefix = '' }: { value: number; suffix?: string; prefix?: string }) {
-  const [count, setCount] = useState(0);
+  // Render the final number first so crawlers, screenshots and reduced-motion users never see zeros.
+  const [count, setCount] = useState(value);
   const [started, setStarted] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
@@ -67,10 +68,13 @@ function AnimatedCounter({ value, suffix = '', prefix = '' }: { value: number; s
 
   useEffect(() => {
     if (!started) return;
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
     const duration = 1200;
     const steps = 50;
-    const increment = value / steps;
-    let current = 0;
+    const from = Math.floor(value * 0.7);
+    const increment = (value - from) / steps;
+    let current = from;
+    setCount(from);
     const timer = setInterval(() => {
       current += increment;
       if (current >= value) { setCount(value); clearInterval(timer); }
@@ -88,6 +92,11 @@ function AnimatedCounter({ value, suffix = '', prefix = '' }: { value: number; s
 
 const componentCount = registry.components.length;
 const countIn = (cat: string) => (registry.categories as Record<string, string[]>)[cat]?.length ?? 0;
+// Component names come from the registry so the count and the list can never disagree.
+const namesIn = (cat: string) =>
+  ((registry.categories as Record<string, string[]>)[cat] ?? []).map((n) =>
+    /^[a-z]/.test(n) ? n.split('-').map((w) => w[0].toUpperCase() + w.slice(1)).join('') : n,
+  );
 
 const heroStats = [
   { label: 'Components', value: componentCount, suffix: '', icon: Component, gradient: 'from-indigo-500 to-blue-500' },
@@ -106,17 +115,17 @@ const enterpriseFeatures = [
 ];
 
 const atomicLevels = [
-  { icon: Circle, title: 'Atoms', count: countIn('Atoms'), desc: 'Foundational building blocks', color: 'text-blue-500', bg: 'bg-blue-500/10', border: 'border-blue-500/20', items: ['Button', 'Input', 'Badge', 'Avatar', 'Toggle', 'Checkbox', 'Tooltip', 'Skeleton', 'Separator', 'Slider', 'Progress', 'Label', 'Textarea', 'RadioGroup', 'Switch', 'AspectRatio', 'ToggleGroup', 'Kbd', 'Spinner', 'Heading', 'Text', 'TextLink', 'IconButton'], path: '/components/button' },
-  { icon: Shapes, title: 'Molecules', count: countIn('Molecules'), desc: 'Composed component groups', color: 'text-purple-500', bg: 'bg-purple-500/10', border: 'border-purple-500/20', items: ['Card', 'Alert', 'Tabs', 'Dropdown', 'Select', 'Dialog', 'Popover', 'Breadcrumb', 'Pagination', 'Accordion', 'Sheet', 'Drawer', 'Command', 'HoverCard', 'ContextMenu', 'Menubar', 'ScrollArea', 'Collapsible', 'InputOTP', 'Sonner', 'Stat', 'EmptyState', 'Stepper', 'Rating', 'Banner', 'Combobox'], path: '/components/card' },
-  { icon: Blocks, title: 'Organisms', count: countIn('Organisms'), desc: 'Complex page-level patterns', color: 'text-amber-500', bg: 'bg-amber-500/10', border: 'border-amber-500/20', items: ['Table', 'Carousel', 'Timeline', 'Charts', 'Sidebar', 'PageHeader', 'PricingCard', 'FeatureGrid', 'DescriptionList'], path: '/components/table' },
+  { icon: Circle, title: 'Atoms', count: countIn('Atoms'), desc: 'Foundational building blocks', color: 'text-blue-500', bg: 'bg-blue-500/10', border: 'border-blue-500/20', items: namesIn('Atoms'), path: '/components/button' },
+  { icon: Shapes, title: 'Molecules', count: countIn('Molecules'), desc: 'Composed component groups', color: 'text-purple-500', bg: 'bg-purple-500/10', border: 'border-purple-500/20', items: namesIn('Molecules'), path: '/components/card' },
+  { icon: Blocks, title: 'Organisms', count: countIn('Organisms'), desc: 'Complex page-level patterns', color: 'text-amber-500', bg: 'bg-amber-500/10', border: 'border-amber-500/20', items: namesIn('Organisms'), path: '/components/table' },
 ];
 
 const adoptionTimeline = [
   { version: 'v1.0', date: 'Docs site', title: 'Docs and Figma kit', desc: 'Component docs, light and dark themes, Figma integration guides', status: 'released' },
   { version: 'v1.1', date: 'npm', title: 'First npm release', desc: '@cosmos-ds/react with a deep import per component and React 18 and 19 support', status: 'released' },
-  { version: 'v1.2', date: 'Released', title: 'AI-ready and 21 new components', desc: 'Registry, llms.txt, MCP server, A2UI catalog and playground, new variants', status: 'released' },
+  { version: 'v1.2', date: 'AI-ready', title: 'AI-ready and 21 new components', desc: 'Registry, llms.txt, MCP server, A2UI catalog and playground, new variants', status: 'released' },
   { version: 'v1.3', date: 'Current', title: 'Type fixes and a wider A2UI catalog', desc: '31 A2UI components, an evaluation set run in CI, size budgets and bundled fonts', status: 'released' },
-  { version: 'Next', date: 'Planned', title: 'Docs for every new component', desc: 'Dedicated pages and more A2UI coverage', status: 'planned' },
+  { version: 'Next', date: 'Docs', title: 'Docs for every new component', desc: 'Dedicated pages and more A2UI coverage', status: 'planned' },
 ];
 
 const quickLinks = [
@@ -214,10 +223,10 @@ function HeroParallaxInner() {
             className="group inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/[0.06] border border-white/10 shadow-sm hover:border-white/20 hover:bg-white/[0.1] transition-all duration-300 backdrop-blur-sm mb-8"
           >
             <span className="flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[11px]" style={{ fontWeight: 600 }}>
-              <Sparkles className="w-3 h-3" /> v1.1
+              <Sparkles className="w-3 h-3" /> v1.3
             </span>
             <span className="text-[13px] text-white/60 group-hover:text-white/80 transition-colors">
-              Playground & A11y Audit now live
+              31 A2UI components, tested in CI
             </span>
             <ArrowRight className="w-3.5 h-3.5 text-white/40 group-hover:text-white/60 group-hover:translate-x-0.5 transition-all" />
           </NavLink>
@@ -259,7 +268,7 @@ function HeroParallaxInner() {
           className="text-[clamp(2.5rem,7vw,5rem)] tracking-tight mb-4 text-white"
           style={{ fontWeight: 800, lineHeight: 1 }}
         >
-          <span className="bg-gradient-to-r from-white via-indigo-200 to-purple-200 bg-clip-text text-transparent">Cosmos</span>
+          <span className="bg-gradient-to-r from-white via-indigo-200 to-purple-200 bg-clip-text text-transparent">Cosmos</span>{' '}
           <br />
           <span className="text-[clamp(1.25rem,3.5vw,2.5rem)] text-white/50" style={{ fontWeight: 500, lineHeight: 1.4 }}>
             Design System for products at scale
@@ -494,7 +503,7 @@ function AtomicRevealInner() {
       <div className="sticky top-0 z-10 py-2 bg-background/80 backdrop-blur-md mb-8">
         <div className="flex items-center justify-between mb-1.5">
           <span className="text-[10px] text-muted-foreground uppercase tracking-widest" style={{ fontWeight: 500 }}>Architecture</span>
-          <span className="text-[11px] text-primary font-mono" style={{ fontWeight: 700 }}>{progress}%</span>
+          <span className="text-[11px] text-primary font-mono" style={{ fontWeight: 700 }}>{progress > 0 ? `${progress}%` : ''}</span>
         </div>
         <div className="h-1 bg-muted rounded-full overflow-hidden">
           <motion.div
@@ -550,6 +559,9 @@ function AtomicRevealInner() {
           );
         })}
       </div>
+      <p className="mt-6 text-[13px] text-muted-foreground text-center">
+        {atomicLevels.map((l) => `${l.count} ${l.title.toLowerCase()}`).join(', ')}, plus {countIn('Enterprise')} Enterprise, {countIn('AI')} Cosmic AI, {countIn('Interactions')} Interactions and {countIn('Custom')} Custom components: {componentCount} in total.
+      </p>
     </div>
   );
 }
@@ -584,8 +596,9 @@ function LivePreviewInner() {
           <div className="w-3 h-3 rounded-full bg-emerald-400/80" />
         </div>
         <div className="flex-1 mx-4 px-4 py-1.5 rounded-lg bg-background/80 border border-border/50 text-[12px] text-muted-foreground font-mono">
-          cosmos-ds.dev/playground
+          your-app.example/dashboard
         </div>
+        <span className="text-[11px] px-2 py-0.5 rounded-full bg-muted text-muted-foreground" style={{ fontWeight: 600 }}>Sample content</span>
       </div>
 
       <div className="p-8 grid sm:grid-cols-3 gap-6">
@@ -600,12 +613,12 @@ function LivePreviewInner() {
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-purple-500" />
             <div>
-              <div className="text-[13px]" style={{ fontWeight: 600 }}>Sarah Chen</div>
-              <div className="text-[11px] text-muted-foreground">Principal Designer</div>
+              <div className="text-[13px]" style={{ fontWeight: 600 }}>Ada Example</div>
+              <div className="text-[11px] text-muted-foreground">Sample designer</div>
             </div>
           </div>
           <p className="text-[12px] text-muted-foreground leading-relaxed">
-            Design tokens sync seamlessly between Figma and code. The team's velocity has never been higher.
+            Every component follows the design tokens, so light and dark themes switch with no extra work.
           </p>
           <div className="flex gap-2">
             <span className="px-2 py-0.5 rounded-full text-[10px] bg-primary/10 text-primary" style={{ fontWeight: 500 }}>Design</span>
@@ -621,10 +634,10 @@ function LivePreviewInner() {
           transition={{ delay: 0.2 }}
           className="rounded-2xl border border-border bg-background p-5 space-y-4"
         >
-          <div className="text-[12px] text-muted-foreground" style={{ fontWeight: 500 }}>Monthly Active</div>
+          <div className="text-[12px] text-muted-foreground" style={{ fontWeight: 500 }}>Monthly active (sample data)</div>
           <div className="text-[2rem]" style={{ fontWeight: 800, lineHeight: 1 }}>24.8K</div>
           <div className="flex items-center gap-1.5 text-emerald-500 text-[12px]" style={{ fontWeight: 600 }}>
-            <TrendingUp className="w-3.5 h-3.5" /> +12.5% from last month
+            <TrendingUp className="w-3.5 h-3.5" /> +12.5% (sample)
           </div>
           <div className="flex gap-1 mt-2">
             {[40, 65, 45, 80, 55, 90, 70, 85, 60, 95, 75, 88].map((h, i) => (
@@ -937,7 +950,7 @@ function BottomCTAInner() {
           className="flex flex-wrap items-center justify-center gap-6 mt-14 text-[12px] text-muted-foreground"
         >
           {[
-            { icon: Package, label: 'Open Package' },
+            { icon: Package, label: 'On npm' },
             { icon: Heart, label: 'Open Source' },
             { icon: Star, label: 'TypeScript First' },
             { icon: Shield, label: 'WCAG 2.1 AA' },

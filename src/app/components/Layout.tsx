@@ -14,6 +14,11 @@ import { CosmosLogoMark, CosmosWordmark } from './CosmosLogo';
 import { usePageAnalytics } from '../lib/usePageAnalytics';
 import { useDesignTheme } from '../context/DesignThemeContext';
 
+import registry from '../../../packages/cosmos-react/registry.json';
+
+// Section badges show the number of components in the registry, the same source the overview and the package use.
+const countIn = (cat: string) => (registry.categories as Record<string, string[]>)[cat]?.length ?? 0;
+
 const navSections = [
   {
     title: 'Getting Started',
@@ -21,8 +26,9 @@ const navSections = [
     items: [
       { label: 'Overview', path: '/' },
       { label: 'Installation', path: '/installation' },
-      { label: 'AI & Agents', path: '/ai-agents', badge: 'NEW' },
+      { label: 'AI & Agents', path: '/ai-agents' },
       { label: 'Changelog', path: '/changelog', badge: 'v1.3' },
+      { label: 'Added in 1.2', path: '/components/new' },
     ]
   },
   {
@@ -41,16 +47,16 @@ const navSections = [
     icon: Code2,
     items: [
       { label: 'Token Reference', path: '/tokens' },
-      { label: 'Theming Guide', path: '/theming', badge: 'NEW' },
+      { label: 'Theming Guide', path: '/theming' },
       { label: 'Figma Integration', path: '/figma', comingSoon: true },
       { label: 'Plugin Dev Guide', path: '/figma/plugin-guide', comingSoon: true },
-      { label: 'API Reference', path: '/api', badge: 'NEW' },
+      { label: 'API Reference', path: '/api' },
     ]
   },
   {
     title: 'Atoms',
     icon: Circle,
-    badge: '17',
+    count: countIn('Atoms'),
     items: [
       { label: 'Button', path: '/components/button' },
       { label: 'Input', path: '/components/input' },
@@ -63,14 +69,13 @@ const navSections = [
       { label: 'Separator', path: '/components/separator' },
       { label: 'Slider', path: '/components/slider' },
       { label: 'Progress', path: '/components/progress' },
-      { label: 'Tag & Chip', path: '/components/tag', badge: 'NEW' },
-      { label: 'New in 1.2', path: '/components/new', badge: 'NEW' },
+      { label: 'Tag & Chip', path: '/components/tag' },
     ]
   },
   {
     title: 'Molecules',
     icon: Shapes,
-    badge: '20',
+    count: countIn('Molecules'),
     items: [
       { label: 'Card', path: '/components/card' },
       { label: 'Alert & Toast', path: '/components/alert' },
@@ -82,18 +87,18 @@ const navSections = [
       { label: 'Breadcrumb', path: '/components/breadcrumb' },
       { label: 'Pagination', path: '/components/pagination' },
       { label: 'Accordion', path: '/components/accordion' },
-      { label: 'Error States', path: '/components/error-states', badge: 'NEW' },
-      { label: 'Timeline & Stepper', path: '/components/timeline', badge: 'NEW' },
-      { label: 'Status Indicators', path: '/components/status', badge: 'NEW' },
-      { label: 'Search Bar', path: '/components/search-bar', badge: 'NEW' },
-      { label: 'Notification', path: '/components/notification', badge: 'NEW' },
+      { label: 'Error States', path: '/components/error-states' },
+      { label: 'Timeline & Stepper', path: '/components/timeline' },
+      { label: 'Status Indicators', path: '/components/status' },
+      { label: 'Search Bar', path: '/components/search-bar' },
+      { label: 'Notification', path: '/components/notification' },
       { label: 'Drawer & Sheet', path: '/components/drawer' },
     ]
   },
   {
     title: 'Organisms',
     icon: Blocks,
-    badge: '5',
+    count: countIn('Organisms'),
     items: [
       { label: 'Data Table', path: '/components/table' },
       { label: 'Navigation', path: '/components/navigation' },
@@ -105,36 +110,36 @@ const navSections = [
   {
     title: 'Enterprise Pack',
     icon: ShieldCheck,
-    badge: '4',
+    count: countIn('Enterprise'),
     items: [
-      { label: 'Data Grid', path: '/enterprise/data-grid', badge: 'NEW' },
-      { label: 'File Upload', path: '/enterprise/file-upload', badge: 'NEW' },
-      { label: 'Rich Text Editor', path: '/enterprise/rich-text-editor', badge: 'NEW' },
-      { label: 'Date Range Picker', path: '/enterprise/date-range-picker', badge: 'NEW' },
+      { label: 'Data Grid', path: '/enterprise/data-grid' },
+      { label: 'File Upload', path: '/enterprise/file-upload' },
+      { label: 'Rich Text Editor', path: '/enterprise/rich-text-editor' },
+      { label: 'Date Range Picker', path: '/enterprise/date-range-picker' },
     ]
   },
   {
     title: 'Interactions',
     icon: Wand2,
-    badge: '4',
+    count: countIn('Interactions'),
     items: [
-      { label: 'Interactive Cards', path: '/interactions/interactive-cards', badge: 'NEW' },
-      { label: 'Scroll-Triggered', path: '/interactions/scroll-triggered', badge: 'NEW' },
-      { label: 'Parallax Motion', path: '/interactions/parallax', badge: 'NEW' },
-      { label: 'Reveal Effects', path: '/interactions/reveal-effects', badge: 'NEW' },
+      { label: 'Interactive Cards', path: '/interactions/interactive-cards' },
+      { label: 'Scroll-Triggered', path: '/interactions/scroll-triggered' },
+      { label: 'Parallax Motion', path: '/interactions/parallax' },
+      { label: 'Reveal Effects', path: '/interactions/reveal-effects' },
     ]
   },
   {
     title: 'Cosmic AI',
     icon: (props: any) => <CosmicAIIcon {...props} animated />,
-    badge: '5',
+    count: countIn('AI'),
     items: [
-      { label: 'Cosmic Chat', path: '/ai/chat', badge: 'NEW' },
-      { label: 'A2UI Playground', path: '/ai/a2ui', badge: 'NEW' },
-      { label: 'Cosmic Prompt', path: '/ai/prompt', badge: 'NEW' },
-      { label: 'Cosmic Response', path: '/ai/response', badge: 'NEW' },
-      { label: 'Cosmic Copilot', path: '/ai/copilot', badge: 'NEW' },
-      { label: 'Cosmic Widgets', path: '/ai/widgets', badge: 'NEW' },
+      { label: 'Cosmic Chat', path: '/ai/chat' },
+      { label: 'A2UI Playground', path: '/ai/a2ui' },
+      { label: 'Cosmic Prompt', path: '/ai/prompt' },
+      { label: 'Cosmic Response', path: '/ai/response' },
+      { label: 'Cosmic Copilot', path: '/ai/copilot' },
+      { label: 'Cosmic Widgets', path: '/ai/widgets' },
     ]
   },
   {
@@ -144,7 +149,7 @@ const navSections = [
       { label: 'Dashboard', path: '/examples/dashboard' },
       { label: 'Animations', path: '/examples/animations' },
       { label: 'Playground', path: '/examples/playground' },
-      { label: 'Cosmic AI Playground', path: '/examples/ai-playground', badge: 'NEW' },
+      { label: 'Cosmic AI Playground', path: '/examples/ai-playground' },
       { label: 'Figma Plugin', path: '/examples/figma-plugin', comingSoon: true },
     ]
   },
@@ -191,9 +196,13 @@ function SidebarContent({ onNavClick }: { onNavClick?: () => void }) {
               >
                 <Icon className="w-4 h-4 group-hover/section:text-primary transition-colors" />
                 <span className="flex-1 text-left">{section.title}</span>
-                {'badge' in section && section.badge && (
-                  <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-muted text-muted-foreground" style={{ fontWeight: 600 }}>
-                    {(section as any).badge}
+                {'count' in section && (section as any).count > 0 && (
+                  <span
+                    className="text-[10px] px-1.5 py-0.5 rounded-full bg-muted text-muted-foreground"
+                    style={{ fontWeight: 600 }}
+                    title={`${(section as any).count} components`}
+                  >
+                    {(section as any).count}
                   </span>
                 )}
                 <motion.div
@@ -299,7 +308,7 @@ function SidebarContent({ onNavClick }: { onNavClick?: () => void }) {
           </motion.div>
           <div className="flex-1">
             <span style={{ fontWeight: 600 }}>Cosmos v1.3</span>
-            <span className="text-muted-foreground ml-1.5">is out</span>
+            <span className="text-muted-foreground">{' '}is out</span>
           </div>
           <NavLink to="/changelog" className="px-1.5 py-0.5 text-[9px] rounded-full bg-primary/10 text-indigo-800 dark:text-primary hover:underline" style={{ fontWeight: 600 }}>
             WHAT&apos;S NEW

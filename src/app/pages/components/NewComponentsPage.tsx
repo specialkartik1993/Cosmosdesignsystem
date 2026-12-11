@@ -12,9 +12,9 @@ export function NewComponentsPage() {
   const [country, setCountry] = useState('in');
   return (
     <ComponentPage
-      title="New in 1.2"
+      title="Added in 1.2"
       description="21 components added in @cosmos-ds/react 1.2.0, plus new Button and Badge variants. Every example below is live and uses the exact code shown."
-      badge="NEW"
+      badge="1.2"
     >
       <Showcase
         title="Button and Badge variants"

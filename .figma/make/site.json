@@ -1,10 +1,14 @@
 {
-  "description": "Access a comprehensive design system featuring foundational elements, UI components, and modern animations, perfect for any project and adaptable to light and dark themes.",
+  "description": "Open-source React design system: 87 accessible components, light and dark themes, plus an MCP server and A2UI catalog so AI agents can build with it.",
   "robots": {
     "index": false
   },
   "accessibility": {
     "addBypassLinks": false,
     "ignoreReducedMotion": false
+  },
+  "title": "Cosmos Design System",
+  "openGraph": {
+    "image": "/og-image.png"
   }
 }

@@ -111,8 +111,8 @@ export function Changelog() {
               </span>
             </div>
             <p className="text-muted-foreground text-[15px] max-w-2xl leading-relaxed">
-              All notable changes to Cosmos Design System are documented here. We follow
-              <a href="https://semver.org" className="text-primary underline underline-offset-2 ml-1">Semantic Versioning</a>.
+              All notable changes to Cosmos Design System are documented here. We follow{' '}
+              <a href="https://semver.org" className="text-primary underline underline-offset-2">Semantic Versioning</a>.
             </p>
           </div>
         </div>
@@ -121,7 +121,7 @@ export function Changelog() {
         <div className="flex flex-wrap gap-4 mb-10 text-[12px] text-muted-foreground">
           <span className="flex items-center gap-1.5">
             <Package className="w-3.5 h-3.5" />
-            {changelog.length} releases
+            {changelog.length} npm releases
           </span>
           <span className="flex items-center gap-1.5">
             <Plus className="w-3.5 h-3.5" />

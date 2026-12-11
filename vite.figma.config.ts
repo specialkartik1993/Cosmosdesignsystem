@@ -254,7 +254,10 @@ function figmaSiteConfiguration(config: FigmaSiteConfiguration): Plugin {
     value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
   const title = config.title ?? 'Figma Make App'
   const description = config.description ?? ''
-  const socialImage = config.openGraph?.image ?? ''
+  // Link previews (LinkedIn, Slack, X) need an absolute image URL, so prefix a site-relative path with the public URL when it is known.
+  const rawSocialImage = config.openGraph?.image ?? ''
+  const publicUrl = process.env.FIGMA_PUBLIC_URL?.replace(/\/+$/, '')
+  const socialImage = rawSocialImage.startsWith('/') && publicUrl ? `${publicUrl}${rawSocialImage}` : rawSocialImage
   const language = clean(config.language) || 'en'
   const googleAnalyticsId = clean(config.analytics?.googleAnalyticsId)
   const robotsTxt = config.robots?.index === false ? 'User-agent: *\nDisallow: /\n' : ''

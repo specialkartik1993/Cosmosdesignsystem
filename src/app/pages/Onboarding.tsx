@@ -432,14 +432,14 @@ function Screen2({ onComplete }: { onComplete: () => void }) {
           <FeatureCard
             icon={Palette}
             title="Adaptive Theming"
-            desc="Light & dark modes with 200+ design tokens. Seamless Figma-to-code pipeline."
+            desc="Light & dark modes driven by CSS variable design tokens. Override tokens, not components."
             gradient="from-indigo-500 to-blue-500"
             delay={0.6}
           />
           <FeatureCard
             icon={Shield}
             title="WCAG 2.1 AA"
-            desc="Every component audited for accessibility. Keyboard & screen reader tested."
+            desc="Built on Radix primitives, with contrast and names checked by axe on the pages we audit."
             gradient="from-emerald-500 to-teal-500"
             delay={0.7}
           />
