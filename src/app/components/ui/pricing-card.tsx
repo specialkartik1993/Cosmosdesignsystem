@@ -1,9 +1,24 @@
 import * as React from "react";
 import { Check } from "lucide-react";
 import { Badge } from "./badge";
+import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "./utils";
 
-type PricingCardProps = Omit<React.ComponentProps<"div">, "title"> & {
+const pricingCardVariants = cva("flex flex-col gap-5 p-6 text-card-foreground", {
+  variants: {
+    variant: {
+      default: "rounded-2xl border bg-card",
+      outline: "rounded-2xl border-2 bg-transparent",
+      filled: "rounded-2xl border border-transparent bg-muted",
+      gradient: "rounded-2xl border border-primary/20 bg-gradient-to-br from-primary/10 via-card to-card",
+      minimal: "rounded-none border-0 border-t-2 border-t-border bg-transparent px-0",
+    },
+    align: { start: "", center: "items-center text-center" },
+  },
+  defaultVariants: { variant: "default", align: "start" },
+});
+
+type PricingCardProps = Omit<React.ComponentProps<"div">, "title"> & VariantProps<typeof pricingCardVariants> & {
   name: string;
   price: string;
   /** e.g. "/month". */
@@ -19,13 +34,13 @@ type PricingCardProps = Omit<React.ComponentProps<"div">, "title"> & {
 
 /** PricingCard: one plan in a pricing table. Place several in a grid. */
 const PricingCard = React.forwardRef<HTMLDivElement, PricingCardProps>(
-  ({ className, name, price, period, description, features, action, featured = false, badge = "Most popular", ...props }, ref) => (
+  ({ className, name, price, period, description, features, action, featured = false, variant, align, badge = "Most popular", ...props }, ref) => (
     <div
       ref={ref}
       data-slot="pricing-card"
       data-featured={featured || undefined}
       className={cn(
-        "flex flex-col gap-5 rounded-2xl border bg-card p-6 text-card-foreground",
+        pricingCardVariants({ variant, align }),
         featured && "border-primary shadow-lg ring-1 ring-primary",
         className,
       )}
@@ -56,4 +71,4 @@ const PricingCard = React.forwardRef<HTMLDivElement, PricingCardProps>(
 );
 PricingCard.displayName = "PricingCard";
 
-export { PricingCard };
+export { pricingCardVariants, PricingCard };

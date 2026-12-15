@@ -6,6 +6,7 @@ import {
   useCallback,
   ReactNode,
 } from 'react';
+import { palettes2027, typographyCombos2027 } from './designThemeData2027';
 
 /* ═══════════════════════════════════════════════════════════════
    COLOR PALETTES
@@ -26,7 +27,7 @@ export interface ColorPalette {
   scales: { name: string; colors: PaletteColor[] }[];
 }
 
-export const palettes: ColorPalette[] = [
+const basePalettes: ColorPalette[] = [
   {
     id: 'cosmos',
     name: 'Cosmos',
@@ -589,6 +590,8 @@ export const palettes: ColorPalette[] = [
   },
 ];
 
+export const palettes: ColorPalette[] = [...basePalettes, ...palettes2027];
+
 /* ═══════════════════════════════════════════════════════════════
    TYPOGRAPHY COMBOS
    ═══════════════════════════════════════════════════════════════ */
@@ -609,7 +612,7 @@ export interface TypographyCombo {
   bodyWeights: number[];
 }
 
-export const typographyCombos: TypographyCombo[] = [
+const baseCombos: TypographyCombo[] = [
   {
     id: 'inter-jetbrains',
     name: 'Inter + JetBrains Mono',
@@ -755,6 +758,8 @@ export const typographyCombos: TypographyCombo[] = [
     bodyWeights: [300, 400, 500, 600, 700],
   },
 ];
+
+export const typographyCombos: TypographyCombo[] = [...baseCombos, ...typographyCombos2027];
 
 /* ═══════════════════════════════════════════════════════════════
    CATEGORY HELPERS

@@ -1,10 +1,11 @@
 import * as React from "react";
 import { Eye, EyeOff } from "lucide-react";
-import { Input } from "./input";
+import { Input, type inputVariants } from "./input";
+import type { VariantProps } from "class-variance-authority";
 import { cn } from "./utils";
 
 /** PasswordInput: Input with a show/hide toggle. Defaults to autoComplete="current-password". */
-const PasswordInput = React.forwardRef<HTMLInputElement, Omit<React.ComponentProps<"input">, "type">>(
+const PasswordInput = React.forwardRef<HTMLInputElement, Omit<React.ComponentProps<"input">, "type" | "size"> & VariantProps<typeof inputVariants>>(
   ({ className, ...props }, ref) => {
     const [visible, setVisible] = React.useState(false);
     return (

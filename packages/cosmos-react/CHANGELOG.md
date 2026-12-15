@@ -2,6 +2,30 @@
 
 All notable changes to `@cosmos-ds/react` are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+More variants and sizes across atoms, molecules and organisms. All additions are optional props with unchanged defaults; no breaking changes.
+
+### Added
+
+- **Button:** variants `tonal`, `info`, `dark`, `gradient`, `glass`, `outline-primary`, `outline-destructive`; sizes `2xl`, `icon-xs`, `icon-sm`, `icon-lg`, `icon-xl`.
+- **Badge:** variants `muted`, `success-solid`, `warning-solid`, `info-solid`, `outline-success`, `outline-warning`, `outline-info`, `outline-destructive`, `gradient`; size `xl`.
+- **Input / PasswordInput:** `variant` (`default`, `filled`, `ghost`, `underline`), `size` (`sm`, `md`, `lg`, `xl`) and `shape` (`default`, `pill`). `size` is now the design-system size rather than the native numeric attribute.
+- **Progress:** `variant` (`default`, `success`, `warning`, `destructive`, `info`, `gradient`) and `size` (`xs` to `xl`).
+- **Switch, Checkbox:** `size` (`sm`, `md`, `lg`, `xl`).
+- **Avatar:** `size` (`xs` to `2xl`), `shape` (`circle`, `rounded`, `square`) and `ring`.
+- **Alert:** variants `success`, `warning`, `info`, `primary`, `muted`, `outline`, `accent`.
+- **Card:** `variant` (`default`, `outline`, `elevated`, `filled`, `ghost`, `glass`, `gradient`, `interactive`) and `radius`.
+- **Tabs:** `TabsList` takes `variant` (`default`, `line`, `pills`, `outline`, `solid`) and `size`.
+- **Table:** `variant` (`default`, `striped`, `bordered`, `grid`, `ghost`), `density` and `stickyHeader`.
+- **PricingCard:** `variant` and `align`. **PageHeader:** `size`, `align` and `divider`. **FeatureGrid:** 1, 5 and 6 columns; **FeatureItem:** `variant` (`default`, `card`, `inline`, `centered`).
+
+### Docs and tooling (not part of the package)
+
+- Nine new colour themes for 2027 (Cocoa Clay, Digital Lavender, Aurora Mint, Solar Flare, Deep Ocean, Matcha Sage, Berry Neon, Ink & Gold, Rosewood). Each primary passes WCAG AA with white text.
+- Seven new font pairings, bundled locally: Geist, Bricolage Grotesque + Onest, Instrument Serif + Sans, Fraunces + Figtree, Schibsted Grotesk + Newsreader, Red Hat Display + Albert Sans, Onest + Geist Mono.
+- Ten new icon categories (the Icons page now lists 933 unique icons): AI, Productivity, Security, Social, Sustainability, Education, Home, Sports, Gaming and Arrows.
+
 ## 1.3.0
 
 Fixes to published types, one new accessibility option, and a wider, tested A2UI catalog. No breaking changes.

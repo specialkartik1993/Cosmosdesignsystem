@@ -27,6 +27,25 @@ export function BadgePage() {
         </div>
       </Showcase>
 
+      <Showcase title="More variants" description="Added in 1.4: muted, solid status, outlined status and gradient badges, plus an xl size." delay={0.06} code={`<Badge variant="muted">Muted</Badge>
+<Badge variant="success-solid">Success</Badge>
+<Badge variant="warning-solid">Warning</Badge>
+<Badge variant="info-solid">Info</Badge>
+<Badge variant="outline-success">Outline success</Badge>
+<Badge variant="gradient" size="xl">Pro</Badge>`}>
+        <div className="flex flex-wrap items-center gap-3">
+          <Badge variant="muted">Muted</Badge>
+          <Badge variant="success-solid">Success</Badge>
+          <Badge variant="warning-solid">Warning</Badge>
+          <Badge variant="info-solid">Info</Badge>
+          <Badge variant="outline-success">Outline success</Badge>
+          <Badge variant="outline-warning">Outline warning</Badge>
+          <Badge variant="outline-info">Outline info</Badge>
+          <Badge variant="outline-destructive">Outline destructive</Badge>
+          <Badge variant="gradient" size="xl">Pro</Badge>
+        </div>
+      </Showcase>
+
       <Showcase title="With Icons" delay={0.08} code={`<Badge><Check className="w-3 h-3 mr-1" /> Approved</Badge>
 <Badge variant="destructive"><X className="w-3 h-3 mr-1" /> Rejected</Badge>`}>
         <div className="flex flex-wrap gap-3">

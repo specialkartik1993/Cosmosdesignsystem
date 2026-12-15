@@ -123,7 +123,7 @@ export function Theming() {
           <p className="text-muted-foreground text-[15px] max-w-3xl leading-relaxed">
             Cosmos uses CSS custom properties for all design tokens, making brand customization as simple as
             overriding a few variables. No build step required, and changes are instant across every component.
-            Choose from 10 industry palettes and 9 typography pairings, or define your own.
+            Choose from {palettes.length} palettes (including 9 for 2027) and {typographyCombos.length} typography pairings, or define your own.
           </p>
         </div>
 

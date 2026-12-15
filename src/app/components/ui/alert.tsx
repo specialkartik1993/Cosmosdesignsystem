@@ -11,6 +11,13 @@ const alertVariants = cva(
         default: "bg-card text-card-foreground",
         destructive:
           "text-destructive bg-card [&>svg]:text-current *:data-[slot=alert-description]:text-destructive/90",
+        success: "border-emerald-600/30 bg-emerald-50 text-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-200 *:data-[slot=alert-description]:text-emerald-900/90 dark:*:data-[slot=alert-description]:text-emerald-200/90",
+        warning: "border-amber-600/30 bg-amber-50 text-amber-950 dark:bg-amber-950/40 dark:text-amber-100 *:data-[slot=alert-description]:text-amber-950/90 dark:*:data-[slot=alert-description]:text-amber-100/90",
+        info: "border-sky-600/30 bg-sky-50 text-sky-950 dark:bg-sky-950/40 dark:text-sky-100 *:data-[slot=alert-description]:text-sky-950/90 dark:*:data-[slot=alert-description]:text-sky-100/90",
+        primary: "border-primary/30 bg-primary/5 text-foreground [&>svg]:text-primary",
+        muted: "border-transparent bg-muted text-foreground",
+        outline: "bg-transparent text-foreground",
+        accent: "border-l-4 border-l-primary bg-card text-card-foreground [&>svg]:text-primary",
       },
     },
     defaultVariants: {

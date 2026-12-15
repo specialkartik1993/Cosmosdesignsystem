@@ -1,21 +1,42 @@
 import * as React from "react";
 
+import { cva, type VariantProps } from "class-variance-authority";
+
 import { cn } from "./utils";
 
-function CardBase({ className, ...props }: React.ComponentProps<"div">) {
+const cardVariants = cva("text-card-foreground flex flex-col gap-6 rounded-xl", {
+  variants: {
+    variant: {
+      default: "bg-card border",
+      outline: "bg-transparent border-2",
+      elevated: "bg-card border border-transparent shadow-lg",
+      filled: "bg-muted border border-transparent",
+      ghost: "bg-transparent border border-transparent",
+      glass: "bg-card/60 border border-white/20 backdrop-blur-md shadow-sm dark:border-white/10",
+      gradient: "bg-gradient-to-br from-primary/10 via-card to-card border border-primary/20",
+      interactive: "bg-card border transition-shadow hover:shadow-md focus-within:ring-2 focus-within:ring-ring/50",
+    },
+    radius: { sm: "rounded-md", md: "rounded-xl", lg: "rounded-2xl", xl: "rounded-3xl" },
+  },
+  defaultVariants: { variant: "default", radius: "md" },
+});
+
+function CardBase({
+  className,
+  variant,
+  radius,
+  ...props
+}: React.ComponentProps<"div"> & VariantProps<typeof cardVariants>) {
   return (
     <div
       data-slot="card"
-      className={cn(
-        "bg-card text-card-foreground flex flex-col gap-6 rounded-xl border",
-        className,
-      )}
+      className={cn(cardVariants({ variant, radius }), className)}
       {...props}
     />
   );
 }
 
-const Card = React.forwardRef<React.ElementRef<"div">, Omit<React.ComponentProps<"div">, "ref">>(
+const Card = React.forwardRef<React.ElementRef<"div">, Omit<React.ComponentProps<"div">, "ref"> & VariantProps<typeof cardVariants>>(
   (props, ref) => CardBase({ ...props, ref } as any),
 );
 Card.displayName = "Card";
@@ -116,7 +137,7 @@ const CardFooter = React.forwardRef<React.ElementRef<"div">, Omit<React.Componen
 );
 CardFooter.displayName = "CardFooter";
 
-export {
+export { cardVariants,
   Card,
   CardHeader,
   CardFooter,

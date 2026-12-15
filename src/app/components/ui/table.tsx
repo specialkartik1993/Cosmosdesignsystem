@@ -2,9 +2,36 @@
 
 import * as React from "react";
 
+import { cva, type VariantProps } from "class-variance-authority";
+
 import { cn } from "./utils";
 
-function TableBase({ className, ...props }: React.ComponentProps<"table">) {
+const tableVariants = cva("w-full caption-bottom text-sm", {
+  variants: {
+    variant: {
+      default: "",
+      striped: "[&_tbody_tr:nth-child(even)]:bg-muted/40",
+      bordered: "border [&_th]:border [&_td]:border",
+      grid: "[&_th]:border-r [&_td]:border-r [&_th:last-child]:border-r-0 [&_td:last-child]:border-r-0",
+      ghost: "[&_tr]:border-0",
+    },
+    density: {
+      compact: "[&_th]:h-8 [&_td]:p-1 text-xs",
+      comfortable: "",
+      spacious: "[&_th]:h-12 [&_td]:p-4",
+    },
+    stickyHeader: { true: "[&_thead]:sticky [&_thead]:top-0 [&_thead]:z-10 [&_thead]:bg-background", false: "" },
+  },
+  defaultVariants: { variant: "default", density: "comfortable", stickyHeader: false },
+});
+
+function TableBase({
+  className,
+  variant,
+  density,
+  stickyHeader,
+  ...props
+}: React.ComponentProps<"table"> & VariantProps<typeof tableVariants>) {
   return (
     <div
       data-slot="table-container"
@@ -12,14 +39,14 @@ function TableBase({ className, ...props }: React.ComponentProps<"table">) {
     >
       <table
         data-slot="table"
-        className={cn("w-full caption-bottom text-sm", className)}
+        className={cn(tableVariants({ variant, density, stickyHeader }), className)}
         {...props}
       />
     </div>
   );
 }
 
-const Table = React.forwardRef<React.ElementRef<"table">, Omit<React.ComponentProps<"table">, "ref">>(
+const Table = React.forwardRef<React.ElementRef<"table">, Omit<React.ComponentProps<"table">, "ref"> & VariantProps<typeof tableVariants>>(
   (props, ref) => TableBase({ ...props, ref } as any),
 );
 Table.displayName = "Table";
@@ -144,7 +171,7 @@ const TableCaption = React.forwardRef<React.ElementRef<"caption">, Omit<React.Co
 );
 TableCaption.displayName = "TableCaption";
 
-export {
+export { tableVariants,
   Table,
   TableHeader,
   TableBody,

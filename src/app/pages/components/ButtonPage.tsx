@@ -44,6 +44,33 @@ export function ButtonPage() {
         </div>
       </Showcase>
 
+      <Showcase title="More variants" description="Added in 1.4: tonal, info, dark, gradient, glass and outlined brand and destructive buttons." delay={0.06} code={`<Button variant="tonal">Tonal</Button>
+<Button variant="info">Info</Button>
+<Button variant="dark">Dark</Button>
+<Button variant="gradient">Gradient</Button>
+<Button variant="outline-primary">Outline primary</Button>
+<Button variant="outline-destructive">Outline destructive</Button>`}>
+        <div className="flex flex-wrap gap-3">
+          <Button variant="tonal">Tonal</Button>
+          <Button variant="info">Info</Button>
+          <Button variant="dark">Dark</Button>
+          <Button variant="gradient">Gradient</Button>
+          <Button variant="outline-primary">Outline primary</Button>
+          <Button variant="outline-destructive">Outline destructive</Button>
+        </div>
+      </Showcase>
+
+      <Showcase title="Extra sizes" description="size 2xl for hero calls to action, plus icon-xs, icon-sm, icon-lg and icon-xl for icon-only buttons." delay={0.07} code={`<Button size="2xl">Get started</Button>
+<Button size="icon-lg" aria-label="Add"><Plus /></Button>`}>
+        <div className="flex flex-wrap items-center gap-3">
+          <Button size="2xl">Get started</Button>
+          <Button size="icon-xs" aria-label="Add, extra small"><Plus className="size-3.5" /></Button>
+          <Button size="icon-sm" aria-label="Add, small"><Plus /></Button>
+          <Button size="icon-lg" aria-label="Add, large"><Plus /></Button>
+          <Button size="icon-xl" aria-label="Add, extra large"><Plus className="size-5" /></Button>
+        </div>
+      </Showcase>
+
       <Showcase title="Sizes" description="Choose the appropriate size for the context." delay={0.08} code={`<Button size="sm">Small</Button>
 <Button size="default">Default</Button>
 <Button size="lg">Large</Button>

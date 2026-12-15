@@ -83,6 +83,46 @@ const iconCategories = [
     name: 'Food & Drink',
     icons: ['Coffee', 'CupSoda', 'GlassWater', 'Wine', 'Beer', 'Martini', 'Milk', 'IceCream', 'IceCreamCone', 'Cake', 'CakeSlice', 'Cookie', 'Croissant', 'Sandwich', 'Pizza', 'Salad', 'Soup', 'Beef', 'Ham', 'Egg', 'EggFried', 'Banana', 'Apple', 'Cherry', 'Grape', 'Citrus', 'Carrot', 'Nut', 'Wheat', 'Popcorn', 'Candy', 'Lollipop', 'UtensilsCrossed', 'ChefHat', 'Refrigerator', 'Microwave', 'CookingPot'],
   },
+  {
+    name: 'AI & Automation',
+    icons: ['Bot', 'BotMessageSquare', 'BotOff', 'BrainCircuit', 'BrainCog', 'Sparkles', 'WandSparkles', 'Wand', 'Cpu', 'Workflow', 'Network', 'Waypoints', 'ScanText', 'MessageSquareText', 'MessageSquareCode', 'Lightbulb', 'LightbulbOff', 'Zap', 'Gauge', 'Orbit', 'Radar', 'Telescope', 'Satellite', 'Rocket', 'FlaskConical', 'Layers2', 'Terminal', 'Command', 'Webhook', 'Plug', 'ToyBrick', 'Atom', 'Fingerprint', 'ScanEye', 'ScanFace', 'Eye', 'Mic', 'AudioLines', 'Languages', 'SpellCheck'],
+  },
+  {
+    name: 'Productivity & Work',
+    icons: ['Briefcase', 'BriefcaseBusiness', 'CalendarDays', 'CalendarCheck', 'CalendarClock', 'CalendarRange', 'CalendarPlus', 'CalendarX', 'CalendarSync', 'ClipboardList', 'ClipboardPen', 'ListTodo', 'ListChecks', 'SquareCheckBig', 'Target', 'Goal', 'Flag', 'Presentation', 'ChartNoAxesCombined', 'ChartPie', 'ChartLine', 'ChartBar', 'ChartArea', 'ChartScatter', 'Notebook', 'NotebookPen', 'NotebookText', 'StickyNote', 'PenLine', 'Pin', 'PinOff', 'Timer', 'AlarmClock', 'Hourglass', 'Inbox', 'Archive', 'Kanban', 'GanttChart', 'Handshake', 'Building2', 'Landmark', 'Printer', 'Paperclip', 'Mails', 'Contact', 'Library'],
+  },
+  {
+    name: 'Security & Privacy',
+    icons: ['Shield', 'ShieldCheck', 'ShieldAlert', 'ShieldBan', 'ShieldQuestion', 'ShieldEllipsis', 'ShieldHalf', 'ShieldPlus', 'ShieldUser', 'Lock', 'LockKeyhole', 'LockKeyholeOpen', 'LockOpen', 'Key', 'KeyRound', 'KeySquare', 'Fingerprint', 'ScanFace', 'ScanEye', 'EyeOff', 'Eye', 'VenetianMask', 'Siren', 'TriangleAlert', 'OctagonAlert', 'Bug', 'BugOff', 'FileLock', 'FileKey', 'FolderLock', 'ServerCog', 'Database', 'ScanLine', 'BadgeCheck', 'UserCheck', 'ClipboardCheck', 'Ban', 'ShieldOff', 'Radar'],
+  },
+  {
+    name: 'Social & Community',
+    icons: ['Users', 'UsersRound', 'UserPlus', 'Share2', 'MessageCircleHeart', 'MessageCircleMore', 'MessageSquareHeart', 'Heart', 'HeartHandshake', 'ThumbsUp', 'ThumbsDown', 'Smile', 'SmilePlus', 'Laugh', 'Meh', 'Frown', 'Angry', 'Annoyed', 'PartyPopper', 'Cake', 'CakeSlice', 'Gift', 'Megaphone', 'Rss', 'AtSign', 'Hash', 'Link', 'Bookmark', 'Star', 'Trophy', 'Medal', 'Award', 'Crown', 'Flame', 'Handshake', 'HandHeart', 'HandHelping', 'Hand'],
+  },
+  {
+    name: 'Sustainability & Energy',
+    icons: ['Leaf', 'Sprout', 'TreeDeciduous', 'TreePine', 'Trees', 'Recycle', 'Droplets', 'Droplet', 'Waves', 'Wind', 'Sun', 'SunMedium', 'Moon', 'Zap', 'ZapOff', 'BatteryCharging', 'BatteryFull', 'Battery', 'Plug', 'PlugZap', 'Fuel', 'Factory', 'Flame', 'Thermometer', 'ThermometerSun', 'ThermometerSnowflake', 'CloudSun', 'Earth', 'Globe', 'Mountain', 'Tent', 'Fan', 'Lamp', 'LampDesk', 'Lightbulb', 'Bike', 'Footprints', 'Cloud', 'CloudRain', 'Snowflake'],
+  },
+  {
+    name: 'Education & Learning',
+    icons: ['GraduationCap', 'School', 'BookOpen', 'BookOpenCheck', 'BookOpenText', 'Book', 'BookMarked', 'BookText', 'BookCopy', 'Library', 'LibraryBig', 'NotebookPen', 'Notebook', 'PenTool', 'Pencil', 'PencilLine', 'PencilRuler', 'Ruler', 'Calculator', 'Backpack', 'Microscope', 'FlaskConical', 'TestTube', 'Atom', 'Dna', 'Telescope', 'Globe', 'Languages', 'Brain', 'Lightbulb', 'Puzzle', 'Shapes', 'Trophy', 'Medal', 'Award', 'Presentation', 'Projector', 'Video', 'Podcast', 'Headphones'],
+  },
+  {
+    name: 'Home & Real Estate',
+    icons: ['House', 'HousePlus', 'HouseWifi', 'Building', 'Building2', 'Hotel', 'Warehouse', 'Store', 'Castle', 'Church', 'Tent', 'TentTree', 'Fence', 'Armchair', 'Sofa', 'Bed', 'BedDouble', 'BedSingle', 'Bath', 'ShowerHead', 'Toilet', 'CookingPot', 'Microwave', 'Refrigerator', 'WashingMachine', 'AirVent', 'Fan', 'Heater', 'Lamp', 'LampCeiling', 'LampFloor', 'LampDesk', 'DoorOpen', 'DoorClosed', 'Blinds', 'Key', 'KeyRound', 'Lock', 'Thermometer', 'Wifi', 'Router', 'Plug', 'Lightbulb', 'Trash2', 'Package', 'Truck', 'MapPin'],
+  },
+  {
+    name: 'Sports & Fitness',
+    icons: ['Dumbbell', 'Trophy', 'Medal', 'Award', 'Target', 'Bike', 'PersonStanding', 'Footprints', 'HeartPulse', 'Heart', 'Activity', 'Timer', 'Flame', 'Zap', 'Mountain', 'MountainSnow', 'Waves', 'Ship', 'Sailboat', 'Anchor', 'Tent', 'Trees', 'Goal', 'Swords', 'Sword', 'Shield', 'Volleyball', 'Gamepad2', 'Music', 'Headphones', 'Apple', 'Salad', 'Beef', 'GlassWater', 'Wine', 'Coffee', 'Pizza', 'Sandwich', 'Soup'],
+  },
+  {
+    name: 'Gaming & Fun',
+    icons: ['Gamepad', 'Gamepad2', 'Joystick', 'Dices', 'Dice1', 'Dice2', 'Dice3', 'Dice4', 'Dice5', 'Dice6', 'Puzzle', 'Ghost', 'Skull', 'Swords', 'Sword', 'Wand', 'WandSparkles', 'Crown', 'Gem', 'Trophy', 'Medal', 'Award', 'Rocket', 'Bomb', 'Sparkles', 'PartyPopper', 'Drama', 'Clapperboard', 'Film', 'Popcorn', 'Music', 'Mic', 'Headphones', 'Guitar', 'Piano', 'Drum', 'Palette', 'Shapes', 'Smile', 'Cat', 'Dog', 'Rabbit', 'Bird', 'Rat', 'Origami', 'Candy', 'IceCreamCone', 'Cookie', 'Donut'],
+  },
+  {
+    name: 'Arrows & Interaction',
+    icons: ['ArrowBigLeft', 'ArrowBigRight', 'ArrowBigUp', 'ArrowBigDown', 'ArrowLeftRight', 'ArrowUpDown', 'ArrowLeftFromLine', 'ArrowRightFromLine', 'ArrowRightToLine', 'ArrowLeftToLine', 'ArrowUpToLine', 'ArrowDownFromLine', 'ArrowUpFromDot', 'ArrowDownToDot', 'CircleArrowLeft', 'CircleArrowRight', 'CircleArrowUp', 'CircleArrowDown', 'SquareArrowOutUpRight', 'SquareArrowUpRight', 'SquareArrowDownRight', 'MoveDiagonal', 'MoveDiagonal2', 'MoveHorizontal', 'MoveVertical', 'Move3d', 'Rotate3d', 'RotateCw', 'RefreshCw', 'Repeat', 'Shuffle', 'Undo', 'Redo', 'History', 'FoldVertical', 'UnfoldVertical', 'FoldHorizontal', 'UnfoldHorizontal', 'ChevronFirst', 'ChevronLast', 'Pointer', 'PointerOff', 'MousePointer2', 'MousePointerClick', 'Hand', 'Grab', 'ScrollText', 'ZoomIn', 'ZoomOut', 'Focus'],
+  },
 ];
 
 export function Icons() {
@@ -119,7 +159,7 @@ export function Icons() {
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
         <h1 className="text-[clamp(1.5rem,3vw,2rem)] tracking-tight mb-2" style={{ fontWeight: 700 }}>Icons</h1>
         <p className="text-muted-foreground text-[15px] mb-4 max-w-2xl leading-relaxed">
-          Powered by Lucide, a beautiful, consistent icon library with 1000+ icons. Click any icon to copy its JSX tag.
+          Powered by Lucide, a beautiful, consistent icon library with 1,500+ icons. Click any icon to copy its JSX tag.
         </p>
         <div className="flex items-center gap-3 mb-8">
           <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary/8 text-primary text-[11px] border border-primary/10" style={{ fontWeight: 600 }}>
