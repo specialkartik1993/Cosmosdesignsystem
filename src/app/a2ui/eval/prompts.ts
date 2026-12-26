@@ -140,11 +140,10 @@ export const EVAL_CASES: EvalCase[] = [
     id: "confirm",
     prompt: "A destructive action that asks for confirmation in a dialog.",
     components: [
-      { id: "root", component: "Modal", trigger: "t", content: "c" },
+      { id: "root", component: "Modal", title: "Delete this project?", trigger: "t", content: "c" },
       { id: "t", component: "Button", child: "t_t", variant: "default", action: { event: { name: "request_delete" } } },
       { id: "t_t", component: "Text", text: "Delete project" },
-      { id: "c", component: "Column", children: ["ch", "ct", "cb"] },
-      { id: "ch", component: "Heading", text: "Delete this project?", level: 2 },
+      { id: "c", component: "Column", children: ["ct", "cb"] },
       { id: "ct", component: "Text", text: "This cannot be undone." },
       { id: "cb", component: "Button", child: "cb_t", variant: "primary", action: { event: { name: "confirm_delete" } } },
       { id: "cb_t", component: "Text", text: "Yes, delete" },

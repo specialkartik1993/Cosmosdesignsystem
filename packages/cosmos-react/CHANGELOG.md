@@ -22,6 +22,7 @@ More variants and sizes across atoms, molecules and organisms. All additions are
 
 ### Docs and tooling (not part of the package)
 
+- A2UI: the docs-app and `@cosmos-ds/mcp` validators now share one structural checker. New checks: orphan components, cycles, table row length, out-of-range Progress and Stepper values, Select values not in options, empty labels, Modal without a title and unbound `@path` values. The MCP validator no longer reports false `unknown_property` warnings on basic-catalog components. `Modal` accepts a `title`, and `ChoicePicker` option ids are unique per picker.
 - Nine new colour themes for 2027 (Cocoa Clay, Digital Lavender, Aurora Mint, Solar Flare, Deep Ocean, Matcha Sage, Berry Neon, Ink & Gold, Rosewood). Each primary passes WCAG AA with white text.
 - Seven new font pairings, bundled locally: Geist, Bricolage Grotesque + Onest, Instrument Serif + Sans, Fraunces + Figtree, Schibsted Grotesk + Newsreader, Red Hat Display + Albert Sans, Onest + Geist Mono.
 - Ten new icon categories (the Icons page now lists 933 unique icons): AI, Productivity, Security, Social, Sustainability, Education, Home, Sports, Gaming and Arrows.

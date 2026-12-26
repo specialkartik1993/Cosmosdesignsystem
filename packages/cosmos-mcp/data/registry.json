@@ -273,7 +273,16 @@
             "success",
             "warning",
             "info",
-            "soft"
+            "soft",
+            "muted",
+            "success-solid",
+            "warning-solid",
+            "info-solid",
+            "outline-success",
+            "outline-warning",
+            "outline-info",
+            "outline-destructive",
+            "gradient"
           ],
           "default": "default"
         },
@@ -281,7 +290,8 @@
           "options": [
             "sm",
             "md",
-            "lg"
+            "lg",
+            "xl"
           ],
           "default": "md"
         }
@@ -309,7 +319,14 @@
             "link",
             "success",
             "warning",
-            "soft"
+            "soft",
+            "tonal",
+            "info",
+            "dark",
+            "gradient",
+            "glass",
+            "outline-primary",
+            "outline-destructive"
           ],
           "default": "default"
         },
@@ -320,7 +337,12 @@
             "sm",
             "lg",
             "xl",
-            "icon"
+            "2xl",
+            "icon",
+            "icon-xs",
+            "icon-sm",
+            "icon-lg",
+            "icon-xl"
           ],
           "default": "default"
         }
@@ -363,7 +385,26 @@
       ],
       "description": "Single-line text field.",
       "whenToUse": "Free text. Needs a Label or aria-label. PasswordInput/NumberInput for specialised cases.",
-      "variants": {},
+      "variants": {
+        "variant": {
+          "options": [
+            "default",
+            "filled",
+            "ghost",
+            "underline"
+          ],
+          "default": "default"
+        },
+        "size": {
+          "options": [
+            "sm",
+            "md",
+            "lg",
+            "xl"
+          ],
+          "default": "md"
+        }
+      },
       "example": "<Label htmlFor=\"email\">Email</Label>\n<Input id=\"email\" type=\"email\" />",
       "source": "src/app/components/ui/input.tsx"
     },
@@ -846,7 +887,14 @@
         "variant": {
           "options": [
             "default",
-            "destructive"
+            "destructive",
+            "success",
+            "warning",
+            "info",
+            "primary",
+            "muted",
+            "outline",
+            "accent"
           ],
           "default": "default"
         }

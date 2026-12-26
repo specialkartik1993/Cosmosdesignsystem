@@ -1,4 +1,5 @@
 import { cosmosCatalog } from "./catalog";
+import { checkStructure, collectData, childIds } from "../../../packages/cosmos-mcp/lib/structure.mjs";
 
 /**
  * Validation for agent output, designed for a "repair loop": every issue has a stable
@@ -9,7 +10,9 @@ export type A2uiIssue = {
   severity: "error" | "warning";
   code:
     | "invalid_message" | "unknown_component" | "invalid_props" | "missing_root" | "duplicate_id"
-    | "dangling_child" | "heading_skip" | "icon_only_button" | "multiple_h1";
+    | "dangling_child" | "heading_skip" | "icon_only_button" | "multiple_h1"
+    | "orphan_component" | "cycle" | "table_row_mismatch" | "value_not_in_options" | "out_of_range"
+    | "modal_title" | "empty_label" | "unbound_path";
   componentId?: string;
   message: string;
 };
@@ -17,19 +20,6 @@ export type A2uiIssue = {
 export type A2uiValidation = { ok: boolean; issues: A2uiIssue[] };
 
 const MESSAGE_KEYS = ["createSurface", "updateComponents", "updateDataModel", "deleteSurface", "callRendererFunction", "agentFunctionResponse"];
-
-/** Properties that hold component ids (children) for the Cosmos catalog. */
-const CHILD_PROPS = ["child", "children", "trigger", "content", "action_child"];
-
-function childIds(c: Record<string, any>): string[] {
-  const out: string[] = [];
-  for (const k of ["child", "trigger", "content"]) if (typeof c[k] === "string") out.push(c[k]);
-  if (Array.isArray(c.children)) out.push(...c.children.filter((x: unknown) => typeof x === "string"));
-  if (Array.isArray(c.tabs)) for (const t of c.tabs) if (typeof t?.child === "string") out.push(t.child);
-  if (Array.isArray(c.items)) for (const t of c.items) if (typeof t?.child === "string") out.push(t.child);
-  if (c.component === "EmptyState" && typeof c.action === "string") out.push(c.action);
-  return out;
-}
 
 /** Validates a list of A2UI messages (already parsed from JSON). */
 export function validateA2uiMessages(messages: unknown[]): A2uiValidation {
@@ -70,25 +60,9 @@ export function validateA2uiMessages(messages: unknown[]): A2uiValidation {
       for (const ref of childIds(c))
         if (!components.has(ref)) issues.push({ severity: "error", code: "dangling_child", componentId: id, message: `"${id}" references child "${ref}", which is not defined.` });
 
-      if (c.component === "Button") {
-        const child = components.get(c.child);
-        if (child && child.component !== "Text") issues.push({ severity: "warning", code: "icon_only_button", componentId: id, message: `Button "${id}" should have a Text child so it has an accessible name.` });
-      }
     }
 
-    // Heading order: walk from root in document order.
-    const seen: number[] = [];
-    const walk = (id: string, visited = new Set<string>()) => {
-      const c = components.get(id);
-      if (!c || visited.has(id)) return;
-      visited.add(id);
-      if (c.component === "Heading") seen.push(typeof c.level === "number" ? c.level : 2);
-      for (const ch of childIds(c)) walk(ch, visited);
-    };
-    walk("root");
-    if (seen.filter((l) => l === 1).length > 1) issues.push({ severity: "warning", code: "multiple_h1", message: "More than one level-1 Heading; a page should have a single h1." });
-    for (let i = 1; i < seen.length; i++)
-      if (seen[i] - seen[i - 1] > 1) issues.push({ severity: "warning", code: "heading_skip", message: `Heading level jumps from ${seen[i - 1]} to ${seen[i]}; do not skip levels.` });
+    issues.push(...(checkStructure(components, collectData(messages)) as A2uiIssue[]));
   }
 
   return { ok: !issues.some((i) => i.severity === "error"), issues };

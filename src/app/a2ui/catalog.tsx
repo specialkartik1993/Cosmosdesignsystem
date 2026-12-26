@@ -157,14 +157,20 @@ const CosmosTabs = createComponentImplementation(TabsApi, (({ props, buildChild 
   );
 }) as any);
 
-const CosmosModal = createComponentImplementation(ModalApi, (({ props, buildChild }: any) => {
+const CosmosModalApi = {
+  name: ModalApi.name,
+  schema: (ModalApi.schema as any).extend({
+    title: CommonSchemas.DynamicString.optional().describe("Dialog title. Gives the dialog its accessible name; always set it."),
+  }),
+};
+const CosmosModal = createComponentImplementation(CosmosModalApi as any, (({ props, buildChild }: any) => {
   const [open, setOpen] = React.useState(false);
   return (
     <>
       <span onClickCapture={() => setOpen(true)}>{props.trigger ? buildChild(props.trigger) : null}</span>
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent>
-          <DialogTitle className="sr-only">Dialog</DialogTitle>
+          <DialogTitle className={props.title ? undefined : "sr-only"}>{props.title ?? "Dialog"}</DialogTitle>
           <DialogDescription className="sr-only">Dialog content</DialogDescription>
           {props.content ? buildChild(props.content) : null}
         </DialogContent>
@@ -174,6 +180,7 @@ const CosmosModal = createComponentImplementation(ModalApi, (({ props, buildChil
 }) as any);
 
 const CosmosChoicePicker = createComponentImplementation(ChoicePickerApi, (({ props }: any) => {
+  const uid = React.useId();
   const selected: string[] = props.value ?? [];
   const options: { label: string; value: string }[] = props.options ?? [];
   const single = props.variant !== "multipleSelection";
@@ -184,8 +191,8 @@ const CosmosChoicePicker = createComponentImplementation(ChoicePickerApi, (({ pr
         <RadioGroup value={selected[0] ?? ""} onValueChange={(v) => props.setValue?.([v])} aria-label={props.label ?? "Choices"}>
           {options.map((o) => (
             <div key={o.value} className="flex items-center gap-2">
-              <RadioGroupItem value={o.value} id={`${o.value}-r`} />
-              <Label htmlFor={`${o.value}-r`}>{o.label}</Label>
+              <RadioGroupItem value={o.value} id={`${uid}-${o.value}-r`} />
+              <Label htmlFor={`${uid}-${o.value}-r`}>{o.label}</Label>
             </div>
           ))}
         </RadioGroup>
@@ -193,11 +200,11 @@ const CosmosChoicePicker = createComponentImplementation(ChoicePickerApi, (({ pr
         options.map((o) => (
           <div key={o.value} className="flex items-center gap-2">
             <Checkbox
-              id={`${o.value}-c`}
+              id={`${uid}-${o.value}-c`}
               checked={selected.includes(o.value)}
               onCheckedChange={(c) => props.setValue?.(c === true ? [...selected, o.value] : selected.filter((x) => x !== o.value))}
             />
-            <Label htmlFor={`${o.value}-c`}>{o.label}</Label>
+            <Label htmlFor={`${uid}-${o.value}-c`}>{o.label}</Label>
           </div>
         ))
       )}
@@ -466,7 +473,7 @@ Rules:
 - Use Heading for titles (set \`level\` semantically; never skip levels, start at 1 for the page title) and Text for body copy.
 - Every TextField and CheckBox needs a clear \`label\`. Buttons need a Text child (no icon-only buttons).
 - Use Table for tabular data (always give it a caption), Accordion for optional detail, Breadcrumb for location, Select for 5+ options and ChoicePicker for fewer.
-- Switch, Select, Textarea and Avatar need a visible label or name. Link href must be https:, mailto:, tel:, #anchor or a /path.
+- Switch, Select, Textarea and Avatar need a visible label or name. Modal needs a \`title\`. Link href must be https:, mailto:, tel:, #anchor or a /path.
 - Use Banner for messages (variant: info | success | warning | danger) and Stat for key numbers with an optional trend.
 - Prefer variants over styling: Button variant is primary | default | borderless; do not invent properties.
 - Put user-editable values in the data model with @path bindings, and send them back through Button action.event.context.

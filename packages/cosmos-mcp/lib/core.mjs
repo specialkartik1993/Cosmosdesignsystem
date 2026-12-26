@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { checkStructure, collectData, childIds } from "./structure.mjs";
 
 const dataDir = resolve(dirname(fileURLToPath(import.meta.url)), "../data");
 const load = (f) => JSON.parse(readFileSync(resolve(dataDir, f), "utf8"));
@@ -58,21 +59,22 @@ export function validateA2ui(messages) {
   for (const [id, c] of comps) {
     const def = catalog.components[c.component];
     if (!def) { push("error", "unknown_component", `"${c.component}" is not in the Cosmos catalog. Available: ${Object.keys(catalog.components).join(", ")}.`, id); continue; }
-    const props = def.properties ?? {};
-    for (const req of def.required ?? def.allOf?.flatMap((a) => a.required ?? []) ?? [])
+    // Properties and required keys live on the component itself or in any allOf branch
+    // (basic-catalog components add shared props such as `checks` through allOf).
+    const branches = [def, ...(def.allOf ?? [])];
+    const props = Object.assign({}, ...branches.map((b) => b.properties ?? {}));
+    const required = branches.flatMap((b) => b.required ?? []);
+    const inherited = branches.some((b) => b.$ref && /Checkable/.test(b.$ref)) ? ["checks"] : [];
+    for (const req of required)
       if (req !== "component" && !(req in c)) push("error", "invalid_props", `${c.component} "${id}": missing required property "${req}".`, id);
     for (const [k, v] of Object.entries(c)) {
-      if (["id", "component"].includes(k)) continue;
+      if (["id", "component", "weight", "accessibility", ...inherited].includes(k)) continue;
       const p = props[k];
       if (!p) { push("warning", "unknown_property", `${c.component} "${id}": "${k}" is not a known property.`, id); continue; }
       if (p.enum && typeof v === "string" && !p.enum.includes(v)) push("error", "invalid_props", `${c.component} "${id}": ${k} must be one of ${p.enum.join(" | ")}.`, id);
     }
-    const refs = [];
-    for (const k of ["child", "trigger", "content"]) if (typeof c[k] === "string") refs.push(c[k]);
-    if (Array.isArray(c.children)) refs.push(...c.children.filter((x) => typeof x === "string"));
-    if (Array.isArray(c.tabs)) refs.push(...c.tabs.map((t) => t?.child).filter(Boolean));
-    if (c.component === "EmptyState" && typeof c.action === "string") refs.push(c.action);
-    for (const r of refs) if (!comps.has(r)) push("error", "dangling_child", `"${id}" references "${r}", which is not defined.`, id);
+    for (const r of childIds(c)) if (!comps.has(r)) push("error", "dangling_child", `"${id}" references "${r}", which is not defined.`, id);
   }
+  issues.push(...checkStructure(comps, collectData(messages)));
   return { ok: !issues.some((i) => i.severity === "error"), issues };
 }

@@ -1,7 +1,7 @@
 {
   "protocolVersion": "1.0",
   "catalogId": "https://raw.githubusercontent.com/specialkartik1993/Cosmosdesignsystem/main/public/a2ui/cosmos-catalog.json",
-  "instructions": "Cosmos Design System catalog. Components render with accessible, themeable Cosmos components.\n\nRules:\n- Use Column and Row for layout and Card to group related content. Every UI needs exactly one component with id \"root\".\n- Use Heading for titles (set `level` semantically; never skip levels, start at 1 for the page title) and Text for body copy.\n- Every TextField and CheckBox needs a clear `label`. Buttons need a Text child (no icon-only buttons).\n- Use Table for tabular data (always give it a caption), Accordion for optional detail, Breadcrumb for location, Select for 5+ options and ChoicePicker for fewer.\n- Switch, Select, Textarea and Avatar need a visible label or name. Link href must be https:, mailto:, tel:, #anchor or a /path.\n- Use Banner for messages (variant: info | success | warning | danger) and Stat for key numbers with an optional trend.\n- Prefer variants over styling: Button variant is primary | default | borderless; do not invent properties.\n- Put user-editable values in the data model with @path bindings, and send them back through Button action.event.context.\n- Use formatString for text that mixes literals and data, e.g. formatString(\"Hello ${/user/name}\").\n",
+  "instructions": "Cosmos Design System catalog. Components render with accessible, themeable Cosmos components.\n\nRules:\n- Use Column and Row for layout and Card to group related content. Every UI needs exactly one component with id \"root\".\n- Use Heading for titles (set `level` semantically; never skip levels, start at 1 for the page title) and Text for body copy.\n- Every TextField and CheckBox needs a clear `label`. Buttons need a Text child (no icon-only buttons).\n- Use Table for tabular data (always give it a caption), Accordion for optional detail, Breadcrumb for location, Select for 5+ options and ChoicePicker for fewer.\n- Switch, Select, Textarea and Avatar need a visible label or name. Modal needs a `title`. Link href must be https:, mailto:, tel:, #anchor or a /path.\n- Use Banner for messages (variant: info | success | warning | danger) and Stat for key numbers with an optional trend.\n- Prefer variants over styling: Button variant is primary | default | borderless; do not invent properties.\n- Put user-editable values in the data model with @path bindings, and send them back through Button action.event.context.\n- Use formatString for text that mixes literals and data, e.g. formatString(\"Hello ${/user/name}\").\n",
   "components": {
     "Column": {
       "type": "object",
@@ -482,7 +482,23 @@
           "description": "The ID of the component to be displayed inside the modal."
         },
         "weight": {
-          "$ref": "#/$defs/Weight"
+          "type": "number",
+          "description": "The relative weight of this component within a Row or Column. This is similar to the CSS 'flex-grow' property. Note: this may ONLY be set when the component is a direct descendant of a Row or Column."
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "$ref": "common_types.json#/$defs/DataBinding"
+            },
+            {
+              "$ref": "common_types.json#/$defs/FunctionCall",
+              "description": "Invokes a named function, combining common function properties with the catalog function definition."
+            }
+          ],
+          "description": "Dialog title. Gives the dialog its accessible name; always set it."
         }
       },
       "required": [

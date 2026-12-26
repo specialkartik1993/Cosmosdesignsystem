@@ -37,8 +37,8 @@ Small label for status, counts or categories.
 - Import: `import { Badge } from "@cosmos-ds/react/badge"`
 - Exports: Badge
 - When to use: Non-interactive status chips. Use Tag for removable/selectable chips.
-- variant: default | secondary | destructive | outline | success | warning | info | soft (default: default)
-- size: sm | md | lg (default: md)
+- variant: default | secondary | destructive | outline | success | warning | info | soft | muted | success-solid | warning-solid | info-solid | outline-success | outline-warning | outline-info | outline-destructive | gradient (default: default)
+- size: sm | md | lg | xl (default: md)
 
 ## Button
 
@@ -47,8 +47,8 @@ Primary interactive control for actions.
 - Import: `import { Button } from "@cosmos-ds/react/button"`
 - Exports: Button
 - When to use: Any action a user triggers. Use IconButton for icon-only, ButtonGroup to fuse related actions.
-- variant: default | destructive | outline | secondary | ghost | link | success | warning | soft (default: default)
-- size: default | xs | sm | lg | xl | icon (default: default)
+- variant: default | destructive | outline | secondary | ghost | link | success | warning | soft | tonal | info | dark | gradient | glass | outline-primary | outline-destructive (default: default)
+- size: default | xs | sm | lg | xl | 2xl | icon | icon-xs | icon-sm | icon-lg | icon-xl (default: default)
 
 ```tsx
 <Button variant="default" size="lg" loading={saving}>Save</Button>
@@ -81,6 +81,8 @@ Single-line text field.
 - Import: `import { Input } from "@cosmos-ds/react/input"`
 - Exports: Input
 - When to use: Free text. Needs a Label or aria-label. PasswordInput/NumberInput for specialised cases.
+- variant: default | filled | ghost | underline (default: default)
+- size: sm | md | lg | xl (default: md)
 
 ```tsx
 <Label htmlFor="email">Email</Label>
@@ -245,7 +247,7 @@ Inline callout for important information.
 - Import: `import { Alert, AlertTitle, AlertDescription } from "@cosmos-ds/react/alert"`
 - Exports: Alert, AlertTitle, AlertDescription
 - When to use: Static message inside a page or form. For dismissible or page-level messages prefer Banner.
-- variant: default | destructive (default: default)
+- variant: default | destructive | success | warning | info | primary | muted | outline | accent (default: default)
 
 ## AlertDialog
 
