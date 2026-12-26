@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { CosmosLogoMark } from '../components/CosmosLogo';
 import registry from '../../../packages/cosmos-react/registry.json';
+import a2uiCatalog from '../a2ui/cosmos-catalog.json';
 import { CosmicAIIcon } from '../components/ui/CosmicAIIcon';
 import {
   Timeline,
@@ -226,7 +227,7 @@ function HeroParallaxInner() {
               <Sparkles className="w-3 h-3" /> v1.3
             </span>
             <span className="text-[13px] text-white/60 group-hover:text-white/80 transition-colors">
-              31 A2UI components, tested in CI
+              {Object.keys(a2uiCatalog.components).length} A2UI components, tested in CI
             </span>
             <ArrowRight className="w-3.5 h-3.5 text-white/40 group-hover:text-white/60 group-hover:translate-x-0.5 transition-all" />
           </NavLink>

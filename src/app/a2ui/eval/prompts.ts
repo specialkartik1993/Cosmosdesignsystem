@@ -166,6 +166,24 @@ export const EVAL_CASES: EvalCase[] = [
       { id: "l2", component: "Link", text: "Full changelog", href: "/changelog" },
     ],
   },
+  {
+    id: "account",
+    prompt: "An account overview card with a logo image, the user's avatar, a storage usage bar that is nearly full, a per-plan usage table and a red button to delete the account.",
+    components: [
+      { id: "root", component: "Card", variant: "elevated", child: "col" },
+      { id: "col", component: "Column", children: ["img", "h", "who", "bar", "tbl", "del"] },
+      { id: "img", component: "Image", url: "/og-image.png", description: "Cosmos Design System logo", variant: "smallFeature", fit: "contain" },
+      { id: "h", component: "Heading", text: "Account", level: 1, size: "h3" },
+      { id: "who", component: "Row", align: "center", children: ["av", "ic", "nm"] },
+      { id: "av", component: "Avatar", name: "Asha Rao", size: "lg", shape: "rounded" },
+      { id: "ic", component: "Icon", name: "mail" },
+      { id: "nm", component: "Text", text: "asha@example.com" },
+      { id: "bar", component: "Progress", value: 92, label: "Storage used", variant: "warning", size: "lg" },
+      { id: "tbl", component: "Table", caption: "Usage by plan", variant: "striped", density: "compact", columns: ["Plan", "Used"], rows: [["Free", "2 GB"], ["Team", "40 GB"]] },
+      { id: "del", component: "Button", child: "del_t", tone: "destructive", size: "sm", action: { event: { name: "delete_account" } } },
+      { id: "del_t", component: "Text", text: "Delete account" },
+    ],
+  },
 ];
 
 export const messagesFor = (c: EvalCase) => [

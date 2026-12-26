@@ -49,3 +49,38 @@ describe("A2UI accessibility fixes", () => {
     expect(await screen.findByRole("dialog", { name: "Delete project" })).toBeInTheDocument();
   });
 });
+
+describe("Image, Icon and variant props", () => {
+  it("Image renders with alt text and drops unsafe URLs", () => {
+    const { container, rerender } = render(<Surface messages={wrap([{ id: "root", component: "Image", url: "https://example.com/a.png", description: "A chart of sales" }])} />);
+    expect(screen.getByRole("img", { name: "A chart of sales" })).toHaveAttribute("src", "https://example.com/a.png");
+    rerender(<Surface key="x" messages={wrap([{ id: "root", component: "Image", url: "javascript:alert(1)", description: "bad" }])} />);
+    expect(container.querySelector("img")).toBeNull();
+  });
+
+  it("Icon is decorative and falls back safely", () => {
+    const { container } = render(<Surface messages={wrap([{ id: "root", component: "Icon", name: "mail" }])} />);
+    const svg = container.querySelector("svg")!;
+    expect(svg).toHaveAttribute("aria-hidden", "true");
+  });
+
+  it("Button tone and size reach the component", () => {
+    render(<Surface messages={wrap([
+      { id: "root", component: "Button", child: "t", tone: "destructive", size: "lg", action: { event: { name: "x" } } },
+      { id: "t", component: "Text", text: "Delete" },
+    ])} />);
+    expect(screen.getByRole("button", { name: "Delete" })).toHaveClass("bg-destructive", "h-10");
+  });
+
+  it("Progress, Badge and Table variants are applied", () => {
+    const { container } = render(<Surface messages={wrap([
+      { id: "root", component: "Column", children: ["p", "b", "t"] },
+      { id: "p", component: "Progress", value: 50, label: "Done", variant: "success" },
+      { id: "b", component: "Badge", text: "Pro", variant: "gradient", size: "xl" },
+      { id: "t", component: "Table", caption: "c", columns: ["a"], rows: [["1"]], variant: "striped", density: "compact" },
+    ])} />);
+    expect(container.querySelector('[data-slot="progress-indicator"]')).toHaveClass("bg-emerald-600");
+    expect(screen.getByText("Pro")).toHaveClass("from-primary");
+    expect(screen.getByRole("table", { name: "c" })).toHaveClass("text-xs");
+  });
+});

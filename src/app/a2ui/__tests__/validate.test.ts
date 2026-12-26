@@ -104,3 +104,16 @@ describe("structural checks (shared with the MCP validator)", () => {
     expect(validateMcp(m).issues).toEqual([]);
   });
 });
+
+describe("Image requires alt text and new props validate", () => {
+  it("rejects an Image with no description in both validators", () => {
+    const m = wrap([{ id: "root", component: "Image", url: "https://example.com/a.png" }]);
+    expect(validate2(m).ok).toBe(false);
+    expect(validateMcp(m).ok).toBe(false);
+  });
+  it("rejects unknown enum values for the new props in both validators", () => {
+    const m = wrap([{ id: "root", component: "Progress", value: 1, label: "p", variant: "rainbow" }]);
+    expect(validate2(m).ok).toBe(false);
+    expect(validateMcp(m).ok).toBe(false);
+  });
+});

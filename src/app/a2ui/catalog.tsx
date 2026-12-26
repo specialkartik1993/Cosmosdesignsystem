@@ -3,9 +3,10 @@ import { z } from "zod";
 import { Catalog } from "@a2ui/web_core";
 import {
   basicCatalog, BASIC_FUNCTIONS, CardApi, ColumnApi, RowApi, TextApi, ButtonApi,
-  TextFieldApi, DividerApi, CheckBoxApi, TabsApi, ModalApi, ChoicePickerApi, SliderApi, ListApi,
+  TextFieldApi, DividerApi, CheckBoxApi, TabsApi, ModalApi, ChoicePickerApi, SliderApi, ListApi, ImageApi, IconApi,
 } from "@a2ui/web_core/catalogs/basic/v1";
 import { CommonSchemas } from "@a2ui/web_core/v1_0";
+import * as Lucide from "lucide-react";
 import { createComponentImplementation, type ReactComponentImplementation } from "@a2ui/react";
 import {
   Badge, Banner, Button, Card, CardContent, Checkbox, Dialog, DialogContent, DialogDescription, DialogTitle,
@@ -45,8 +46,14 @@ const flex = (dir: "row" | "col") =>
 const CosmosColumn = createComponentImplementation(ColumnApi, flex("col") as any);
 const CosmosRow = createComponentImplementation(RowApi, flex("row") as any);
 
-const CosmosCard = createComponentImplementation(CardApi, (({ props, buildChild }: any) => (
-  <Card><CardContent className="pt-6">{props.child ? buildChild(props.child) : null}</CardContent></Card>
+const CardWithVariantApi = {
+  name: CardApi.name,
+  schema: (CardApi.schema as any).extend({
+    variant: z.enum(["default", "outline", "elevated", "filled", "ghost", "glass", "gradient"]).optional().describe("Surface style. Default is a bordered card."),
+  }),
+};
+const CosmosCard = createComponentImplementation(CardWithVariantApi as any, (({ props, buildChild }: any) => (
+  <Card variant={props.variant}><CardContent className="pt-6">{props.child ? buildChild(props.child) : null}</CardContent></Card>
 )) as any);
 
 const CosmosText = createComponentImplementation(TextApi, (({ props }: any) => (
@@ -57,9 +64,17 @@ const CosmosDivider = createComponentImplementation(DividerApi, (({ props }: any
   <Separator orientation={props.axis === "vertical" ? "vertical" : "horizontal"} />
 )) as any);
 
-const CosmosButton = createComponentImplementation(ButtonApi, (({ props, buildChild }: any) => (
+const ButtonWithToneApi = {
+  name: ButtonApi.name,
+  schema: (ButtonApi.schema as any).extend({
+    tone: z.enum(["destructive", "success", "warning", "info", "dark", "gradient"]).optional().describe("Overrides `variant` with a semantic colour. Use destructive for irreversible actions."),
+    size: z.enum(["sm", "default", "lg", "xl"]).optional(),
+  }),
+};
+const CosmosButton = createComponentImplementation(ButtonWithToneApi as any, (({ props, buildChild }: any) => (
   <Button
-    variant={props.variant === "primary" ? "default" : props.variant === "borderless" ? "ghost" : "outline"}
+    size={props.size}
+    variant={props.tone ?? (props.variant === "primary" ? "default" : props.variant === "borderless" ? "ghost" : "outline")}
     onClick={props.action}
     disabled={props.isValid === false}
     // A Text child must take the button's colour and size, not its own body style.
@@ -145,11 +160,17 @@ const CosmosList = createComponentImplementation(ListApi, (({ props, buildChild 
   </ul>
 )) as any);
 
-const CosmosTabs = createComponentImplementation(TabsApi, (({ props, buildChild }: any) => {
+const TabsWithVariantApi = {
+  name: TabsApi.name,
+  schema: (TabsApi.schema as any).extend({
+    variant: z.enum(["default", "line", "pills", "outline", "solid"]).optional().describe("Tab list style."),
+  }),
+};
+const CosmosTabs = createComponentImplementation(TabsWithVariantApi as any, (({ props, buildChild }: any) => {
   const tabs: { title: string; child: string }[] = props.tabs ?? [];
   return (
     <Tabs defaultValue="0">
-      <TabsList>
+      <TabsList variant={props.variant}>
         {tabs.map((t, i) => <TabsTrigger key={i} value={String(i)}>{t.title}</TabsTrigger>)}
       </TabsList>
       {tabs.map((t, i) => <TabsContent key={i} value={String(i)}>{buildChild(t.child)}</TabsContent>)}
@@ -231,11 +252,12 @@ const BadgeApi = {
   name: "Badge",
   schema: z.object({
     text: CommonSchemas.DynamicString,
-    variant: z.enum(["default", "secondary", "outline", "success", "warning", "info", "destructive"]).default("default"),
+    variant: z.enum(["default", "secondary", "outline", "success", "warning", "info", "destructive", "muted", "success-solid", "warning-solid", "info-solid", "outline-success", "outline-warning", "outline-info", "outline-destructive", "gradient"]).default("default"),
+    size: z.enum(["sm", "md", "lg", "xl"]).optional(),
   }),
 };
 const CosmosBadge = createComponentImplementation(BadgeApi as any, (({ props }: any) => (
-  <Badge variant={props.variant}>{props.text}</Badge>
+  <Badge variant={props.variant} size={props.size}>{props.text}</Badge>
 )) as any);
 
 const ProgressApi = {
@@ -243,10 +265,12 @@ const ProgressApi = {
   schema: z.object({
     value: CommonSchemas.DynamicNumber,
     label: CommonSchemas.DynamicString.describe("Accessible name describing what is progressing (required for screen readers)."),
+    variant: z.enum(["default", "success", "warning", "destructive", "info", "gradient"]).optional().describe("Colour. Use success when complete, warning or destructive when at risk."),
+    size: z.enum(["xs", "sm", "md", "lg", "xl"]).optional(),
   }),
 };
 const CosmosProgress = createComponentImplementation(ProgressApi as any, (({ props }: any) => (
-  <Progress value={props.value ?? 0} aria-label={props.label} />
+  <Progress value={props.value ?? 0} aria-label={props.label} variant={props.variant} size={props.size} />
 )) as any);
 
 const SpinnerApi = {
@@ -348,12 +372,14 @@ const AvatarApi = {
   schema: z.object({
     name: CommonSchemas.DynamicString.describe("Person's name. Used for the fallback initials and the accessible name."),
     src: CommonSchemas.DynamicString.optional().describe("Image URL (https:, or a data:image URL)."),
+    size: z.enum(["xs", "sm", "md", "lg", "xl", "2xl"]).optional(),
+    shape: z.enum(["circle", "rounded", "square"]).optional(),
   }),
 };
 const initials = (n: string) => n.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]!.toUpperCase()).join("");
 const CosmosAvatar = createComponentImplementation(AvatarApi as any, (({ props }: any) => (
-  <Avatar aria-label={props.name} role="img">
-    {props.src ? <AvatarImage src={props.src} alt="" /> : null}
+  <Avatar aria-label={props.name} role="img" size={props.size} shape={props.shape}>
+    {safeImageSrc(props.src) ? <AvatarImage src={safeImageSrc(props.src)} alt="" /> : null}
     <AvatarFallback aria-hidden="true">{initials(String(props.name ?? ""))}</AvatarFallback>
   </Avatar>
 )) as any);
@@ -368,6 +394,10 @@ const TagApi = {
 const CosmosTag = createComponentImplementation(TagApi as any, (({ props }: any) => (
   <Tag label={props.text} color={props.color} />
 )) as any);
+
+/** Only https:, same-origin paths and raster data URLs may be loaded as images; anything else is dropped. */
+const safeImageSrc = (u: unknown) =>
+  typeof u === "string" && /^(https:\/\/|\/(?!\/)|data:image\/(png|jpe?g|gif|webp);base64,)/i.test(u) ? u : undefined;
 
 const safeHref = (h: unknown) => (typeof h === "string" && /^(https?:|mailto:|tel:|#|\/)/i.test(h) ? h : undefined);
 const LinkApi = {
@@ -443,10 +473,12 @@ const TableApi = {
     caption: CommonSchemas.DynamicString.describe("Accessible description of the table. Required."),
     columns: z.array(z.string()).min(1),
     rows: z.array(z.array(z.string())).describe("Each row has one string per column."),
+    variant: z.enum(["default", "striped", "bordered", "grid", "ghost"]).optional(),
+    density: z.enum(["compact", "comfortable", "spacious"]).optional(),
   }),
 };
 const CosmosTable = createComponentImplementation(TableApi as any, (({ props }: any) => (
-  <Table aria-label={props.caption}>
+  <Table aria-label={props.caption} variant={props.variant} density={props.density}>
     <TableHeader>
       <TableRow>{(props.columns ?? []).map((c: string, i: number) => <TableHead key={i} scope="col">{c}</TableHead>)}</TableRow>
     </TableHeader>
@@ -458,12 +490,48 @@ const CosmosTable = createComponentImplementation(TableApi as any, (({ props }: 
   </Table>
 )) as any);
 
+// ---- Media components (basic catalog) ----------------------------------------------
+const imageFit: Record<string, string> = { contain: "object-contain", cover: "object-cover", fill: "object-fill", none: "object-none", scaleDown: "object-scale-down" };
+const imageSize: Record<string, string> = {
+  icon: "size-6", avatar: "size-10 rounded-full", smallFeature: "h-24 w-24 rounded-md", mediumFeature: "h-40 w-full max-w-sm rounded-lg",
+  largeFeature: "h-64 w-full rounded-xl", header: "h-48 w-full rounded-xl",
+};
+const ImageWithAltApi = {
+  name: ImageApi.name,
+  schema: (ImageApi.schema as any).extend({
+    description: CommonSchemas.DynamicString.describe("Alt text describing the image. Required; use an empty string only for purely decorative images."),
+  }),
+};
+const CosmosImage = createComponentImplementation(ImageWithAltApi as any, (({ props }: any) => {
+  const src = safeImageSrc(props.url);
+  if (!src) return null;
+  return <img src={src} alt={props.description ?? ""} loading="lazy" className={["max-w-full", imageSize[props.variant ?? "mediumFeature"], imageFit[props.fit ?? "cover"]].join(" ")} />;
+}) as any);
+
+/** A2UI basic icon names mapped to Lucide icons. Decorative: always pair an icon with a Text label. */
+const ICONS: Record<string, keyof typeof Lucide> = {
+  accountCircle: "CircleUser", add: "Plus", arrowBack: "ArrowLeft", arrowForward: "ArrowRight", attachFile: "Paperclip",
+  calendarToday: "CalendarDays", call: "Phone", camera: "Camera", check: "Check", close: "X", delete: "Trash2", download: "Download",
+  edit: "Pencil", event: "CalendarCheck", error: "CircleAlert", fastForward: "FastForward", favorite: "Heart", favoriteOff: "HeartOff",
+  folder: "Folder", help: "CircleHelp", home: "House", info: "Info", locationOn: "MapPin", lock: "Lock", lockOpen: "LockOpen",
+  mail: "Mail", menu: "Menu", moreVert: "EllipsisVertical", moreHoriz: "Ellipsis", notificationsOff: "BellOff", notifications: "Bell",
+  pause: "Pause", payment: "CreditCard", person: "User", phone: "Phone", photo: "Image", play: "Play", print: "Printer",
+  refresh: "RefreshCw", rewind: "Rewind", search: "Search", send: "Send", settings: "Settings", share: "Share2", shoppingCart: "ShoppingCart",
+  skipNext: "SkipForward", skipPrevious: "SkipBack", star: "Star", starHalf: "StarHalf", starOff: "StarOff", stop: "Square",
+  upload: "Upload", visibility: "Eye", visibilityOff: "EyeOff", volumeDown: "Volume1", volumeMute: "VolumeX", volumeOff: "VolumeOff",
+  volumeUp: "Volume2", warning: "TriangleAlert",
+};
+const CosmosIcon = createComponentImplementation(IconApi as any, (({ props }: any) => {
+  const Cmp = (Lucide as any)[ICONS[props.name as string] ?? "Circle"];
+  return <Cmp aria-hidden="true" className="size-5 shrink-0" />;
+}) as any);
+
 export const cosmosComponents: ReactComponentImplementation[] = [
   CosmosColumn, CosmosRow, CosmosCard, CosmosText, CosmosDivider, CosmosButton, CosmosTextField,
   CosmosCheckBox, CosmosHeading, CosmosBanner, CosmosStat, CosmosList, CosmosTabs, CosmosModal,
   CosmosChoicePicker, CosmosSlider, CosmosBadge, CosmosProgress, CosmosSpinner, CosmosStepper, CosmosEmptyState,
   CosmosSwitch, CosmosTextarea, CosmosSelect, CosmosAvatar, CosmosTag, CosmosLink, CosmosSkeleton,
-  CosmosBreadcrumb, CosmosAccordion, CosmosTable,
+  CosmosBreadcrumb, CosmosAccordion, CosmosTable, CosmosImage, CosmosIcon,
 ];
 
 export const COSMOS_CATALOG_INSTRUCTIONS = `Cosmos Design System catalog. Components render with accessible, themeable Cosmos components.
@@ -473,9 +541,11 @@ Rules:
 - Use Heading for titles (set \`level\` semantically; never skip levels, start at 1 for the page title) and Text for body copy.
 - Every TextField and CheckBox needs a clear \`label\`. Buttons need a Text child (no icon-only buttons).
 - Use Table for tabular data (always give it a caption), Accordion for optional detail, Breadcrumb for location, Select for 5+ options and ChoicePicker for fewer.
+- Image needs a \`description\` (alt text). Icon is decorative: always pair it with a Text label, and never use it as the only content of a Button.
+- Use \`tone\` on Button (destructive for irreversible actions, success, warning, info) and \`variant\` on Card, Tabs, Badge, Progress and Table for emphasis instead of inventing properties.
 - Switch, Select, Textarea and Avatar need a visible label or name. Modal needs a \`title\`. Link href must be https:, mailto:, tel:, #anchor or a /path.
 - Use Banner for messages (variant: info | success | warning | danger) and Stat for key numbers with an optional trend.
-- Prefer variants over styling: Button variant is primary | default | borderless; do not invent properties.
+- Prefer variants over styling: Button variant is primary | default | borderless (plus \`tone\`); do not invent properties.
 - Put user-editable values in the data model with @path bindings, and send them back through Button action.event.context.
 - Use formatString for text that mixes literals and data, e.g. formatString("Hello \${/user/name}").
 `;
