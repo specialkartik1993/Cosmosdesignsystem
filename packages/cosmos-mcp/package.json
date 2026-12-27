@@ -1,6 +1,6 @@
 {
   "name": "@cosmos-ds/mcp",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "MCP server that lets AI agents discover Cosmos Design System components, read the A2UI catalog and validate generated UI.",
   "type": "module",
   "license": "MIT",

@@ -3,7 +3,7 @@ import { NavLink } from 'react-router';
 import {
   ChevronRight, Sparkles, Bug, Zap, Plus, ArrowRight,
   CheckCircle2, Package, GitBranch, Tag, Clock, Wrench,
-  Palette, Accessibility, Play, Code2, Shield, Eye
+  Palette, Accessibility, Play, Code2, Shield, Eye, Layers, AlertTriangle
 } from 'lucide-react';
 
 interface ChangelogEntry {
@@ -16,6 +16,21 @@ interface ChangelogEntry {
 }
 
 const changelog: ChangelogEntry[] = [
+  {
+    version: '1.4.0',
+    date: 'December 2026',
+    title: 'More variants, 2027 themes and a shared A2UI validator',
+    description: 'One type-level change: Input size now takes sm, md, lg or xl instead of the native number. Everything else is additive.',
+    type: 'minor',
+    highlights: [
+      { icon: Layers, text: 'New variants and sizes on Button, Badge, Input, Progress, Switch, Checkbox, Avatar, Alert, Card, Tabs, Table, PricingCard, PageHeader and FeatureGrid', type: 'feature' },
+      { icon: Palette, text: 'Nine 2027 colour themes (every primary passes WCAG AA), seven new font pairings and ten new icon categories in the docs', type: 'feature' },
+      { icon: Code2, text: 'A2UI catalog grows to 33 components: Image, Icon, plus Modal title and new tone and variant props', type: 'feature' },
+      { icon: Shield, text: 'One shared A2UI validator in the docs app and @cosmos-ds/mcp: orphans, cycles, table rows, ranges, empty labels and unbound data are now caught', type: 'improvement' },
+      { icon: Wrench, text: 'A2UI ChoicePicker option ids are unique per picker, so labels no longer toggle another group', type: 'fix' },
+      { icon: AlertTriangle, text: 'Input and PasswordInput size is now sm | md | lg | xl; move any numeric size to a width class', type: 'breaking' },
+    ],
+  },
   {
     version: '1.3.0',
     date: 'December 2026',

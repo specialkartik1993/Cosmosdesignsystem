@@ -125,7 +125,8 @@ const adoptionTimeline = [
   { version: 'v1.0', date: 'Docs site', title: 'Docs and Figma kit', desc: 'Component docs, light and dark themes, Figma integration guides', status: 'released' },
   { version: 'v1.1', date: 'npm', title: 'First npm release', desc: '@cosmos-ds/react with a deep import per component and React 18 and 19 support', status: 'released' },
   { version: 'v1.2', date: 'AI-ready', title: 'AI-ready and 21 new components', desc: 'Registry, llms.txt, MCP server, A2UI catalog and playground, new variants', status: 'released' },
-  { version: 'v1.3', date: 'Current', title: 'Type fixes and a wider A2UI catalog', desc: '31 A2UI components, an evaluation set run in CI, size budgets and bundled fonts', status: 'released' },
+  { version: 'v1.3', date: 'Released', title: 'Type fixes and a wider A2UI catalog', desc: '31 A2UI components, an evaluation set run in CI, size budgets and bundled fonts', status: 'released' },
+  { version: 'v1.4', date: 'Current', title: 'More variants, 2027 themes and a safer A2UI validator', desc: 'New variants and sizes across atoms, molecules and organisms, nine 2027 palettes, seven font pairings, Image and Icon in the A2UI catalog', status: 'released' },
   { version: 'Next', date: 'Docs', title: 'Docs for every new component', desc: 'Dedicated pages and more A2UI coverage', status: 'planned' },
 ];
 
@@ -224,7 +225,7 @@ function HeroParallaxInner() {
             className="group inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/[0.06] border border-white/10 shadow-sm hover:border-white/20 hover:bg-white/[0.1] transition-all duration-300 backdrop-blur-sm mb-8"
           >
             <span className="flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[11px]" style={{ fontWeight: 600 }}>
-              <Sparkles className="w-3 h-3" /> v1.3
+              <Sparkles className="w-3 h-3" /> v1.4
             </span>
             <span className="text-[13px] text-white/60 group-hover:text-white/80 transition-colors">
               {Object.keys(a2uiCatalog.components).length} A2UI components, tested in CI

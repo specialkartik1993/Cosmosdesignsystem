@@ -2,9 +2,13 @@
 
 All notable changes to `@cosmos-ds/react` are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
-## Unreleased
+## 1.4.0
 
 More variants and sizes across atoms, molecules and organisms. All additions are optional props with unchanged defaults; no breaking changes.
+
+### Changed
+
+- `Input` and `PasswordInput` `size` now takes `sm | md | lg | xl` instead of the native numeric HTML `size`. Code that passed a number (for example `size={20}`) must move that to a `width` class or `style`. This is the only type-level change.
 
 ### Added
 
