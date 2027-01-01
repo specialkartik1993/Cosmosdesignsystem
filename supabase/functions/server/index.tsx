@@ -30,7 +30,7 @@ app.use(
 /*  KNOWN PATHS — canonical list of all tracked routes               */
 /* ================================================================ */
 const ALL_PATHS = [
-  "/", "/installation", "/changelog",
+  "/", "/installation", "/brand", "/changelog",
   "/foundations/colors", "/foundations/typography", "/foundations/spacing",
   "/foundations/shadows", "/foundations/icons",
   "/tokens", "/theming", "/figma", "/figma/plugin-guide", "/api", "/ai-agents", "/ai/a2ui",

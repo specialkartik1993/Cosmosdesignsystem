@@ -1,6 +1,6 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="public/brand/cosmos-logo-dark.svg">
-  <img alt="Cosmos" src="public/brand/cosmos-logo-light.svg" height="48">
+  <source media="(prefers-color-scheme: dark)" srcset="public/logos/cosmos-logo-dark.svg">
+  <img alt="Cosmos" src="public/logos/cosmos-logo-light.svg" height="48">
 </picture>
 
 # Cosmos Design System

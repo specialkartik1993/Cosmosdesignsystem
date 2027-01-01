@@ -27,6 +27,7 @@ const navSections = [
       { label: 'Overview', path: '/' },
       { label: 'Installation', path: '/installation' },
       { label: 'AI & Agents', path: '/ai-agents' },
+      { label: 'Brand', path: '/brand' },
       { label: 'Changelog', path: '/changelog', badge: 'v1.5' },
       { label: 'Added in 1.2', path: '/components/new' },
     ]

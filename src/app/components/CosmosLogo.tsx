@@ -5,9 +5,9 @@ import { cn } from './ui/utils';
 /*
  * "Open world": a C that turns from pixels (left) into a smooth curve (right), around a planet.
  * Small square parts build a complete world. Drawn on a 12 x 12 pixel grid, so multiples of
- * 12px render with crisp steps. The same paths are used by the files in public/brand.
+ * 12px render with crisp steps. The same paths are used by the files in public/logos.
  */
-const MARK = {
+export const COSMOS_MARK = {
   box: 24,
   ring: 'M18.93 8 22.39 6A12 12 0 0 0 12 0H8V2H4V4H2V8H0V16H2V20H4V22H8V24H12A12 12 0 0 0 22.39 18L18.93 16A8 8 0 0 1 12 20H8V18H6V16H4V8H6V6H8V4H12A8 8 0 0 1 18.93 8Z',
   planet: 4,
@@ -32,7 +32,7 @@ export const CosmosLogoMark = React.forwardRef<SVGSVGElement, CosmosLogoMarkProp
   ({ className = '', size = 24, animated = false }, ref) => {
     const id = useId();
     const reduceMotion = useReducedMotion();
-    const { box, ring, planet } = size <= 20 ? MARK_SMALL : MARK;
+    const { box, ring, planet } = size <= 20 ? MARK_SMALL : COSMOS_MARK;
     const c = box / 2;
     const build = animated && !reduceMotion;
     const r = (c + planet * 2) / 2;

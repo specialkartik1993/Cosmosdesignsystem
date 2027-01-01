@@ -42,6 +42,7 @@ import { Animations } from './pages/examples/Animations';
 import { Playground } from './pages/examples/Playground';
 import { AIPlayground } from './pages/examples/AIPlayground';
 import { AccessibilityPage } from './pages/Accessibility';
+import { Brand } from './pages/Brand';
 import { Changelog } from './pages/Changelog';
 import { Theming } from './pages/Theming';
 import { FigmaIntegration } from './pages/FigmaIntegration';
@@ -79,6 +80,7 @@ export const router = createBrowserRouter([
       { path: 'installation', Component: Installation },
       { path: 'ai-agents', Component: AIAgents },
       { path: 'components/new', Component: NewComponentsPage },
+      { path: 'brand', Component: Brand },
       { path: 'changelog', Component: Changelog },
       // Foundations
       { path: 'foundations/colors', Component: Colors },
