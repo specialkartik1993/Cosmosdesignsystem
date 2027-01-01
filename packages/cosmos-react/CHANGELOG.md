@@ -2,7 +2,7 @@
 
 All notable changes to `@cosmos-ds/react` are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
-## Unreleased
+## 1.5.0
 
 Sixteen new components for agent interfaces, forms and data, and themes you can use outside the docs site.
 

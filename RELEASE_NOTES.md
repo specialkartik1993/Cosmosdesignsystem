@@ -2,6 +2,65 @@
 
 Drafts for the GitHub release bodies. The full history is in `packages/cosmos-react/CHANGELOG.md`.
 
+## @cosmos-ds/react 1.5.0 (tag `v1.5.0`)
+
+Sixteen components you could not import before, for agent interfaces, forms and data, plus colour themes you can use outside the docs site.
+
+### Heads up
+
+- `RichTextEditorProps` no longer has `enableMentions` and `enableTags`. They never did anything. If you typed against them, remove them.
+- `RichTextEditorContent` now passes sanitized HTML to `onChange`, and an empty string when nothing is left. It no longer uses the `prose` classes.
+- In the `useDataTable*` hooks, empty cells sort last, and `null` or `undefined` no longer match a search for those words.
+
+### New components
+
+**Cosmic AI**
+- **ToolCall:** status, arguments, result and timing
+- **Reasoning:** opens while streaming, then collapses
+- **ApprovalCard:** approve or deny an agent's action, with risk, details and a diff
+- **Citation, CitationList:** only http and https links are rendered
+- **PromptSuggestions, AttachmentChip**
+
+**Forms**
+- **Field:** label, hint and error without a form library
+- **DatePicker, TimePicker, MultiSelect, ColorPicker:** each takes a `name` and works in a plain HTML form
+
+**Data and content.** Earlier versions exported only the parts and hooks of these four.
+- **DataTable:** search, sorting, pagination and a column menu. Selection, filters, pinning, resizing, inline editing, row details, heatmap and totals are opt-in.
+- **DateRangePicker:** calendar and shortcuts, one or two months, optional times and limits
+- **FileUpload:** type, size and count checks that also apply to dropped files, and uploads through your own `onUpload` with progress, retry and cancel
+- **RichTextEditor:** formatting, links, Markdown-style typing shortcuts, preview and full screen
+
+**Theming**
+- **ThemeProvider** and `useCosmosTheme`: ten built-in colour themes or your own tokens, with optional dark-mode handling and storage. Text on primary and accent meets WCAG AA in both modes.
+
+### Fixed
+
+- The cursor no longer jumps to the start while typing in a controlled `RichTextEditorContent`.
+- `formatDate(date, "iso")` and `formatShortDate("YYYY-MM-DD")` no longer shift by a day in some time zones, and `daysDifference` is right across clock changes.
+- The `FileUpload` parts work with a keyboard, and show remove and retry on touch screens.
+- `DataTableInlineEditor` no longer saves after Escape, or twice after Enter.
+- Buttons inside these parts no longer submit a surrounding form.
+- `outline-destructive` on Badge and Button meets WCAG AA in dark mode.
+
+### Install
+
+```bash
+npm install @cosmos-ds/react@1.5.0
+```
+
+Requires React 18 or 19 and Tailwind CSS 4.
+
+Full changelog: [`packages/cosmos-react/CHANGELOG.md`](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/packages/cosmos-react/CHANGELOG.md)
+
+## @cosmos-ds/mcp 0.2.1 (tag `mcp-v0.2.1`)
+
+- The bundled registry now describes `@cosmos-ds/react` 1.5.0: 99 components, with descriptions and examples for the new ones. The tools are unchanged.
+
+```bash
+npx @cosmos-ds/mcp@0.2.1
+```
+
 ## @cosmos-ds/react 1.4.0 (tag `v1.4.0`)
 
 More variants and sizes across atoms, molecules and organisms. Every addition is an optional prop with an unchanged default, with one type-level change noted below.

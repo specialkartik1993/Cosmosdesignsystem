@@ -1,6 +1,6 @@
 # @cosmos-ds/react
 
-> Cosmos Design System: 99 accessible, themeable React components (atoms, molecules, organisms, enterprise, interactions, AI) built on Radix UI and Tailwind CSS v4. Version 1.4.0.
+> Cosmos Design System: 99 accessible, themeable React components (atoms, molecules, organisms, enterprise, interactions, AI) built on Radix UI and Tailwind CSS v4. Version 1.5.0.
 
 Install: `npm install @cosmos-ds/react`. Import from the barrel (`import { Button } from "@cosmos-ds/react"`) or deep paths (`@cosmos-ds/react/button`).
 

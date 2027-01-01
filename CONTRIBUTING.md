@@ -88,7 +88,7 @@ pnpm lib:build
 │   ├── app/
 │   │   ├── components/
 │   │   │   └── ui/            # All UI components live here
-│   │   │       ├── index.ts   # Barrel export (87 components)
+│   │   │       ├── index.ts   # Barrel export (99 components)
 │   │   │       ├── button.tsx
 │   │   │       ├── badge.tsx
 │   │   │       ├── __tests__/ # Component tests

@@ -17,6 +17,22 @@ interface ChangelogEntry {
 
 const changelog: ChangelogEntry[] = [
   {
+    version: '1.5.0',
+    date: 'January 2027',
+    title: 'Agent, form and data components, and themes in the package',
+    description: 'Sixteen components you could not import before. One type-level change: two RichTextEditor props that never did anything are gone.',
+    type: 'minor',
+    highlights: [
+      { icon: Sparkles, text: 'Cosmic AI: ToolCall, Reasoning, ApprovalCard, Citation, PromptSuggestions and AttachmentChip', type: 'feature' },
+      { icon: Plus, text: 'Forms: Field, DatePicker, TimePicker, MultiSelect and ColorPicker', type: 'feature' },
+      { icon: Layers, text: 'DataTable, DateRangePicker, FileUpload and RichTextEditor are now complete components, not only parts and hooks', type: 'feature' },
+      { icon: Palette, text: 'ThemeProvider and useCosmosTheme: ten colour themes or your own tokens', type: 'feature' },
+      { icon: Wrench, text: 'RichTextEditorContent keeps the cursor in place while typing, and date helpers no longer shift by a day in some time zones', type: 'fix' },
+      { icon: Accessibility, text: 'The upload parts work with a keyboard, and outline-destructive meets WCAG AA in dark mode', type: 'fix' },
+      { icon: AlertTriangle, text: 'RichTextEditorProps no longer has enableMentions and enableTags; remove them if you typed against it', type: 'breaking' },
+    ],
+  },
+  {
     version: '1.4.0',
     date: 'December 2026',
     title: 'More variants, 2027 themes and a shared A2UI validator',
