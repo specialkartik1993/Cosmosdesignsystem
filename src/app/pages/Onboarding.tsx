@@ -256,7 +256,7 @@ function Screen1({ onNext }: { onNext: () => void }) {
           className="mb-10"
         >
           <div className="relative">
-            <CosmosLogoTile size={80} animated delay={0.6} className="shadow-2xl shadow-primary/30" />
+            <CosmosLogoTile size={80} animated delay={0.35} className="shadow-2xl shadow-primary/30" />
             <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 blur-2xl opacity-30 -z-10" />
           </div>
         </motion.div>

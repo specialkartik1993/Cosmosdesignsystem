@@ -121,7 +121,7 @@ export function CosmosLoader({ progress = 0 }: { progress?: number }) {
             className="relative z-10"
           >
             <div className="w-16 h-16 rounded-2xl bg-[#5558e3] flex items-center justify-center shadow-2xl shadow-indigo-500/40">
-              <CosmosLogoMark size={36} className="text-white" animated />
+              <CosmosLogoMark size={36} className="text-white" animated duration={1.7} delay={0.2} />
             </div>
             {/* Glow behind logo */}
             <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 blur-xl opacity-40 -z-10" />
