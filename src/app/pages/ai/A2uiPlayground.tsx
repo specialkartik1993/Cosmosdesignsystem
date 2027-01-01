@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Button } from '../../components/ui/button';
 import { Badge } from '../../components/ui/badge';
 import { Banner } from '../../components/ui/banner';
@@ -23,6 +23,9 @@ export function A2uiPlayground() {
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState('');
   const abort = useRef<AbortController | null>(null);
+  // Bumped to cancel any replay in progress (a new replay, Render, a preset, generating, or leaving the page).
+  const replayId = useRef(0);
+  useEffect(() => () => { replayId.current++; abort.current?.abort(); }, []);
 
   const parsed = useMemo(() => {
     const p = createStreamParser();
@@ -31,21 +34,24 @@ export function A2uiPlayground() {
   }, [text]);
   const validation = useMemo(() => validateA2uiMessages(parsed.messages), [parsed]);
 
-  const render = useCallback((messages: unknown[]) => reset(messages), [reset]);
+  const render = useCallback((messages: unknown[]) => { replayId.current++; reset(messages); }, [reset]);
 
   const replayAsStream = async () => {
+    const id = ++replayId.current;
     reset();
     const p = createStreamParser();
     const chunks = text.match(/[\s\S]{1,40}/g) ?? [];
     for (const c of chunks) {
       await new Promise((r) => setTimeout(r, 25));
+      if (replayId.current !== id) return; // cancelled by a newer replay, Render, a preset or unmount
       const { messages } = p.push(c);
       if (messages.length) feed(messages);
     }
-    feed(p.flush().messages);
+    if (replayId.current === id) feed(p.flush().messages);
   };
 
   const generate = async () => {
+    replayId.current++;
     setBusy(true); setStatus('Generating…'); reset();
     abort.current = new AbortController();
     try {
@@ -68,7 +74,7 @@ export function A2uiPlayground() {
       }
       setStatus('Done');
     } catch (e) {
-      setStatus(e instanceof Error ? e.message : String(e));
+      setStatus(e instanceof DOMException && e.name === 'AbortError' ? 'Stopped' : e instanceof Error ? e.message : String(e));
     } finally { setBusy(false); }
   };
 
@@ -85,6 +91,7 @@ export function A2uiPlayground() {
           <div className="flex flex-wrap items-center gap-2">
             {Object.keys(PRESETS).map((n) => (
               <Button key={n} size="sm" variant={n === presetName ? 'default' : 'outline'}
+                aria-pressed={n === presetName}
                 onClick={() => { setPresetName(n); setText(toJsonl(PRESETS[n])); render(PRESETS[n]); }}>{n}</Button>
             ))}
           </div>

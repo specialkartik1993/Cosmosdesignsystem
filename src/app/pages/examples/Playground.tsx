@@ -1,4 +1,5 @@
 import { useState, useMemo, useEffect } from 'react';
+import { copyText, encodeShareData, decodeShareData } from '../../lib/share';
 import { motion, AnimatePresence } from 'motion/react';
 import { Button } from '../../components/ui/button';
 import { Switch } from '../../components/ui/switch';
@@ -461,17 +462,17 @@ export function Playground() {
     const compName = params.get('c');
     if (propsParam && compName && initial[compName]) {
       try {
-        const decoded = JSON.parse(atob(propsParam));
-        if (typeof decoded === 'object') {
-          initial[compName] = { ...initial[compName], ...decoded };
+        const decoded = decodeShareData(propsParam);
+        if (decoded && typeof decoded === 'object' && !Array.isArray(decoded)) {
+          initial[compName] = { ...initial[compName], ...(decoded as Record<string, unknown>) };
         }
       } catch { /* ignore bad data */ }
     }
     return initial;
   });
-  const [codeCopied, setCodeCopied] = useState(false);
+  const [codeCopied, setCodeCopied] = useState<'idle' | 'ok' | 'failed'>('idle');
   const [showCode, setShowCode] = useState(true);
-  const [shareCopied, setShareCopied] = useState(false);
+  const [shareCopied, setShareCopied] = useState<'idle' | 'ok' | 'failed'>('idle');
 
   const comp = components[selectedComponent];
   const currentProps = propValues[comp.name] || {};
@@ -491,21 +492,19 @@ export function Playground() {
 
   const code = useMemo(() => comp.generateCode(currentProps), [comp, currentProps]);
 
-  const handleCopyCode = () => {
-    navigator.clipboard.writeText(code);
-    setCodeCopied(true);
-    setTimeout(() => setCodeCopied(false), 1500);
+  const handleCopyCode = async () => {
+    setCodeCopied((await copyText(code)) ? 'ok' : 'failed');
+    setTimeout(() => setCodeCopied('idle'), 1500);
   };
 
-  const handleShare = () => {
-    const encoded = btoa(JSON.stringify(currentProps));
+  const handleShare = async () => {
     const url = new URL(window.location.href);
     url.searchParams.set('c', comp.name);
-    url.searchParams.set('p', encoded);
-    navigator.clipboard.writeText(url.toString());
+    url.searchParams.set('p', encodeShareData(currentProps));
+    // The address bar always carries the state, so sharing still works if the clipboard is blocked.
     window.history.replaceState({}, '', url.toString());
-    setShareCopied(true);
-    setTimeout(() => setShareCopied(false), 2000);
+    setShareCopied((await copyText(url.toString())) ? 'ok' : 'failed');
+    setTimeout(() => setShareCopied('idle'), 2000);
   };
 
   return (
@@ -653,19 +652,22 @@ export function Playground() {
                   </motion.div>
                 </button>
                 <div className="flex items-center gap-1">
+                  <span role="status" className="sr-only">
+                    {shareCopied === 'ok' ? 'Link copied' : shareCopied === 'failed' ? 'Could not copy. The link is in the address bar.' : codeCopied === 'ok' ? 'Code copied' : codeCopied === 'failed' ? 'Could not copy the code' : ''}
+                  </span>
                   <button
                     onClick={handleShare}
                     className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[12px] text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-all cursor-pointer"
                   >
-                    {shareCopied ? <Check className="w-3 h-3 text-emerald-500" /> : <Share2 className="w-3 h-3" />}
-                    {shareCopied ? 'Copied URL!' : 'Share'}
+                    {shareCopied === 'ok' ? <Check className="w-3 h-3 text-emerald-500" /> : <Share2 className="w-3 h-3" />}
+                    {shareCopied === 'ok' ? 'Copied URL!' : shareCopied === 'failed' ? 'Copy failed' : 'Share'}
                   </button>
                   <button
                     onClick={handleCopyCode}
                     className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[12px] text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-all cursor-pointer"
                   >
-                    {codeCopied ? <Check className="w-3 h-3 text-emerald-500" /> : <Copy className="w-3 h-3" />}
-                    {codeCopied ? 'Copied!' : 'Copy'}
+                    {codeCopied === 'ok' ? <Check className="w-3 h-3 text-emerald-500" /> : <Copy className="w-3 h-3" />}
+                    {codeCopied === 'ok' ? 'Copied!' : codeCopied === 'failed' ? 'Copy failed' : 'Copy'}
                   </button>
                 </div>
               </div>

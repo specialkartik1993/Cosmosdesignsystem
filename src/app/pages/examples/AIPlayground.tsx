@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { copyText } from '../../lib/share';
 import { motion, AnimatePresence } from 'motion/react';
 import { Button } from '../../components/ui/button';
 import { Badge } from '../../components/ui/badge';
@@ -192,7 +193,7 @@ export function AIPlayground() {
   const [activePreset, setActivePreset] = useState<string | null>(null);
   const [confidence, setConfidence] = useState(0);
   const [showConfig, setShowConfig] = useState(true);
-  const [copied, setCopied] = useState(false);
+  const [copied, setCopied] = useState<"idle" | "ok" | "failed">("idle");
   const [feedback, setFeedback] = useState<Record<string, 'up' | 'down'>>({});
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
@@ -537,9 +538,10 @@ export function AIPlayground() {
                           </span>
                           {!isUser && !isCurrentStreaming && (
                             <div className="flex items-center gap-0.5">
-                              <button onClick={() => { navigator.clipboard.writeText(msg.content); setCopied(true); setTimeout(() => setCopied(false), 1500); }}
+                              <button onClick={async () => { setCopied((await copyText(msg.content)) ? "ok" : "failed"); setTimeout(() => setCopied("idle"), 1500); }}
+                                aria-label={copied === "ok" ? "Copied" : copied === "failed" ? "Copy failed" : "Copy response"}
                                 className="p-1 rounded-md hover:bg-accent/50 transition-colors cursor-pointer">
-                                {copied ? <Check className="w-3 h-3 text-emerald-500" /> : <Copy className="w-3 h-3 text-muted-foreground" />}
+                                {copied === "ok" ? <Check className="w-3 h-3 text-emerald-500" /> : copied === "failed" ? <X className="w-3 h-3 text-destructive" /> : <Copy className="w-3 h-3 text-muted-foreground" />}
                               </button>
                               <button onClick={() => setFeedback(f => ({ ...f, [msg.id]: 'up' }))}
                                 className={`p-1 rounded-md hover:bg-accent/50 transition-colors cursor-pointer ${feedback[msg.id] === 'up' ? 'text-emerald-500' : ''}`} aria-label="Thumbs up">
