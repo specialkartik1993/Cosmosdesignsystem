@@ -5,7 +5,22 @@
 
 # Cosmos Design System
 
-An open-source React design system with 99 accessible, themeable components, light and dark themes, motion primitives, enterprise components (data grid, file upload, rich text editor, date range picker) and AI-native building blocks (chat, prompt, response, copilot, widgets). Built with React, Tailwind CSS v4 and Radix UI.
+**From particles to galaxies.**
+
+A few particles and a few forces make everything in the universe. Cosmos builds products the same way: small parts, shared laws, endless worlds.
+
+It is an open-source React design system with 99 accessible components and one set of design tokens, for the people and the AI agents who build with them.
+
+| In the universe | In Cosmos |
+| --- | --- |
+| **Forces** hold everything together | Design tokens: color, type, spacing and motion |
+| **Particles** are the smallest parts | Atoms: buttons, inputs, badges |
+| **Stars** form when particles gather | Molecules: cards, dialogs, tabs |
+| **Galaxies** are stars moving as one | Organisms: tables, navigation, charts |
+
+You also get light and dark themes, motion primitives, enterprise components (data grid, file upload, rich text editor, date range picker) and AI building blocks (chat, prompt, response, copilot, agent patterns). Built with React, Tailwind CSS v4 and Radix UI.
+
+Every galaxy started small. Build your world:
 
 - **Use it in your project:** install [`@cosmos-ds/react`](packages/cosmos-react/README.md).
 - **Browse the docs site:** this repository is also the documentation and showcase app.
