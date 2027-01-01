@@ -4,7 +4,7 @@ import { Textarea } from '../../components/ui/textarea';
 import { Label } from '../../components/ui/label';
 import { Button } from '../../components/ui/button';
 import { ComponentPage, Showcase } from './ComponentPage';
-import { CosmosLogoMark } from '../../components/CosmosLogo';
+import { CosmosLogoMark, CosmosLogoTile } from '../../components/CosmosLogo';
 import {
   Search, Mail, Lock, Eye, EyeOff, Globe,
   Check, X, Copy, AtSign, Phone, Calendar, CreditCard,
@@ -404,9 +404,7 @@ export function InputPage() {
               {/* Mini preview cards */}
               <div className="rounded-xl border border-border/60 bg-card/80 backdrop-blur-sm p-4 space-y-3 shadow-sm">
                 <div className="flex items-center gap-2 mb-1">
-                  <div className="w-5 h-5 rounded-md bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center">
-                    <CosmosLogoMark size={12} className="text-white" />
-                  </div>
+                  <CosmosLogoTile size={20} />
                   <span className="text-[11px] text-muted-foreground" style={{ fontWeight: 500 }}>Live Preview</span>
                 </div>
                 <div className="space-y-1.5">
@@ -1248,13 +1246,9 @@ export function InputPage() {
                 className="absolute top-0 right-0 w-[200px] h-[200px] bg-white/10 rounded-full blur-[60px]"
               />
               <div className="relative px-6 py-8 text-center text-white">
-                <motion.div
-                  animate={{ rotate: [0, 360] }}
-                  transition={{ duration: 60, repeat: Infinity, ease: 'linear' }}
-                  className="w-12 h-12 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center mx-auto mb-4 shadow-lg"
-                >
-                  <CosmosLogoMark size={28} className="text-white" />
-                </motion.div>
+                <div className="w-12 h-12 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center mx-auto mb-4 shadow-lg">
+                  <CosmosLogoMark size={28} animated className="text-white" />
+                </div>
                 <h3 className="text-[20px] tracking-tight text-white" style={{ fontWeight: 700 }}>Join the Cosmos Mission</h3>
                 <p className="text-[13px] text-white/70 mt-1">Register to start building with the design system</p>
               </div>

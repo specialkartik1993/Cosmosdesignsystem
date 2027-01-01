@@ -1,6 +1,6 @@
 import React, { useState, useId, useMemo } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { CosmosLogoMark } from '../components/CosmosLogo';
+import { CosmosLogoTile } from '../components/CosmosLogo';
 import { CosmicAIIcon } from '../components/ui/CosmicAIIcon';
 import {
   ArrowRight, Circle, Shapes, Blocks, Sparkles, Palette, Shield,
@@ -256,13 +256,7 @@ function Screen1({ onNext }: { onNext: () => void }) {
           className="mb-10"
         >
           <div className="relative">
-            <motion.div
-              animate={{ rotate: 360 }}
-              transition={{ duration: 60, repeat: Infinity, ease: 'linear' }}
-              className="w-20 h-20 rounded-2xl bg-gradient-to-br from-indigo-500 via-[#6366f1] to-purple-600 flex items-center justify-center shadow-2xl shadow-indigo-500/30"
-            >
-              <CosmosLogoMark size={44} className="text-white" />
-            </motion.div>
+            <CosmosLogoTile size={80} animated className="shadow-2xl shadow-primary/30" />
             <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 blur-2xl opacity-30 -z-10" />
           </div>
         </motion.div>

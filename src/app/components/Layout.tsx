@@ -10,7 +10,7 @@ import {
   ShieldCheck, Wand2, Github, ArrowUpRight
 } from 'lucide-react';
 import { CosmicAIIcon } from './ui/CosmicAIIcon';
-import { CosmosLogoMark, CosmosWordmark } from './CosmosLogo';
+import { CosmosLogoMark, CosmosLogoTile, CosmosWordmark } from './CosmosLogo';
 import { usePageAnalytics } from '../lib/usePageAnalytics';
 import { useDesignTheme } from '../context/DesignThemeContext';
 
@@ -426,9 +426,7 @@ export function Layout() {
                   className="hidden lg:flex items-center gap-2 ml-1"
                 >
                   <NavLink to="/" className="flex items-center gap-2 group">
-                    <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-indigo-500 via-primary to-purple-600 flex items-center justify-center shadow-sm shadow-primary/20">
-                      <CosmosLogoMark size={16} className="text-white" />
-                    </div>
+                    <CosmosLogoTile size={28} className="shadow-sm shadow-primary/20" />
                     <span className="text-[14px] tracking-tight group-hover:text-primary transition-colors" style={{ fontWeight: 700 }}>Cosmos</span>
                   </NavLink>
                 </motion.div>
@@ -437,9 +435,7 @@ export function Layout() {
             {/* Mobile: always show logo mark */}
             <div className="flex lg:hidden items-center gap-2 ml-1">
               <NavLink to="/" className="flex items-center gap-2">
-                <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-indigo-500 via-primary to-purple-600 flex items-center justify-center shadow-sm shadow-primary/20">
-                  <CosmosLogoMark size={16} className="text-white" />
-                </div>
+                <CosmosLogoTile size={28} className="shadow-sm shadow-primary/20" />
                 <span className="text-[14px] tracking-tight" style={{ fontWeight: 700 }}>Cosmos</span>
               </NavLink>
             </div>

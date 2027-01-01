@@ -13,7 +13,7 @@ import {
   LayoutGrid, Unplug, RotateCcw, ArrowUpRight, Info,
   FolderOpen, FileText, Hash, Braces, Rocket, BadgeCheck, Trophy, BookOpen
 } from 'lucide-react';
-import { CosmosLogoMark } from '../components/CosmosLogo';
+import { CosmosLogoMark, CosmosLogoTile } from '../components/CosmosLogo';
 
 /* ================================================================== */
 /*  UTILITIES                                                          */
@@ -275,9 +275,7 @@ function PluginHero() {
                 transition={{ type: 'spring', stiffness: 120, damping: 15, delay: 0.1 }}
                 className="relative"
               >
-                <div className="w-[72px] h-[72px] rounded-2xl bg-gradient-to-br from-indigo-500 via-primary to-purple-600 flex items-center justify-center shadow-2xl shadow-primary/20">
-                  <CosmosLogoMark size={40} className="text-white" />
-                </div>
+                <CosmosLogoTile size={72} className="shadow-2xl shadow-primary/20" />
                 <motion.div
                   animate={{ scale: [1, 1.3, 1], opacity: [0.3, 0, 0.3] }}
                   transition={{ duration: 3, repeat: Infinity }}
@@ -422,9 +420,7 @@ function PluginUIPreview() {
       {/* Figma plugin chrome */}
       <div className="flex items-center justify-between px-4 py-2.5 border-b border-border bg-muted/30">
         <div className="flex items-center gap-2.5">
-          <div className="w-5 h-5 rounded-md bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center">
-            <CosmosLogoMark size={12} className="text-white" />
-          </div>
+          <CosmosLogoTile size={20} />
           <span className="text-[12px]" style={{ fontWeight: 600 }}>Cosmos Design System</span>
           <span className="px-1.5 py-0.5 rounded text-[9px] bg-primary/10 text-primary" style={{ fontWeight: 600 }}>v2.4.1</span>
         </div>
@@ -722,9 +718,7 @@ function CommunityListingPreview() {
       <div className="p-6 md:p-8">
         {/* Header */}
         <div className="flex flex-col sm:flex-row gap-6 mb-8">
-          <div className="w-24 h-24 rounded-2xl bg-gradient-to-br from-indigo-500 via-primary to-purple-600 flex items-center justify-center shadow-xl shadow-primary/20 flex-shrink-0">
-            <CosmosLogoMark size={52} className="text-white" />
-          </div>
+          <CosmosLogoTile size={96} className="shadow-xl shadow-primary/20" />
           <div className="flex-1">
             <div className="flex items-center gap-2 mb-1">
               <h3 className="text-[20px]" style={{ fontWeight: 700 }}>Cosmos Design System</h3>
@@ -1294,9 +1288,7 @@ function PluginScaffolding() {
         {/* Top bar */}
         <div className="flex items-center justify-between px-5 py-3 border-b border-border bg-muted/20">
           <div className="flex items-center gap-2.5">
-            <div className="w-5 h-5 rounded-md bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center">
-              <CosmosLogoMark size={11} className="text-white" />
-            </div>
+            <CosmosLogoTile size={20} />
             <span className="text-[12px]" style={{ fontWeight: 600 }}>cosmos-figma-plugin</span>
             <span className="px-1.5 py-0.5 rounded text-[9px] bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 font-mono" style={{ fontWeight: 600 }}>
               6 files

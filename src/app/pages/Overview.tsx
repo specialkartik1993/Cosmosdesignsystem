@@ -15,7 +15,7 @@ import {
   Play, Download, BookOpen, Cpu, ChevronDown,
   ArrowUpRight, Workflow, Wand2, Github
 } from 'lucide-react';
-import { CosmosLogoMark } from '../components/CosmosLogo';
+import { CosmosLogoMark, CosmosLogoTile } from '../components/CosmosLogo';
 import registry from '../../../packages/cosmos-react/registry.json';
 import a2uiCatalog from '../a2ui/cosmos-catalog.json';
 import { CosmicAIIcon } from '../components/ui/CosmicAIIcon';
@@ -243,13 +243,7 @@ function HeroParallaxInner() {
           className="mb-8"
         >
           <div className="relative">
-            <motion.div
-              animate={{ rotate: [0, 360] }}
-              transition={{ duration: 60, repeat: Infinity, ease: 'linear' }}
-              className="w-20 h-20 md:w-24 md:h-24 rounded-3xl bg-gradient-to-br from-indigo-500 via-primary to-purple-600 flex items-center justify-center shadow-2xl shadow-primary/30"
-            >
-              <CosmosLogoMark size={52} className="text-white" />
-            </motion.div>
+            <CosmosLogoTile size={80} animated className="shadow-2xl shadow-primary/30" />
             {/* Glow rings */}
             <motion.div
               animate={{ scale: [1, 1.4, 1], opacity: [0.3, 0, 0.3] }}
@@ -874,13 +868,9 @@ function BottomCTAInner() {
           transition={{ type: 'spring', stiffness: 100, damping: 15 }}
           className="relative w-16 h-16 mx-auto mb-8"
         >
-          <motion.div
-            animate={{ rotate: [0, 360] }}
-            transition={{ duration: 60, repeat: Infinity, ease: 'linear' }}
-            className="w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-500/10 via-primary/10 to-purple-600/10 border border-primary/20 flex items-center justify-center"
-          >
-            <CosmosLogoMark size={36} className="text-primary" />
-          </motion.div>
+          <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-500/10 via-primary/10 to-purple-600/10 border border-primary/20 flex items-center justify-center">
+            <CosmosLogoMark size={36} animated className="text-primary" />
+          </div>
           <motion.div
             animate={{ scale: [1, 1.5, 1], opacity: [0.2, 0, 0.2] }}
             transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}

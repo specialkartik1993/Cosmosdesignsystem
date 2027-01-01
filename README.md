@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="public/brand/cosmos-logo-dark.svg">
+  <img alt="Cosmos" src="public/brand/cosmos-logo-light.svg" height="48">
+</picture>
+
 # Cosmos Design System
 
 An open-source React design system with 99 accessible, themeable components, light and dark themes, motion primitives, enterprise components (data grid, file upload, rich text editor, date range picker) and AI-native building blocks (chat, prompt, response, copilot, widgets). Built with React, Tailwind CSS v4 and Radix UI.

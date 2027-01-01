@@ -4,7 +4,7 @@ import { CosmosLogoMark } from './CosmosLogo';
 
 /**
  * Full-screen branded loading experience.
- * Animated nebula background, spinning logo mark, orbital rings,
+ * Animated nebula background, logo mark that builds itself, orbital rings,
  * particle field, and a pulsing progress bar — all in Cosmos brand palette.
  */
 
@@ -120,7 +120,7 @@ export function CosmosLoader({ progress = 0 }: { progress?: number }) {
             transition={{ delay: 0.2, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
             className="relative z-10"
           >
-            <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-500 via-[#6366f1] to-purple-600 flex items-center justify-center shadow-2xl shadow-indigo-500/40">
+            <div className="w-16 h-16 rounded-2xl bg-[#5558e3] flex items-center justify-center shadow-2xl shadow-indigo-500/40">
               <CosmosLogoMark size={36} className="text-white" animated />
             </div>
             {/* Glow behind logo */}

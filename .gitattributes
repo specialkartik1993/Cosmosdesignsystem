@@ -149,3 +149,5 @@
 # Exceptions: stored as plain git objects so hosts that do not fetch LFS still serve them
 # ---------------------------------------------------------------------------
 public/og-image.png  -filter -diff -merge -text
+public/favicon-32.png -filter -diff -merge -text
+public/apple-touch-icon.png -filter -diff -merge -text

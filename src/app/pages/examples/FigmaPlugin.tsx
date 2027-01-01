@@ -12,7 +12,7 @@ import {
   Component, Hash, AlertTriangle, Clock, Puzzle, ExternalLink,
   Figma
 } from 'lucide-react';
-import { CosmosLogoMark } from '../../components/CosmosLogo';
+import { CosmosLogoMark, CosmosLogoTile } from '../../components/CosmosLogo';
 
 /* ================================================================== */
 /*  TYPES & DATA                                                        */
@@ -1138,9 +1138,7 @@ export function FigmaPlugin() {
           {/* Window chrome */}
           <div className="flex items-center justify-between px-4 py-2.5 border-b border-border bg-muted/30">
             <div className="flex items-center gap-2.5">
-              <div className="w-6 h-6 rounded-md bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center">
-                <CosmosLogoMark size={14} className="text-white" />
-              </div>
+              <CosmosLogoTile size={24} />
               <span className="text-[12px]" style={{ fontWeight: 600 }}>Cosmos Design System</span>
               <span className="px-1.5 py-0.5 rounded text-[9px] bg-primary/10 text-primary" style={{ fontWeight: 600 }}>v2.4.1</span>
             </div>
