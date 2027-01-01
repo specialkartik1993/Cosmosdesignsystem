@@ -22,7 +22,6 @@ const searchItems: SearchItem[] = [
   // Getting Started
   { title: 'Overview', path: '/', category: 'Getting Started', icon: BookOpen },
   { title: 'Installation', path: '/installation', category: 'Getting Started', icon: FileText },
-  { title: 'Brand: story, logo, colours and voice', path: '/brand', category: 'Getting Started', icon: Sparkles },
   // New pages
   { title: 'Changelog', path: '/changelog', category: 'Getting Started', icon: Tag, comingSoon: true },
   { title: 'Theming Guide', path: '/theming', category: 'Design Tokens', icon: Settings },

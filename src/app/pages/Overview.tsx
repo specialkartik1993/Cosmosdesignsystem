@@ -16,6 +16,7 @@ import {
   ArrowUpRight, Workflow, Wand2, Github
 } from 'lucide-react';
 import { CosmosLogoMark, CosmosLogoTile } from '../components/CosmosLogo';
+import { CosmosStory } from '../components/CosmosStory';
 import registry from '../../../packages/cosmos-react/registry.json';
 import a2uiCatalog from '../a2ui/cosmos-catalog.json';
 import { CosmicAIIcon } from '../components/ui/CosmicAIIcon';
@@ -116,9 +117,9 @@ const enterpriseFeatures = [
 ];
 
 const atomicLevels = [
-  { icon: Circle, title: 'Atoms', count: countIn('Atoms'), desc: 'Foundational building blocks', color: 'text-blue-500', bg: 'bg-blue-500/10', border: 'border-blue-500/20', items: namesIn('Atoms'), path: '/components/button' },
-  { icon: Shapes, title: 'Molecules', count: countIn('Molecules'), desc: 'Composed component groups', color: 'text-purple-500', bg: 'bg-purple-500/10', border: 'border-purple-500/20', items: namesIn('Molecules'), path: '/components/card' },
-  { icon: Blocks, title: 'Organisms', count: countIn('Organisms'), desc: 'Complex page-level patterns', color: 'text-amber-500', bg: 'bg-amber-500/10', border: 'border-amber-500/20', items: namesIn('Organisms'), path: '/components/table' },
+  { icon: Circle, title: 'Atoms', count: countIn('Atoms'), desc: 'The particles. Small, simple parts that everything else is made from', color: 'text-blue-500', bg: 'bg-blue-500/10', border: 'border-blue-500/20', items: namesIn('Atoms'), path: '/components/button' },
+  { icon: Shapes, title: 'Molecules', count: countIn('Molecules'), desc: 'The stars. Atoms gathered into something that shines on its own', color: 'text-purple-500', bg: 'bg-purple-500/10', border: 'border-purple-500/20', items: namesIn('Molecules'), path: '/components/card' },
+  { icon: Blocks, title: 'Organisms', count: countIn('Organisms'), desc: 'The galaxies. Molecules moving together as one', color: 'text-amber-500', bg: 'bg-amber-500/10', border: 'border-amber-500/20', items: namesIn('Organisms'), path: '/components/table' },
 ];
 
 const adoptionTimeline = [
@@ -237,8 +238,8 @@ function HeroParallaxInner() {
 
         {/* Logo + Title */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.5, rotate: -180 }}
-          animate={{ opacity: 1, scale: 1, rotate: 0 }}
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={{ opacity: 1, scale: 1 }}
           transition={{ type: 'spring', stiffness: 100, damping: 20, delay: 0.2 }}
           className="mb-8"
         >
@@ -267,8 +268,8 @@ function HeroParallaxInner() {
         >
           <span className="bg-gradient-to-r from-white via-indigo-200 to-purple-200 bg-clip-text text-transparent">Cosmos</span>{' '}
           <br />
-          <span className="text-[clamp(1.25rem,3.5vw,2.5rem)] text-white/50" style={{ fontWeight: 500, lineHeight: 1.4 }}>
-            Design System for products at scale
+          <span className="text-[clamp(1.25rem,3.5vw,2.5rem)] text-white/80" style={{ fontWeight: 500, lineHeight: 1.4 }}>
+            From particles to galaxies
           </span>
         </motion.h1>
 
@@ -284,10 +285,11 @@ function HeroParallaxInner() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.6 }}
-          className="text-[clamp(0.95rem,2vw,1.15rem)] text-white/40 max-w-2xl mx-auto mb-12 leading-relaxed"
+          className="text-[clamp(0.95rem,2vw,1.15rem)] text-white/70 max-w-2xl mx-auto mb-12 leading-relaxed"
         >
-          {componentCount} accessible React components with light and dark themes, motion
-          primitives and a machine-readable catalog for AI tools.
+          A few particles and a few forces make everything in the universe. Cosmos is an open-source
+          React design system built the same way: {componentCount} accessible components, one set of
+          tokens, for people and AI agents.
         </motion.p>
 
         {/* CTA Buttons */}
@@ -886,8 +888,8 @@ function BottomCTAInner() {
           className="text-[clamp(1.5rem,4vw,2.5rem)] tracking-tight mb-4"
           style={{ fontWeight: 700 }}
         >
-          Ready to build with{' '}
-          <span className="bg-gradient-to-r from-indigo-500 via-primary to-purple-500 bg-clip-text text-transparent">Cosmos</span>?
+          Build your{' '}
+          <span className="bg-gradient-to-r from-indigo-500 via-primary to-purple-500 bg-clip-text text-transparent">world</span>
         </motion.h2>
 
         <motion.p
@@ -897,7 +899,7 @@ function BottomCTAInner() {
           transition={{ delay: 0.2 }}
           className="text-muted-foreground text-[16px] max-w-xl mx-auto mb-10 leading-relaxed"
         >
-          Start shipping beautiful, accessible interfaces in minutes. Free and open source.
+          Every galaxy started small. Yours can too. Free and open source.
         </motion.p>
 
         <motion.div
@@ -1029,7 +1031,7 @@ export function Overview() {
         <QuickAccess />
       </section>
 
-      <EnterpriseSection />
+      <CosmosStory />
 
       <section className="max-w-5xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
         <SectionHeader
@@ -1037,10 +1039,12 @@ export function Overview() {
           badgeIcon={Layers}
           title="Built on atomic"
           highlight="design"
-          description="Components are grouped from simple atoms to complex organisms so they compose predictably."
+          description="Design tokens are the forces that hold it together. Every level is made from smaller parts."
         />
         <AtomicReveal />
       </section>
+
+      <EnterpriseSection />
 
       <section className="max-w-5xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
         <SectionHeader
