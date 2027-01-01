@@ -89,6 +89,9 @@ const searchItems: SearchItem[] = [
   { title: 'Cosmic Response', path: '/ai/response', category: 'Cosmic AI', icon: CosmicAIIcon },
   { title: 'Cosmic Copilot', path: '/ai/copilot', category: 'Cosmic AI', icon: CosmicAIIcon },
   { title: 'Cosmic Widgets', path: '/ai/widgets', category: 'Cosmic AI', icon: CosmicAIIcon },
+  { title: 'Agent Patterns: ToolCall, Reasoning, ApprovalCard, Citation', path: '/ai/agent', category: 'Cosmic AI', icon: CosmicAIIcon },
+  { title: 'Form Inputs: DatePicker, TimePicker, MultiSelect, ColorPicker', path: '/components/form-inputs', category: 'Molecules', icon: ShieldCheck },
+  { title: 'ThemeProvider', path: '/components/theme-provider', category: 'Design Tokens', icon: Settings },
   // Examples
   { title: 'Dashboard', path: '/examples/dashboard', category: 'Examples', icon: Zap },
   { title: 'Animations', path: '/examples/animations', category: 'Examples', icon: Zap },

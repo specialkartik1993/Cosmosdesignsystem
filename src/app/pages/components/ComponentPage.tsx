@@ -1,4 +1,5 @@
 import { CosmicAIIcon } from '../../components/ui/CosmicAIIcon';
+import registry from '../../../../packages/cosmos-react/registry.json';
 import { FeedbackWidget } from '../../components/FeedbackWidget';
 import { ReactNode, useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
@@ -114,10 +115,12 @@ interface ComponentPageProps {
   description: string;
   children: ReactNode;
   badge?: string;
+  /** Names shown in the import chip. Defaults to the title. */
+  imports?: string[];
   aiMeta?: Partial<AIMetadata>;
 }
 
-export function ComponentPage({ title, description, children, badge, aiMeta }: ComponentPageProps) {
+export function ComponentPage({ title, description, children, badge, imports, aiMeta }: ComponentPageProps) {
   const location = useLocation();
   const pathSegments = location.pathname.split('/').filter(Boolean);
   const [showAI, setShowAI] = useState(false);
@@ -130,11 +133,11 @@ export function ComponentPage({ title, description, children, badge, aiMeta }: C
 
   // Determine atomic category
   const atomsComponents = ['button', 'input', 'badge', 'avatar', 'toggle', 'checkbox', 'tooltip', 'skeleton', 'separator', 'slider', 'progress', 'tag'];
-  const moleculesComponents = ['card', 'alert', 'tabs', 'dropdown', 'select', 'dialog', 'popover', 'breadcrumb', 'pagination', 'accordion', 'error-states', 'timeline', 'status', 'search-bar', 'notification', 'drawer'];
+  const moleculesComponents = ['card', 'alert', 'tabs', 'dropdown', 'select', 'dialog', 'popover', 'breadcrumb', 'pagination', 'accordion', 'error-states', 'timeline', 'status', 'search-bar', 'notification', 'drawer', 'form-inputs', 'theme-provider'];
   const organismsComponents = ['table', 'navigation', 'form', 'charts', 'calendar'];
   const enterpriseComponents = ['data-grid', 'file-upload', 'rich-text-editor', 'date-range-picker'];
   const interactionComponents = ['interactive-cards', 'scroll-triggered', 'parallax', 'reveal-effects'];
-  const aiComponents = ['chat', 'prompt', 'response', 'copilot', 'widgets'];
+  const aiComponents = ['chat', 'prompt', 'response', 'copilot', 'widgets', 'agent'];
 
   const componentSlug = pathSegments[pathSegments.length - 1] || '';
   let atomicLevel = '';
@@ -186,7 +189,7 @@ export function ComponentPage({ title, description, children, badge, aiMeta }: C
             </div>
             <p className="text-muted-foreground text-[14px] sm:text-[15px] max-w-2xl leading-relaxed">{description}</p>
           </div>
-          <ImportSnippet componentName={title} />
+          <ImportSnippet componentName={title} imports={imports} />
         </div>
 
         {/* AI Compatibility Panel */}
@@ -284,12 +287,15 @@ export function ComponentPage({ title, description, children, badge, aiMeta }: C
 /* ------------------------------------------------------------------ */
 /*  Import snippet button                                              */
 /* ------------------------------------------------------------------ */
-function ImportSnippet({ componentName }: { componentName: string }) {
+/** Every name the package exports, so the chip never offers an import that does not exist. */
+const packageExports = new Set<string>(registry.components.flatMap((c) => c.exports));
+
+function ImportSnippet({ componentName, imports }: { componentName: string; imports?: string[] }) {
   const [copied, setCopied] = useState(false);
   // "Toggle & Switch" -> `Toggle, Switch`; titles that are not component names render no chip.
-  const names = componentName.split(/\s*[&,]\s*/).map((t) => t.replace(/[^A-Za-z0-9]/g, '')).filter(Boolean);
+  const names = imports ?? componentName.split(/\s*[&,]\s*/).map((t) => t.replace(/[^A-Za-z0-9]/g, '')).filter(Boolean);
   const importText = `import { ${names.join(', ')} } from '@cosmos-ds/react'`;
-  if (!names.length || names.some((n) => !/^[A-Z][A-Za-z0-9]*$/.test(n)) || names.some((n) => /\d/.test(n))) return null;
+  if (!names.length || names.some((n) => !packageExports.has(n))) return null;
 
   const handleCopy = () => {
     navigator.clipboard.writeText(importText);

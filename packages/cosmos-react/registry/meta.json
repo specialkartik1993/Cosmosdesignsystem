@@ -368,5 +368,65 @@
     "description": "Semantic key-value list.",
     "whenToUse": "Profile details, order summaries, metadata.",
     "example": "<DescriptionList items={[{term:\"Plan\",details:\"Pro\"}]} />"
+  },
+  "field": {
+    "description": "Label, hint and error around one control, with ids and ARIA wired up.",
+    "whenToUse": "Any form control without a form library. With react-hook-form, use Form and FormField instead.",
+    "example": "<Field label=\"Email\" hint=\"We never share it\" error={error} required>\n  <Input type=\"email\" />\n</Field>"
+  },
+  "date-picker": {
+    "description": "A single date chosen from a calendar popover, with min, max, blocked days and locale-aware display.",
+    "whenToUse": "Picking one date. For a start and end date use CalendarMonth with useDateRangePicker.",
+    "example": "<Field label=\"Due date\">\n  <DatePicker value={date} onValueChange={setDate} min={new Date()} />\n</Field>"
+  },
+  "time-picker": {
+    "description": "A typed time of day with hour and minute parts, 12 or 24 hour display and a 24-hour HH:mm value.",
+    "whenToUse": "Picking a time. Pair it with DatePicker for a date and time.",
+    "example": "<Field label=\"Start time\">\n  <TimePicker hourCycle={12} minuteStep={15} defaultValue=\"09:30\" onValueChange={setTime} />\n</Field>"
+  },
+  "multi-select": {
+    "description": "Searchable multiple choice with removable chips, an optional limit and free-form tags.",
+    "whenToUse": "Choosing several options from a list, or entering tags with creatable. For one value use Combobox.",
+    "example": "<MultiSelect aria-label=\"Topics\" creatable max={5} options={[{ value: \"ai\", label: \"AI\" }, { value: \"forms\", label: \"Forms\" }]} onValueChange={setTopics} />"
+  },
+  "color-picker": {
+    "description": "Preset swatches, the system colour picker and a hex field, with an optional contrast check.",
+    "whenToUse": "Choosing a brand, label or theme colour.",
+    "example": "<ColorPicker aria-label=\"Brand colour\" defaultValue=\"#5558e3\" showContrast onValueChange={setColor} />"
+  },
+  "theme-provider": {
+    "description": "Applies one of ten built-in colour themes, or your own tokens, to the whole page and can manage dark mode.",
+    "whenToUse": "Once at the app root, to brand Cosmos or let people switch themes. Read and change it with useCosmosTheme.",
+    "example": "<ThemeProvider defaultTheme=\"deep-ocean\" defaultMode=\"system\" storageKey=\"app-theme\">\n  <App />\n</ThemeProvider>"
+  },
+  "ai-tool-call": {
+    "description": "One tool call made by an agent: status, arguments, result and timing behind a disclosure.",
+    "whenToUse": "Showing what an agent did or is doing. For actions that need consent first, use ApprovalCard.",
+    "example": "<ToolCall name=\"search_orders\" status=\"success\" durationMs={420} args={{ customer: \"c_81\" }} result={{ count: 3 }} />"
+  },
+  "ai-reasoning": {
+    "description": "A model's thinking trace. Opens while streaming, then collapses to \"Thought for 12s\".",
+    "whenToUse": "Streaming or showing reasoning text above an answer.",
+    "example": "<Reasoning streaming={isThinking}>{thoughts}</Reasoning>"
+  },
+  "ai-citation": {
+    "description": "Inline numbered source markers with a preview, and the matching numbered source list.",
+    "whenToUse": "Backing up claims in a generated answer.",
+    "example": "<p>Revenue grew 12%<Citation index={1} source={sources[0]} />.</p>\n<CitationList sources={sources} />"
+  },
+  "ai-approval": {
+    "description": "Asks a person to approve or deny an agent's action, with risk, details and a diff preview.",
+    "whenToUse": "Before an agent does something risky or hard to undo. For your own app's confirmations use AlertDialog.",
+    "example": "<ApprovalCard title=\"Delete 3 files\" risk=\"high\" details={[{ label: \"Folder\", value: \"/reports\" }]} onApprove={run} onDeny={cancel} />"
+  },
+  "ai-suggestions": {
+    "description": "Starter or follow-up prompts shown as buttons, wrapped, scrolling or stacked.",
+    "whenToUse": "An empty chat, or after an answer to suggest what to ask next.",
+    "example": "<PromptSuggestions suggestions={[\"Summarise this\", \"Find risks\"]} onSelect={send} />"
+  },
+  "ai-attachment": {
+    "description": "A file attached to a prompt, with upload progress, failure, retry and remove.",
+    "whenToUse": "Listing files in a prompt box. For the drop zone itself use FileUploadDropzone.",
+    "example": "<AttachmentChip name=\"report.pdf\" type=\"application/pdf\" status=\"uploading\" progress={40} onRemove={remove} />"
   }
 }

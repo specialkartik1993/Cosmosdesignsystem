@@ -1,7 +1,7 @@
 {
   "name": "@cosmos-ds/react",
   "version": "1.4.0",
-  "description": "Cosmos Design System - a production-ready, AI-friendly React component library with 85+ accessible, themeable components following atomic design.",
+  "description": "Cosmos Design System - a production-ready, AI-friendly React component library with 99 accessible, themeable components following atomic design.",
   "type": "module",
   "license": "MIT",
   "repository": {
@@ -736,7 +736,6 @@
         "default": "./dist/CosmicAIIcon.cjs"
       }
     },
-    "./styles.css": "./dist/styles.css",
     "./kbd": {
       "import": {
         "types": "./dist/kbd.d.ts",
@@ -937,9 +936,6 @@
         "default": "./dist/description-list.cjs"
       }
     },
-    "./registry.json": "./registry.json",
-    "./llms.txt": "./llms.txt",
-    "./llms-full.txt": "./llms-full.txt",
     "./sanitize": {
       "import": {
         "types": "./dist/sanitize.d.ts",
@@ -949,7 +945,131 @@
         "types": "./dist/sanitize.d.cts",
         "default": "./dist/sanitize.cjs"
       }
-    }
+    },
+    "./field": {
+      "import": {
+        "types": "./dist/field.d.ts",
+        "default": "./dist/field.js"
+      },
+      "require": {
+        "types": "./dist/field.d.cts",
+        "default": "./dist/field.cjs"
+      }
+    },
+    "./date-picker": {
+      "import": {
+        "types": "./dist/date-picker.d.ts",
+        "default": "./dist/date-picker.js"
+      },
+      "require": {
+        "types": "./dist/date-picker.d.cts",
+        "default": "./dist/date-picker.cjs"
+      }
+    },
+    "./time-picker": {
+      "import": {
+        "types": "./dist/time-picker.d.ts",
+        "default": "./dist/time-picker.js"
+      },
+      "require": {
+        "types": "./dist/time-picker.d.cts",
+        "default": "./dist/time-picker.cjs"
+      }
+    },
+    "./multi-select": {
+      "import": {
+        "types": "./dist/multi-select.d.ts",
+        "default": "./dist/multi-select.js"
+      },
+      "require": {
+        "types": "./dist/multi-select.d.cts",
+        "default": "./dist/multi-select.cjs"
+      }
+    },
+    "./color-picker": {
+      "import": {
+        "types": "./dist/color-picker.d.ts",
+        "default": "./dist/color-picker.js"
+      },
+      "require": {
+        "types": "./dist/color-picker.d.cts",
+        "default": "./dist/color-picker.cjs"
+      }
+    },
+    "./theme-provider": {
+      "import": {
+        "types": "./dist/theme-provider.d.ts",
+        "default": "./dist/theme-provider.js"
+      },
+      "require": {
+        "types": "./dist/theme-provider.d.cts",
+        "default": "./dist/theme-provider.cjs"
+      }
+    },
+    "./ai-tool-call": {
+      "import": {
+        "types": "./dist/ai-tool-call.d.ts",
+        "default": "./dist/ai-tool-call.js"
+      },
+      "require": {
+        "types": "./dist/ai-tool-call.d.cts",
+        "default": "./dist/ai-tool-call.cjs"
+      }
+    },
+    "./ai-reasoning": {
+      "import": {
+        "types": "./dist/ai-reasoning.d.ts",
+        "default": "./dist/ai-reasoning.js"
+      },
+      "require": {
+        "types": "./dist/ai-reasoning.d.cts",
+        "default": "./dist/ai-reasoning.cjs"
+      }
+    },
+    "./ai-citation": {
+      "import": {
+        "types": "./dist/ai-citation.d.ts",
+        "default": "./dist/ai-citation.js"
+      },
+      "require": {
+        "types": "./dist/ai-citation.d.cts",
+        "default": "./dist/ai-citation.cjs"
+      }
+    },
+    "./ai-approval": {
+      "import": {
+        "types": "./dist/ai-approval.d.ts",
+        "default": "./dist/ai-approval.js"
+      },
+      "require": {
+        "types": "./dist/ai-approval.d.cts",
+        "default": "./dist/ai-approval.cjs"
+      }
+    },
+    "./ai-suggestions": {
+      "import": {
+        "types": "./dist/ai-suggestions.d.ts",
+        "default": "./dist/ai-suggestions.js"
+      },
+      "require": {
+        "types": "./dist/ai-suggestions.d.cts",
+        "default": "./dist/ai-suggestions.cjs"
+      }
+    },
+    "./ai-attachment": {
+      "import": {
+        "types": "./dist/ai-attachment.d.ts",
+        "default": "./dist/ai-attachment.js"
+      },
+      "require": {
+        "types": "./dist/ai-attachment.d.cts",
+        "default": "./dist/ai-attachment.cjs"
+      }
+    },
+    "./styles.css": "./dist/styles.css",
+    "./registry.json": "./registry.json",
+    "./llms.txt": "./llms.txt",
+    "./llms-full.txt": "./llms-full.txt"
   },
   "scripts": {
     "build": "tsup",

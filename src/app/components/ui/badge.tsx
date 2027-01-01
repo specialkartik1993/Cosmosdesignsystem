@@ -28,7 +28,7 @@ const badgeVariants = cva(
         "outline-success": "border-emerald-600/40 text-emerald-800 dark:text-emerald-300",
         "outline-warning": "border-amber-600/40 text-amber-800 dark:text-amber-300",
         "outline-info": "border-sky-600/40 text-sky-800 dark:text-sky-300",
-        "outline-destructive": "border-destructive/40 text-destructive",
+        "outline-destructive": "border-destructive/40 text-destructive dark:text-red-400",
         gradient: "border-transparent bg-gradient-to-r from-primary to-primary/85 text-primary-foreground",
       },
       size: {

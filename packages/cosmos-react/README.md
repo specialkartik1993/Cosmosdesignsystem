@@ -1,6 +1,6 @@
 # @cosmos-ds/react
 
-Cosmos Design System: 87 accessible, themeable React components built on Radix UI and Tailwind CSS v4, with light and dark themes, motion primitives, enterprise components and AI-native building blocks.
+Cosmos Design System: 99 accessible, themeable React components built on Radix UI and Tailwind CSS v4, with light and dark themes, motion primitives, enterprise components and AI-native building blocks.
 
 Documentation and live examples: https://github.com/specialkartik1993/Cosmosdesignsystem
 

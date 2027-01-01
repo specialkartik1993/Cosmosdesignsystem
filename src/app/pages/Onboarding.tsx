@@ -399,7 +399,7 @@ function Screen2({ onComplete }: { onComplete: () => void }) {
         >
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.06] border border-white/[0.08] text-[11px] text-white/60" style={{ fontWeight: 500 }}>
             <Rocket className="w-3 h-3 text-purple-400" />
-            87 Components · Dark/Light · Enterprise + AI
+            99 Components · Dark/Light · Enterprise + AI
           </span>
         </motion.div>
 

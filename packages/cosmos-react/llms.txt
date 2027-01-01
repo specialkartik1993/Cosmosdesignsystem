@@ -1,6 +1,6 @@
 # @cosmos-ds/react
 
-> Cosmos Design System: 87 accessible, themeable React components (atoms, molecules, organisms, enterprise, interactions, AI) built on Radix UI and Tailwind CSS v4. Version 1.4.0.
+> Cosmos Design System: 99 accessible, themeable React components (atoms, molecules, organisms, enterprise, interactions, AI) built on Radix UI and Tailwind CSS v4. Version 1.4.0.
 
 Install: `npm install @cosmos-ds/react`. Import from the barrel (`import { Button } from "@cosmos-ds/react"`) or deep paths (`@cosmos-ds/react/button`).
 
@@ -53,18 +53,22 @@ Install: `npm install @cosmos-ds/react`. Import from the barrel (`import { Butto
 - [Calendar](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/calendar.tsx): Month grid date picker (react-day-picker).
 - [Card](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/card.tsx): Surface container with header, content, footer slots.
 - [Collapsible](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/collapsible.tsx): Single show/hide region.
+- [ColorPicker](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/color-picker.tsx): Preset swatches, the system colour picker and a hex field, with an optional contrast check.
 - [Combobox](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/combobox.tsx): Searchable single-select built on Popover + Command.
 - [Command](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/command.tsx): Searchable command palette / list.
 - [ContextMenu](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/context-menu.tsx): Right-click menu.
 - [CopyButton](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/copy-button.tsx): Copies text to the clipboard with confirmation.
+- [DatePicker](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/date-picker.tsx): A single date chosen from a calendar popover, with min, max, blocked days and locale-aware display.
 - [Dialog](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/dialog.tsx): Modal dialog.
 - [Drawer](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/drawer.tsx): Bottom/side drawer (vaul).
 - [DropdownMenu](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/dropdown-menu.tsx): Menu opened from a trigger.
 - [EmptyState](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/empty-state.tsx): Placeholder for empty lists/searches.
+- [Field](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/field.tsx): Label, hint and error around one control, with ids and ARIA wired up.
 - [Form](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/form.tsx): react-hook-form integration (Form, FormField, FormItem, FormMessage).
 - [HoverCard](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/hover-card.tsx): Rich preview on hover/focus.
 - [InputOTP](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/input-otp.tsx): One-time-code input.
 - [Menubar](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/menubar.tsx): Desktop application-style menu bar.
+- [MultiSelect](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/multi-select.tsx): Searchable multiple choice with removable chips, an optional limit and free-form tags.
 - [NavigationMenu](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/navigation-menu.tsx): Top-level site navigation with flyouts.
 - [NumberInput](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/number-input.tsx): Numeric field with +/- buttons.
 - [Pagination](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/pagination.tsx): Page navigation controls.
@@ -80,6 +84,7 @@ Install: `npm install @cosmos-ds/react`. Import from the barrel (`import { Butto
 - [Stat](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/stat.tsx): KPI tile with trend (Stat, StatGroup).
 - [Stepper](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/stepper.tsx): Multi-step progress indicator.
 - [Tabs](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/tabs.tsx): Tabbed content panels.
+- [TimePicker](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/time-picker.tsx): A typed time of day with hour and minute parts, 12 or 24 hour display and a 24-hour HH:mm value.
 
 ## Organisms
 
@@ -100,6 +105,7 @@ Install: `npm install @cosmos-ds/react`. Import from the barrel (`import { Butto
 - [SearchBar](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/search-bar.tsx): Search field with suggestions and voice option.
 - [STATUS_COLORS](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/status-indicator.tsx): Dot + label status.
 - [Tag](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/tag.tsx): Removable or selectable chip.
+- [ThemeProvider](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/theme-provider.tsx): Applies one of ten built-in colour themes, or your own tokens, to the whole page and can manage dark mode.
 
 ## Enterprise
 
@@ -117,11 +123,17 @@ Install: `npm install @cosmos-ds/react`. Import from the barrel (`import { Butto
 
 ## AI
 
+- [ApprovalCard](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/ai-approval.tsx): Asks a person to approve or deny an agent's action, with risk, details and a diff preview.
+- [AttachmentChip](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/ai-attachment.tsx): A file attached to a prompt, with upload progress, failure, retry and remove.
 - [AIAvatar](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/ai-avatar.tsx): Avatar for AI assistants with animated state.
 - [TypingIndicator](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/ai-chat.tsx): Complete chat surface with message list and composer.
+- [Citation](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/ai-citation.tsx): Inline numbered source markers with a preview, and the matching numbered source list.
 - [CopilotSuggestionCard](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/ai-copilot.tsx): Side-panel copilot shell with suggestions.
 - [PromptInput](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/ai-prompt.tsx): Prompt composer with attachments and suggestions.
+- [Reasoning](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/ai-reasoning.tsx): A model's thinking trace. Opens while streaming, then collapses to "Thought for 12s".
 - [AIResponseCodeBlock](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/ai-response.tsx): Renders streamed or static AI output with actions.
+- [PromptSuggestions](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/ai-suggestions.tsx): Starter or follow-up prompts shown as buttons, wrapped, scrolling or stacked.
+- [ToolCall](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/ai-tool-call.tsx): One tool call made by an agent: status, arguments, result and timing behind a disclosure.
 - [AI_STATUS_CONFIG](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/ai-widgets.tsx): Small AI-flavoured widgets (thinking indicator, suggestion chips, etc.).
 - [CosmicAIIcon](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/CosmicAIIcon.tsx): Cosmos AI sparkle icon.
 

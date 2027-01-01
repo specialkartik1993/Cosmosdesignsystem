@@ -28,7 +28,7 @@ const buttonVariants = cva(
         gradient: "bg-gradient-to-br from-primary to-primary/70 text-primary-foreground shadow-sm hover:brightness-110",
         glass: "border border-white/20 bg-white/10 text-foreground backdrop-blur-md hover:bg-white/20 dark:border-white/10",
         "outline-primary": "border border-primary bg-transparent text-primary hover:bg-primary/10",
-        "outline-destructive": "border border-destructive bg-transparent text-destructive hover:bg-destructive/10",
+        "outline-destructive": "border border-destructive bg-transparent text-destructive dark:text-red-400 hover:bg-destructive/10",
       },
       size: {
         default: "h-9 px-4 py-2 has-[>svg]:px-3",

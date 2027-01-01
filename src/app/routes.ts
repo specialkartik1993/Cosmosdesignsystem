@@ -58,6 +58,9 @@ import { AIChatPage } from './pages/ai/AIChatPage';
 import { A2uiPlayground } from './pages/ai/A2uiPlayground';
 import { AIAgents } from './pages/AIAgents';
 import { NewComponentsPage } from './pages/components/NewComponentsPage';
+import { FormInputsPage } from './pages/components/FormInputsPage';
+import { ThemeProviderPage } from './pages/components/ThemeProviderPage';
+import { AgentPage } from './pages/ai/AgentPage';
 import { AIPromptPage } from './pages/ai/AIPromptPage';
 import { AIResponsePage } from './pages/ai/AIResponsePage';
 import { AICopilotPage } from './pages/ai/AICopilotPage';
@@ -86,6 +89,7 @@ export const router = createBrowserRouter([
       // Tokens
       { path: 'tokens', Component: Tokens },
       { path: 'theming', Component: Theming },
+      { path: 'components/theme-provider', Component: ThemeProviderPage },
       // { path: 'figma', Component: FigmaIntegration }, // Coming soon
       // { path: 'figma/plugin-guide', Component: PluginGuide }, // Coming soon
       { path: 'figma', Component: ComingSoon },
@@ -126,6 +130,7 @@ export const router = createBrowserRouter([
       { path: 'components/table', Component: TablePage },
       { path: 'components/navigation', Component: NavigationPage },
       { path: 'components/form', Component: FormPage },
+      { path: 'components/form-inputs', Component: FormInputsPage },
       { path: 'components/charts', Component: ChartsPage },
       { path: 'components/calendar', Component: CalendarPage },
       { path: 'components/drawer', Component: DrawerSheetPage },
@@ -146,6 +151,7 @@ export const router = createBrowserRouter([
       { path: 'ai/response', Component: AIResponsePage },
       { path: 'ai/copilot', Component: AICopilotPage },
       { path: 'ai/widgets', Component: AIWidgetsPage },
+      { path: 'ai/agent', Component: AgentPage },
       // Examples
       { path: 'examples/dashboard', Component: Dashboard },
       { path: 'examples/animations', Component: Animations },

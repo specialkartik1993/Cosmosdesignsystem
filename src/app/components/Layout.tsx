@@ -48,6 +48,7 @@ const navSections = [
     items: [
       { label: 'Token Reference', path: '/tokens' },
       { label: 'Theming Guide', path: '/theming' },
+      { label: 'ThemeProvider', path: '/components/theme-provider' },
       { label: 'Figma Integration', path: '/figma', comingSoon: true },
       { label: 'Plugin Dev Guide', path: '/figma/plugin-guide', comingSoon: true },
       { label: 'API Reference', path: '/api' },
@@ -93,6 +94,7 @@ const navSections = [
       { label: 'Search Bar', path: '/components/search-bar' },
       { label: 'Notification', path: '/components/notification' },
       { label: 'Drawer & Sheet', path: '/components/drawer' },
+      { label: 'Form Inputs', path: '/components/form-inputs' },
     ]
   },
   {
@@ -140,6 +142,7 @@ const navSections = [
       { label: 'Cosmic Response', path: '/ai/response' },
       { label: 'Cosmic Copilot', path: '/ai/copilot' },
       { label: 'Cosmic Widgets', path: '/ai/widgets' },
+      { label: 'Agent Patterns', path: '/ai/agent' },
     ]
   },
   {

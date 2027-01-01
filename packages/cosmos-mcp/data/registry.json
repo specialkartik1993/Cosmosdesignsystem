@@ -52,18 +52,22 @@
       "calendar",
       "card",
       "collapsible",
+      "color-picker",
       "combobox",
       "command",
       "context-menu",
       "copy-button",
+      "date-picker",
       "dialog",
       "drawer",
       "dropdown-menu",
       "empty-state",
+      "field",
       "form",
       "hover-card",
       "input-otp",
       "menubar",
+      "multi-select",
       "navigation-menu",
       "number-input",
       "pagination",
@@ -78,7 +82,8 @@
       "sonner",
       "stat",
       "stepper",
-      "tabs"
+      "tabs",
+      "time-picker"
     ],
     "Organisms": [
       "carousel",
@@ -96,7 +101,8 @@
       "notification",
       "search-bar",
       "status-indicator",
-      "tag"
+      "tag",
+      "theme-provider"
     ],
     "Enterprise": [
       "data-table",
@@ -111,16 +117,48 @@
       "scroll-triggered"
     ],
     "AI": [
+      "ai-approval",
+      "ai-attachment",
       "ai-avatar",
       "ai-chat",
+      "ai-citation",
       "ai-copilot",
       "ai-prompt",
+      "ai-reasoning",
       "ai-response",
+      "ai-suggestions",
+      "ai-tool-call",
       "ai-widgets",
       "CosmicAIIcon"
     ]
   },
   "components": [
+    {
+      "id": "ai-approval",
+      "category": "AI",
+      "import": "@cosmos-ds/react/ai-approval",
+      "exports": [
+        "ApprovalCard"
+      ],
+      "description": "Asks a person to approve or deny an agent's action, with risk, details and a diff preview.",
+      "whenToUse": "Before an agent does something risky or hard to undo. For your own app's confirmations use AlertDialog.",
+      "variants": {},
+      "example": "<ApprovalCard title=\"Delete 3 files\" risk=\"high\" details={[{ label: \"Folder\", value: \"/reports\" }]} onApprove={run} onDeny={cancel} />",
+      "source": "src/app/components/ui/ai-approval.tsx"
+    },
+    {
+      "id": "ai-attachment",
+      "category": "AI",
+      "import": "@cosmos-ds/react/ai-attachment",
+      "exports": [
+        "AttachmentChip"
+      ],
+      "description": "A file attached to a prompt, with upload progress, failure, retry and remove.",
+      "whenToUse": "Listing files in a prompt box. For the drop zone itself use FileUploadDropzone.",
+      "variants": {},
+      "example": "<AttachmentChip name=\"report.pdf\" type=\"application/pdf\" status=\"uploading\" progress={40} onRemove={remove} />",
+      "source": "src/app/components/ui/ai-attachment.tsx"
+    },
     {
       "id": "ai-avatar",
       "category": "AI",
@@ -149,6 +187,20 @@
       "variants": {},
       "example": null,
       "source": "src/app/components/ui/ai-chat.tsx"
+    },
+    {
+      "id": "ai-citation",
+      "category": "AI",
+      "import": "@cosmos-ds/react/ai-citation",
+      "exports": [
+        "Citation",
+        "CitationList"
+      ],
+      "description": "Inline numbered source markers with a preview, and the matching numbered source list.",
+      "whenToUse": "Backing up claims in a generated answer.",
+      "variants": {},
+      "example": "<p>Revenue grew 12%<Citation index={1} source={sources[0]} />.</p>\n<CitationList sources={sources} />",
+      "source": "src/app/components/ui/ai-citation.tsx"
     },
     {
       "id": "ai-copilot",
@@ -180,6 +232,19 @@
       "source": "src/app/components/ui/ai-prompt.tsx"
     },
     {
+      "id": "ai-reasoning",
+      "category": "AI",
+      "import": "@cosmos-ds/react/ai-reasoning",
+      "exports": [
+        "Reasoning"
+      ],
+      "description": "A model's thinking trace. Opens while streaming, then collapses to \"Thought for 12s\".",
+      "whenToUse": "Streaming or showing reasoning text above an answer.",
+      "variants": {},
+      "example": "<Reasoning streaming={isThinking}>{thoughts}</Reasoning>",
+      "source": "src/app/components/ui/ai-reasoning.tsx"
+    },
+    {
       "id": "ai-response",
       "category": "AI",
       "import": "@cosmos-ds/react/ai-response",
@@ -194,6 +259,32 @@
       "variants": {},
       "example": null,
       "source": "src/app/components/ui/ai-response.tsx"
+    },
+    {
+      "id": "ai-suggestions",
+      "category": "AI",
+      "import": "@cosmos-ds/react/ai-suggestions",
+      "exports": [
+        "PromptSuggestions"
+      ],
+      "description": "Starter or follow-up prompts shown as buttons, wrapped, scrolling or stacked.",
+      "whenToUse": "An empty chat, or after an answer to suggest what to ask next.",
+      "variants": {},
+      "example": "<PromptSuggestions suggestions={[\"Summarise this\", \"Find risks\"]} onSelect={send} />",
+      "source": "src/app/components/ui/ai-suggestions.tsx"
+    },
+    {
+      "id": "ai-tool-call",
+      "category": "AI",
+      "import": "@cosmos-ds/react/ai-tool-call",
+      "exports": [
+        "ToolCall"
+      ],
+      "description": "One tool call made by an agent: status, arguments, result and timing behind a disclosure.",
+      "whenToUse": "Showing what an agent did or is doing. For actions that need consent first, use ApprovalCard.",
+      "variants": {},
+      "example": "<ToolCall name=\"search_orders\" status=\"success\" durationMs={420} args={{ customer: \"c_81\" }} result={{ count: 3 }} />",
+      "source": "src/app/components/ui/ai-tool-call.tsx"
     },
     {
       "id": "ai-widgets",
@@ -722,6 +813,19 @@
       "source": "src/app/components/ui/tag.tsx"
     },
     {
+      "id": "theme-provider",
+      "category": "Custom",
+      "import": "@cosmos-ds/react/theme-provider",
+      "exports": [
+        "ThemeProvider"
+      ],
+      "description": "Applies one of ten built-in colour themes, or your own tokens, to the whole page and can manage dark mode.",
+      "whenToUse": "Once at the app root, to brand Cosmos or let people switch themes. Read and change it with useCosmosTheme.",
+      "variants": {},
+      "example": "<ThemeProvider defaultTheme=\"deep-ocean\" defaultMode=\"system\" storageKey=\"app-theme\">\n  <App />\n</ThemeProvider>",
+      "source": "src/app/components/ui/theme-provider.tsx"
+    },
+    {
       "id": "data-table",
       "category": "Enterprise",
       "import": "@cosmos-ds/react/data-table",
@@ -1018,6 +1122,19 @@
       "source": "src/app/components/ui/collapsible.tsx"
     },
     {
+      "id": "color-picker",
+      "category": "Molecules",
+      "import": "@cosmos-ds/react/color-picker",
+      "exports": [
+        "ColorPicker"
+      ],
+      "description": "Preset swatches, the system colour picker and a hex field, with an optional contrast check.",
+      "whenToUse": "Choosing a brand, label or theme colour.",
+      "variants": {},
+      "example": "<ColorPicker aria-label=\"Brand colour\" defaultValue=\"#5558e3\" showContrast onValueChange={setColor} />",
+      "source": "src/app/components/ui/color-picker.tsx"
+    },
+    {
       "id": "combobox",
       "category": "Molecules",
       "import": "@cosmos-ds/react/combobox",
@@ -1090,6 +1207,19 @@
       "variants": {},
       "example": "<CopyButton value=\"npm i @cosmos-ds/react\" />",
       "source": "src/app/components/ui/copy-button.tsx"
+    },
+    {
+      "id": "date-picker",
+      "category": "Molecules",
+      "import": "@cosmos-ds/react/date-picker",
+      "exports": [
+        "DatePicker"
+      ],
+      "description": "A single date chosen from a calendar popover, with min, max, blocked days and locale-aware display.",
+      "whenToUse": "Picking one date. For a start and end date use CalendarMonth with useDateRangePicker.",
+      "variants": {},
+      "example": "<Field label=\"Due date\">\n  <DatePicker value={date} onValueChange={setDate} min={new Date()} />\n</Field>",
+      "source": "src/app/components/ui/date-picker.tsx"
     },
     {
       "id": "dialog",
@@ -1176,6 +1306,19 @@
       "source": "src/app/components/ui/empty-state.tsx"
     },
     {
+      "id": "field",
+      "category": "Molecules",
+      "import": "@cosmos-ds/react/field",
+      "exports": [
+        "Field"
+      ],
+      "description": "Label, hint and error around one control, with ids and ARIA wired up.",
+      "whenToUse": "Any form control without a form library. With react-hook-form, use Form and FormField instead.",
+      "variants": {},
+      "example": "<Field label=\"Email\" hint=\"We never share it\" error={error} required>\n  <Input type=\"email\" />\n</Field>",
+      "source": "src/app/components/ui/field.tsx"
+    },
+    {
       "id": "form",
       "category": "Molecules",
       "import": "@cosmos-ds/react/form",
@@ -1252,6 +1395,19 @@
       "variants": {},
       "example": null,
       "source": "src/app/components/ui/menubar.tsx"
+    },
+    {
+      "id": "multi-select",
+      "category": "Molecules",
+      "import": "@cosmos-ds/react/multi-select",
+      "exports": [
+        "MultiSelect"
+      ],
+      "description": "Searchable multiple choice with removable chips, an optional limit and free-form tags.",
+      "whenToUse": "Choosing several options from a list, or entering tags with creatable. For one value use Combobox.",
+      "variants": {},
+      "example": "<MultiSelect aria-label=\"Topics\" creatable max={5} options={[{ value: \"ai\", label: \"AI\" }, { value: \"forms\", label: \"Forms\" }]} onValueChange={setTopics} />",
+      "source": "src/app/components/ui/multi-select.tsx"
     },
     {
       "id": "navigation-menu",
@@ -1486,6 +1642,19 @@
       "variants": {},
       "example": null,
       "source": "src/app/components/ui/tabs.tsx"
+    },
+    {
+      "id": "time-picker",
+      "category": "Molecules",
+      "import": "@cosmos-ds/react/time-picker",
+      "exports": [
+        "TimePicker"
+      ],
+      "description": "A typed time of day with hour and minute parts, 12 or 24 hour display and a 24-hour HH:mm value.",
+      "whenToUse": "Picking a time. Pair it with DatePicker for a date and time.",
+      "variants": {},
+      "example": "<Field label=\"Start time\">\n  <TimePicker hourCycle={12} minuteStep={15} defaultValue=\"09:30\" onValueChange={setTime} />\n</Field>",
+      "source": "src/app/components/ui/time-picker.tsx"
     },
     {
       "id": "carousel",

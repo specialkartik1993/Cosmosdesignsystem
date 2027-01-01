@@ -46,6 +46,7 @@ const ALL_PATHS = [
   "/components/table", "/components/navigation", "/components/form",
   "/components/charts", "/components/calendar",
   "/components/drawer", "/components/icon-button", "/components/new",
+  "/components/form-inputs", "/components/theme-provider", "/ai/agent",
   "/enterprise/data-grid", "/enterprise/file-upload",
   "/enterprise/rich-text-editor", "/enterprise/date-range-picker",
   "/interactions/interactive-cards", "/interactions/scroll-triggered",

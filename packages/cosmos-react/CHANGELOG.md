@@ -2,6 +2,20 @@
 
 All notable changes to `@cosmos-ds/react` are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+Twelve new components for agent interfaces and forms, and themes you can use outside the docs site. No breaking changes.
+
+### Added
+
+- **Cosmic AI:** `ToolCall` (status, arguments, result and timing), `Reasoning` (opens while streaming, then collapses), `ApprovalCard` (approve or deny an agent's action, with risk, details and a diff), `Citation` and `CitationList` (only http and https links are rendered), `PromptSuggestions`, `AttachmentChip`.
+- **Forms:** `Field` (label, hint and error without a form library), `DatePicker`, `TimePicker` (12 or 24 hour display, always a 24-hour value), `MultiSelect` (set `creatable` for tags), `ColorPicker` (with an optional contrast check). The pickers take a `name` and work in a plain HTML form.
+- **ThemeProvider** and `useCosmosTheme`: ten built-in colour themes (Cosmos and the nine 2027 palettes) or your own tokens, optional dark-mode handling and storage. Text on primary and accent meets WCAG AA in both modes.
+
+### Fixed
+
+- `outline-destructive` on **Badge** and **Button** now meets WCAG AA in dark mode.
+
 ## 1.4.0
 
 More variants and sizes across atoms, molecules and organisms. All additions are optional props with unchanged defaults; no breaking changes.

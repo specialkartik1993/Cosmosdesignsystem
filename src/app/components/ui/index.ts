@@ -76,6 +76,11 @@ export * from "./password-input";
 export * from "./copy-button";
 export * from "./banner";
 export * from "./combobox";
+export * from "./field";
+export * from "./date-picker";
+export * from "./time-picker";
+export * from "./multi-select";
+export * from "./color-picker";
 
 // ================================================================
 // ORGANISMS: Complex compositions
@@ -98,6 +103,7 @@ export * from "./status-indicator";
 export * from "./search-bar";
 export * from "./notification";
 export * from "./error-state";
+export * from "./theme-provider";
 
 // ================================================================
 // ENTERPRISE: Data-heavy & productivity components
@@ -125,6 +131,12 @@ export * from "./ai-prompt";
 export * from "./ai-response";
 export * from "./ai-copilot";
 export * from "./ai-widgets";
+export * from "./ai-tool-call";
+export * from "./ai-reasoning";
+export * from "./ai-citation";
+export * from "./ai-approval";
+export * from "./ai-suggestions";
+export * from "./ai-attachment";
 
 // ================================================================
 // UTILITIES
