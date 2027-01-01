@@ -244,7 +244,7 @@ function HeroParallaxInner() {
           className="mb-8"
         >
           <div className="relative">
-            <CosmosLogoTile size={80} animated className="shadow-2xl shadow-primary/30" />
+            <CosmosLogoTile size={80} animated delay={0.6} className="shadow-2xl shadow-primary/30" />
             {/* Glow rings */}
             <motion.div
               animate={{ scale: [1, 1.4, 1], opacity: [0.3, 0, 0.3] }}

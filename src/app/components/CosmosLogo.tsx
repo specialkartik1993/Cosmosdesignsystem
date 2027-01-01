@@ -1,4 +1,4 @@
-import React, { useId } from 'react';
+import React, { useId, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { cn } from './ui/utils';
 
@@ -20,63 +20,113 @@ const MARK_SMALL = {
   planet: 2,
 };
 
+/* Pixels of the mark on its 12 x 12 grid, per quadrant row: outer width and hole width. */
+const OUTER = [6, 6, 5, 5, 4, 2];
+const HOLE = [4, 4, 3, 2, 0, 0];
+
+/** Stable pseudo-random number from 0 to 1, so scattered pixels never jump between renders. */
+export const noise = (n: number) => {
+  const x = Math.sin(n * 127.1 + 11.7) * 43758.5453;
+  return x - Math.floor(x);
+};
+
+export const COSMOS_CELLS = [-1, 1].flatMap((sx) =>
+  [-1, 1].flatMap((sy) =>
+    OUTER.flatMap((width, row) =>
+      Array.from({ length: width }, (_, col) => ({ row, col }))
+        .filter(({ col: c }) => c >= HOLE[row])
+        // The opening of the C
+        .filter(({ col: c }) => sx < 0 || (row + 0.5) / (c + 0.5) > 0.577)
+        .map(({ col: c }) => ({
+          right: sx > 0,
+          x: 12 + (sx > 0 ? c * 2 : -(c + 1) * 2),
+          y: 12 + (sy > 0 ? row * 2 : -(row + 1) * 2),
+        })),
+    ),
+  ),
+);
+
+/* Left half only: these pixels stay pixels in the finished mark. */
+const PIXELS = COSMOS_CELLS.filter((cell) => !cell.right).map((cell, i) => ({
+  ...cell,
+  fromX: noise(i + 31) * 22,
+  fromY: noise(i + 87) * 22,
+  wait: noise(i + 140) * 0.3,
+}));
+
 interface CosmosLogoMarkProps {
   className?: string;
   size?: number;
-  /** Builds the mark once on mount: pixels first, then the curve, then the planet. */
-  animated?: boolean;
+  /**
+   * Builds the mark when it scrolls into view: pixels gather, the curve grows, the planet lands.
+   * `true` then lets the planet breathe; `"once"` stops after the build. Above 20px only, and
+   * static when the user prefers reduced motion.
+   */
+  animated?: boolean | 'once';
+  /** Seconds to wait before building, for example while a loading screen clears. */
+  delay?: number;
 }
 
 /** Cosmos Design System brand mark. Takes its colour from `currentColor`. */
 export const CosmosLogoMark = React.forwardRef<SVGSVGElement, CosmosLogoMarkProps>(
-  ({ className = '', size = 24, animated = false }, ref) => {
+  ({ className = '', size = 24, animated = false, delay = 0 }, ref) => {
     const id = useId();
     const reduceMotion = useReducedMotion();
-    const { box, ring, planet } = size <= 20 ? MARK_SMALL : COSMOS_MARK;
+    const small = size <= 20;
+    const { box, ring, planet } = small ? MARK_SMALL : COSMOS_MARK;
     const c = box / 2;
-    const build = animated && !reduceMotion;
-    const r = (c + planet * 2) / 2;
-    const reveal = {
-      fill: 'none',
-      stroke: '#fff',
-      strokeWidth: c,
-      initial: { pathLength: 0 },
-      animate: { pathLength: 1 },
-      transition: { duration: 1.1, delay: 0.2, ease: [0.65, 0, 0.35, 1] as const },
-    };
+    const svg = { viewBox: `0 0 ${box} ${box}`, fill: 'currentColor', className, width: size, height: size, 'aria-hidden': true };
 
+    if (!animated || small || reduceMotion) {
+      return (
+        <svg ref={ref} {...svg}>
+          <path d={ring} />
+          <circle cx={c} cy={c} r={planet} />
+        </svg>
+      );
+    }
+
+    const grow = {
+      off: { pathLength: 0 },
+      on: { pathLength: 1, transition: { delay: delay + 0.65, duration: 0.55, ease: [0.65, 0, 0.35, 1] as const } },
+    };
     return (
-      <svg
-        ref={ref}
-        viewBox={`0 0 ${box} ${box}`}
-        fill="currentColor"
-        className={className}
-        width={size}
-        height={size}
-        aria-hidden="true"
-      >
-        {build ? (
-          <>
-            <mask id={`${id}-reveal`} maskUnits="userSpaceOnUse" x="0" y="0" width={box} height={box}>
-              <motion.path d={`M${c - r} ${c + 0.5}A${r} ${r} 0 0 1 ${c + r} ${c}`} {...reveal} />
-              <motion.path d={`M${c - r} ${c - 0.5}A${r} ${r} 0 0 0 ${c + r} ${c}`} {...reveal} />
-            </mask>
-            <path d={ring} mask={`url(#${id}-reveal)`} />
-            <motion.circle
-              cx={c}
-              cy={c}
-              initial={{ r: 0 }}
-              animate={{ r: planet }}
-              transition={{ delay: 1, type: 'spring', stiffness: 260, damping: 16 }}
-            />
-          </>
-        ) : (
-          <>
-            <path d={ring} />
-            <circle cx={c} cy={c} r={planet} />
-          </>
-        )}
-      </svg>
+      <motion.svg ref={ref} {...svg} initial="off" whileInView="on" viewport={{ once: true }}>
+        {PIXELS.map((cell, i) => (
+          <motion.rect
+            key={i}
+            width={2.06}
+            height={2.06}
+            variants={{
+              off: { x: cell.fromX, y: cell.fromY, opacity: 0 },
+              on: {
+                x: cell.x,
+                y: cell.y,
+                opacity: 1,
+                transition: { type: 'spring', stiffness: 130, damping: 16, delay: delay + 0.1 + cell.wait, opacity: { delay, duration: 0.25 } },
+              },
+            }}
+          />
+        ))}
+        <mask id={`${id}-curve`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+          <motion.path d="M12 2A10 10 0 0 1 22 12" fill="none" stroke="#fff" strokeWidth={6} variants={grow} />
+          <motion.path d="M12 22A10 10 0 0 0 22 12" fill="none" stroke="#fff" strokeWidth={6} variants={grow} />
+        </mask>
+        <path d={ring} mask={`url(#${id}-curve)`} />
+        {/* The finished shape, to close hairline seams between pixels */}
+        <motion.path d={ring} variants={{ off: { opacity: 0 }, on: { opacity: 1, transition: { delay: delay + 1.3, duration: 0.2 } } }} />
+        <motion.g
+          variants={{ off: { scale: 0 }, on: { scale: 1, transition: { delay: delay + 1.05, type: 'spring', stiffness: 260, damping: 13 } } }}
+        >
+          <motion.circle
+            cx={c}
+            cy={c}
+            r={planet}
+            animate={animated === 'once' ? undefined : { scale: [1, 0.8, 1] }}
+            transition={{ delay: delay + 2.4, duration: 3.6, repeat: Infinity, ease: 'easeInOut' }}
+          />
+        </motion.g>
+      </motion.svg>
     );
   }
 );
@@ -87,10 +137,12 @@ CosmosLogoMark.displayName = 'CosmosLogoMark';
 export function CosmosLogoTile({
   size = 36,
   animated,
+  delay,
   className,
 }: {
   size?: number;
-  animated?: boolean;
+  animated?: CosmosLogoMarkProps['animated'];
+  delay?: number;
   className?: string;
 }) {
   // Keep the mark on its pixel grid
@@ -100,7 +152,7 @@ export function CosmosLogoTile({
       className={cn('flex flex-shrink-0 items-center justify-center bg-primary text-primary-foreground', className)}
       style={{ width: size, height: size, borderRadius: size * 0.25 }}
     >
-      <CosmosLogoMark size={mark} animated={animated} />
+      <CosmosLogoMark size={mark} animated={animated} delay={delay} />
     </div>
   );
 }
@@ -119,10 +171,13 @@ export function CosmosWordmark({
   const titleSizes = { sm: '14px', default: '16px', lg: '22px' };
   const subSizes = { sm: '9px', default: '10px', lg: '12px' };
 
+  // Each hover replays the build
+  const [plays, setPlays] = useState(0);
+
   return (
-    <div className="flex items-center gap-3">
+    <div className="flex items-center gap-3" onMouseEnter={() => setPlays((n) => n + 1)}>
       <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="flex-shrink-0">
-        <CosmosLogoTile size={markSizes[size]} />
+        <CosmosLogoTile key={plays} size={markSizes[size]} animated={plays > 0 && 'once'} />
       </motion.div>
       <div>
         <span

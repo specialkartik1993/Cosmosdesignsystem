@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { COSMOS_MARK } from './CosmosLogo';
+import { COSMOS_CELLS, COSMOS_MARK, noise } from './CosmosLogo';
 
 const BEATS = [
   {
@@ -21,30 +21,7 @@ const BEATS = [
   },
 ];
 
-/* Pixels of the mark on its 12 x 12 grid, per quadrant row: outer width and hole width. */
-const OUTER = [6, 6, 5, 5, 4, 2];
-const HOLE = [4, 4, 3, 2, 0, 0];
-
-const noise = (n: number) => {
-  const x = Math.sin(n * 127.1 + 11.7) * 43758.5453;
-  return x - Math.floor(x);
-};
-
-const CELLS = [-1, 1].flatMap((sx) =>
-  [-1, 1].flatMap((sy) =>
-    OUTER.flatMap((width, row) =>
-      Array.from({ length: width }, (_, col) => ({ row, col }))
-        .filter(({ col: c }) => c >= HOLE[row])
-        // The opening of the C
-        .filter(({ col: c }) => sx < 0 || (row + 0.5) / (c + 0.5) > 0.577)
-        .map(({ col: c }) => ({
-          right: sx > 0,
-          x: 12 + (sx > 0 ? c * 2 : -(c + 1) * 2),
-          y: 12 + (sy > 0 ? row * 2 : -(row + 1) * 2),
-        })),
-    ),
-  ),
-).map((cell, i) => ({ ...cell, fromX: -12 + noise(i) * 46, fromY: -11 + noise(i + 200) * 44 }));
+const CELLS = COSMOS_CELLS.map((cell, i) => ({ ...cell, fromX: -12 + noise(i) * 46, fromY: -11 + noise(i + 200) * 44 }));
 
 function StoryMark({ step }: { step: number }) {
   const still = useReducedMotion();
