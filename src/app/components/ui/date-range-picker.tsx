@@ -1,10 +1,13 @@
 "use client";
 
 import * as React from "react";
-import { motion, AnimatePresence } from "motion/react";
+import { Button } from "./button";
+import { Calendar as MonthCalendar } from "./calendar";
+import { Popover, PopoverContent, PopoverTrigger } from "./popover";
+import { TimePicker } from "./time-picker";
 import { cn } from "./utils";
 import {
-  ChevronLeft, ChevronRight, Calendar, ArrowRight, X
+  ChevronLeft, ChevronRight, Calendar
 } from "lucide-react";
 
 /* ------------------------------------------------------------------ */
@@ -21,25 +24,35 @@ export interface DateRangePreset {
   getValue: () => DateRange;
 }
 
-export interface DateRangePickerProps {
-  /** Current selected range */
+export interface DateRangePickerProps
+  extends Omit<React.ComponentPropsWithoutRef<"button">, "value" | "defaultValue" | "onChange" | "children"> {
+  /** Current selected range. Pass `{ start: null, end: null }` for a controlled, empty picker. */
   value?: DateRange;
-  /** Change handler */
+  /** Starting range when uncontrolled */
+  defaultValue?: DateRange;
+  /** Called with a complete range, or an empty one after Clear. A half-picked range is not reported. */
   onChange?: (range: DateRange) => void;
   /** Min selectable date */
   minDate?: Date;
   /** Max selectable date */
   maxDate?: Date;
-  /** Preset ranges */
+  /** Shortcut ranges. Defaults to `getDefaultPresets()`; pass `[]` to hide them. */
   presets?: DateRangePreset[];
   /** Show two months side by side */
   dualCalendar?: boolean;
-  /** Enable time selection */
+  /** Add a start and an end time. Without it both dates are at midnight, so `end` is the start of the last day. */
   enableTime?: boolean;
   /** Placeholder text */
   placeholder?: string;
   /** Disabled state */
   disabled?: boolean;
+  /** BCP 47 locale for the displayed range. Defaults to the browser's. */
+  locale?: string;
+  /** Hides the Clear button, for required fields */
+  hideClear?: boolean;
+  /** Names of hidden inputs holding `YYYY-MM-DD`, or `YYYY-MM-DDTHH:mm` with `enableTime` */
+  startName?: string;
+  endName?: string;
   /** Additional className */
   className?: string;
 }
@@ -81,13 +94,17 @@ export function isBeforeDate(a: Date, b: Date): boolean {
   return a.getTime() < b.getTime();
 }
 
+function toLocalIso(d: Date): string {
+  return `${String(d.getFullYear()).padStart(4, "0")}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+
 export function formatDate(d: Date | null, format: "short" | "long" | "iso" = "short"): string {
   if (!d) return "—";
   switch (format) {
     case "long":
       return d.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
     case "iso":
-      return d.toISOString().split("T")[0];
+      return toLocalIso(d); // toISOString would give the previous day in time zones ahead of UTC
     default:
       return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
   }
@@ -102,7 +119,9 @@ export function formatDateRange(range: DateRange): string {
 /** Calculate difference in days between two dates */
 export function daysDifference(start: Date | null, end: Date | null): number {
   if (!start || !end) return 0;
-  return Math.ceil((end.getTime() - start.getTime()) / (1000 * 60 * 60 * 24));
+  // A clock change makes one day 23 or 25 hours long, so take the offset out first.
+  const shift = (end.getTimezoneOffset() - start.getTimezoneOffset()) * 60_000;
+  return Math.ceil((end.getTime() - start.getTime() - shift) / (1000 * 60 * 60 * 24));
 }
 
 /* ------------------------------------------------------------------ */
@@ -210,13 +229,13 @@ export function CalendarMonth({
       {/* Month header */}
       <div className="flex items-center justify-between mb-3">
         {showNavigation ? (
-          <button onClick={() => onMonthChange(-1)} className="p-1 rounded-lg hover:bg-accent/50 cursor-pointer" aria-label="Previous">
+          <button type="button" onClick={() => onMonthChange(-1)} className="p-1 rounded-lg hover:bg-accent/50 cursor-pointer" aria-label="Previous month">
             <ChevronLeft className="w-4 h-4 text-muted-foreground" />
           </button>
         ) : <div />}
         <span className="text-[13px]" style={{ fontWeight: 600 }}>{MONTHS[month]} {year}</span>
         {showNavigation ? (
-          <button onClick={() => onMonthChange(1)} className="p-1 rounded-lg hover:bg-accent/50 cursor-pointer" aria-label="Next">
+          <button type="button" onClick={() => onMonthChange(1)} className="p-1 rounded-lg hover:bg-accent/50 cursor-pointer" aria-label="Next month">
             <ChevronRight className="w-4 h-4 text-muted-foreground" />
           </button>
         ) : <div />}
@@ -249,9 +268,11 @@ export function CalendarMonth({
           const isDisabled = (minDate && date < minDate) || (maxDate && date > maxDate);
 
           return (
-            <button
+            <button type="button"
               key={i + 1}
               disabled={isDisabled}
+              aria-label={formatDate(date, "long")}
+              aria-pressed={isStart || isEnd}
               onClick={() => onDateClick(date)}
               onMouseEnter={() => onDateHover?.(date)}
               onMouseLeave={() => onDateHover?.(null)}
@@ -352,7 +373,164 @@ export function useDateRangePicker(options: UseDateRangePickerOptions = {}) {
 }
 
 /* ------------------------------------------------------------------ */
-/*  Exports                                                             */
+/*  DateRangePicker                                                     */
 /* ------------------------------------------------------------------ */
+
+const EMPTY_RANGE: DateRange = { start: null, end: null };
+const dayOf = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+const timeOf = (d: Date | null) => (d ? `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}` : null);
+const withTime = (d: Date, time: string) => {
+  const [h, m] = time.split(":").map(Number);
+  return new Date(d.getFullYear(), d.getMonth(), d.getDate(), h, m);
+};
+
+/** DateRangePicker: a start and end date chosen from a calendar or a shortcut, with optional times. For one date use DatePicker. */
+export const DateRangePicker = React.forwardRef<HTMLButtonElement, DateRangePickerProps>(
+  (
+    {
+      value, defaultValue = EMPTY_RANGE, onChange, minDate, maxDate, presets, dualCalendar = false, enableTime = false, placeholder = "Pick a date range",
+      disabled, locale, hideClear, startName, endName, className, id,
+      "aria-label": ariaLabel, "aria-labelledby": labelledBy, "aria-describedby": describedBy, ...props
+    },
+    ref,
+  ) => {
+    const valueId = React.useId();
+    const [open, setOpen] = React.useState(false);
+    const [inner, setInner] = React.useState<DateRange>(defaultValue);
+    const current = value ?? inner;
+    const [draft, setDraft] = React.useState<DateRange>(current);
+    const [hover, setHover] = React.useState<Date | null>(null);
+    const [month, setMonth] = React.useState<Date>(() => current.start ?? new Date());
+    const shortcuts = React.useMemo(() => presets ?? getDefaultPresets(), [presets, open]); // "today" moves on if the page stays open
+
+    const commit = (range: DateRange) => {
+      if (value === undefined) setInner(range);
+      onChange?.(range);
+    };
+
+    const change = (next: boolean) => {
+      if (next) {
+        setDraft(current);
+        setMonth(current.start ?? (maxDate && maxDate < new Date() ? maxDate : minDate && minDate > new Date() ? minDate : new Date()));
+      }
+      setHover(null);
+      setOpen(next);
+    };
+
+    const startTime = timeOf(draft.start) ?? "00:00";
+    const endTime = draft.end ? timeOf(draft.end)! : "23:59";
+
+    const pickDay = (day: Date) => {
+      if (!draft.start || draft.end) {
+        setDraft({ start: enableTime ? withTime(day, startTime) : dayOf(day), end: null });
+        return;
+      }
+      const [a, b] = dayOf(day) < dayOf(draft.start) ? [day, draft.start] : [draft.start, day];
+      const range = enableTime ? { start: withTime(a, startTime), end: withTime(b, endTime) } : { start: dayOf(a), end: dayOf(b) };
+      setDraft(range);
+      commit(range);
+      if (!enableTime) change(false);
+    };
+
+    const backwards = Boolean(draft.start && draft.end && draft.end < draft.start);
+    const pickTime = (edge: "start" | "end", time: string | null) => {
+      const date = draft[edge];
+      if (!time || !date) return;
+      const range = { ...draft, [edge]: withTime(date, time) };
+      setDraft(range);
+      if (range.start && range.end && range.end >= range.start) commit(range);
+    };
+
+    const outside = (r: DateRange) => Boolean((minDate && r.start && dayOf(r.start) < dayOf(minDate)) || (maxDate && r.end && dayOf(r.end) > dayOf(maxDate)));
+    const applyPreset = (preset: DateRangePreset) => {
+      const r = preset.getValue();
+      const range = enableTime && r.start && r.end ? { start: withTime(r.start, "00:00"), end: withTime(r.end, "23:59") } : r;
+      setDraft(range);
+      commit(range);
+      if (enableTime) setMonth(range.start ?? month);
+      else change(false);
+    };
+
+    // formatRange is newer than the ES2020 types this project targets.
+    const format = new Intl.DateTimeFormat(locale, enableTime ? { dateStyle: "medium", timeStyle: "short" } : { dateStyle: "medium" }) as Intl.DateTimeFormat & { formatRange(a: Date, b: Date): string };
+    const text = current.start && current.end && current.end >= current.start ? format.formatRange(current.start, current.end) : current.start ? format.format(current.start) : placeholder;
+    const iso = (d: Date | null) => (d ? toLocalIso(d) + (enableTime ? `T${timeOf(d)}` : "") : "");
+    const preview = draft.start && !draft.end && hover ? (hover < draft.start ? { from: hover, to: draft.start } : { from: draft.start, to: hover }) : undefined;
+    const named = Boolean(id || ariaLabel || labelledBy);
+
+    return (
+      <Popover open={open} onOpenChange={change}>
+        <PopoverTrigger asChild>
+          <Button
+            ref={ref}
+            type="button"
+            variant="outline"
+            id={id}
+            disabled={disabled}
+            aria-label={ariaLabel}
+            aria-labelledby={labelledBy}
+            aria-describedby={[named && valueId, describedBy].filter(Boolean).join(" ") || undefined}
+            data-slot="date-range-picker"
+            className={cn("w-72 justify-start font-normal aria-invalid:border-destructive", !current.start && "text-muted-foreground", className)}
+            {...props}
+          >
+            <Calendar aria-hidden="true" />
+            <span id={valueId} className="truncate">{text}</span>
+          </Button>
+        </PopoverTrigger>
+        {startName && <input type="hidden" name={startName} value={iso(current.start)} disabled={disabled} />}
+        {endName && <input type="hidden" name={endName} value={iso(current.end)} disabled={disabled} />}
+        <PopoverContent className="max-h-(--radix-popover-content-available-height) w-auto max-w-[calc(100vw-1rem)] overflow-auto p-0" align="start" aria-label="Choose a date range">
+          <div className="flex flex-col sm:flex-row">
+            {shortcuts.length > 0 && (
+              <div role="group" aria-label="Shortcuts" className="flex flex-wrap gap-1 border-b p-2 sm:flex-col sm:flex-nowrap sm:border-r sm:border-b-0">
+                {shortcuts.map((p) => (
+                  <Button key={p.label} type="button" variant="ghost" size="sm" className="justify-start font-normal" disabled={outside(p.getValue())} onClick={() => applyPreset(p)}>{p.label}</Button>
+                ))}
+              </div>
+            )}
+            <div>
+              <MonthCalendar
+                mode="range"
+                initialFocus
+                showOutsideDays={!dualCalendar}
+                numberOfMonths={dualCalendar ? 2 : 1}
+                month={month}
+                onMonthChange={setMonth}
+                selected={{ from: draft.start ?? undefined, to: draft.end ?? undefined }}
+                onSelect={() => {} /* picking is handled by day, so the second click always ends the range */}
+                onDayClick={(day, modifiers) => { if (!modifiers.disabled) pickDay(day); }}
+                onDayMouseEnter={(day) => setHover(day)}
+                onDayMouseLeave={() => setHover(null)}
+                modifiers={{ preview: preview ?? [] }}
+                modifiersClassNames={{ preview: "bg-accent" }}
+                disabled={[...(minDate ? [{ before: minDate }] : []), ...(maxDate ? [{ after: maxDate }] : [])]}
+                fromDate={minDate}
+                toDate={maxDate}
+              />
+              {enableTime && (
+                <div className="space-y-2 border-t p-3">
+                  <div className="flex flex-wrap gap-3">
+                    <div className="space-y-1 text-xs text-muted-foreground"><div aria-hidden="true">Start time</div><TimePicker aria-label="Start time" value={startTime} disabled={!draft.start} onValueChange={(t) => pickTime("start", t)} /></div>
+                    <div className="space-y-1 text-xs text-muted-foreground"><div aria-hidden="true">End time</div><TimePicker aria-label="End time" value={endTime} disabled={!draft.end} aria-invalid={backwards} onValueChange={(t) => pickTime("end", t)} /></div>
+                  </div>
+                  {backwards && <p role="alert" className="text-xs text-destructive dark:text-red-400">The end is before the start.</p>}
+                </div>
+              )}
+              <div className="flex items-center justify-between gap-2 border-t p-2">
+                <span role="status" className="px-1 text-xs text-muted-foreground">{draft.start && !draft.end ? "Now pick the end date" : ""}</span>
+                <span className="flex gap-1">
+                  {!hideClear && (current.start || draft.start) && <Button type="button" variant="ghost" size="sm" onClick={() => { setDraft(EMPTY_RANGE); commit(EMPTY_RANGE); change(false); }}>Clear</Button>}
+                  {enableTime && <Button type="button" size="sm" onClick={() => change(false)}>Done</Button>}
+                </span>
+              </div>
+            </div>
+          </div>
+        </PopoverContent>
+      </Popover>
+    );
+  },
+);
+DateRangePicker.displayName = "DateRangePicker";
 
 

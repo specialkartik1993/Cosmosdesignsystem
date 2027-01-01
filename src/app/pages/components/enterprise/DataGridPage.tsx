@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { Button } from '../../../components/ui/button';
 import { Input } from '../../../components/ui/input';
 import { Badge } from '../../../components/ui/badge';
+import { DataTable, type DataTableColumnDef } from '../../../components/ui/data-table';
 import {
   Search, ArrowUpDown, ArrowUp, ArrowDown, ChevronRight, ChevronLeft,
   Filter, Download, Columns3, EyeOff, Trash2, Copy, Check, X, SlidersHorizontal,
@@ -14,6 +15,69 @@ import {
   SquareStack, Maximize, FileSpreadsheet, FileJson, Plus, PanelLeftClose,
   PanelRightClose, ArrowLeftRight, Rows3
 } from 'lucide-react';
+
+interface Order { id: string; customer: string; status: string; total: number; margin: number; placed: string; note: string }
+const names = ['Ada Park', 'Ben Ortiz', 'Chloe Tan', 'Dev Shah', 'Elif Kaya', 'Finn Berg', 'Grace Obi', 'Hana Ito'];
+const startOrders: Order[] = Array.from({ length: 42 }, (_, i) => ({
+  id: `ORD-${1001 + i}`, customer: names[(i * 5) % names.length], status: ['Paid', 'Pending', 'Refunded'][(i * 7) % 3], total: 120 + ((i * 373) % 4200),
+  margin: 12 + ((i * 17) % 60), placed: `2026-${String(1 + (i % 12)).padStart(2, '0')}-${String(1 + ((i * 11) % 28)).padStart(2, '0')}`, note: i % 4 ? '' : 'Gift wrap',
+}));
+const orderColumns: DataTableColumnDef<Order>[] = [
+  { key: 'id', label: 'Order', width: 130 },
+  { key: 'customer', label: 'Customer', type: 'avatar', width: 190 },
+  { key: 'status', label: 'Status', type: 'status', width: 140 },
+  { key: 'total', label: 'Total', type: 'currency', aggregation: 'sum', editable: true, width: 140 },
+  { key: 'margin', label: 'Margin', type: 'bar', aggregation: 'avg', width: 170 },
+  { key: 'placed', label: 'Placed', type: 'date', width: 150 },
+  { key: 'note', label: 'Note', editable: true, width: 150 },
+];
+
+function DataTableDemo() {
+  const [orders, setOrders] = useState(startOrders);
+  return (
+    <>
+      <Showcase title="DataTable" description="Pass data and columns. Search, sorting, pagination and the column menu are on by default." delay={0.03}
+        code={`import { DataTable, type DataTableColumnDef } from '@cosmos-ds/react';
+
+const columns: DataTableColumnDef<Order>[] = [
+  { key: 'id', label: 'Order' },
+  { key: 'customer', label: 'Customer', type: 'avatar' },
+  { key: 'total', label: 'Total', type: 'currency' },
+  { key: 'placed', label: 'Placed', type: 'date' },
+];
+
+<DataTable aria-label="Orders" data={orders} columns={columns} pageSize={5} />`}>
+        <DataTable aria-label="Orders" data={startOrders} columns={orderColumns.slice(0, 6)} pageSize={5} pageSizeOptions={[5, 10, 25]} />
+      </Showcase>
+      <Showcase title="Everything on" description="Click a total or a note to edit it. Shift-click a second header to sort by both. Right-click a row for its menu." delay={0.05}
+        code={`<DataTable
+  aria-label="Editable orders"
+  data={orders}
+  columns={columns}            // editable, aggregation and pinnable are set per column
+  onDataChange={setOrders}     // editing needs this
+  onSelectionChange={setSelected}
+  renderDetailPanel={(order) => <OrderDetails order={order} />}
+  enableMultiSort
+  enableRowSelection
+  enableInlineEdit
+  enableFloatingFilters
+  enableAdvancedFilters
+  enableColumnPinning
+  enableColumnResize
+  enableMasterDetail
+  enableContextMenu
+  enableHeatmap
+  enableAggregationFooter
+/>`}>
+        <DataTable
+          aria-label="Editable orders" data={orders} columns={orderColumns} onDataChange={setOrders} pageSize={5} pageSizeOptions={[5, 10, 25]}
+          renderDetailPanel={(o) => <p className="text-sm">{`${o.customer} placed ${o.id}. ${o.note || 'No note.'}`}</p>}
+          enableMultiSort enableRowSelection enableInlineEdit enableFloatingFilters enableAdvancedFilters enableColumnPinning enableColumnResize enableMasterDetail enableContextMenu enableHeatmap enableAggregationFooter
+        />
+      </Showcase>
+    </>
+  );
+}
 
 /* ===== TYPES ===== */
 interface Emp {
@@ -292,7 +356,7 @@ export function DataGridPage() {
   const rRow=(row:Emp,i:number)=>{
     const iS=sel.has(row.id),iE=eR.has(row.id);
     return[<motion.tr key={row.id} initial={{opacity:0}} animate={{opacity:1}} transition={{delay:i*.008,duration:.15}} className={`border-b border-border/40 transition-colors group/r ${iS?'bg-primary/[0.06]':'hover:bg-muted/30'}`} onContextMenu={e=>{e.preventDefault();setCtx({x:e.clientX,y:e.clientY,row});}}>
-        <td className={`px-1.5 ${py} sticky left-0 z-[1] bg-card group-hover/r:bg-muted/30 ${iS?'!bg-primary/[0.06]':''} transition-colors`}><div className="flex items-center gap-0.5"><input type="checkbox" checked={iS} onChange={()=>tgSel(row.id)} className="rounded accent-primary cursor-pointer w-3.5 h-3.5" aria-label="Select row"/><button onClick={()=>tgExp(row.id)} className="p-0.5 rounded hover:bg-accent/50 cursor-pointer"><motion.div animate={{rotate:iE?90:0}} transition={{duration:.15}}><ChevronRight className="w-3 h-3 text-muted-foreground"/></motion.div></button></div></td>
+        <td className={`px-1.5 ${py} sticky left-0 z-[1] bg-card group-hover/r:bg-muted/30 ${iS?'!bg-primary/[0.06]':''} transition-colors`}><div className="flex items-center gap-0.5"><input type="checkbox" checked={iS} onChange={()=>tgSel(row.id)} className="rounded accent-primary cursor-pointer w-3.5 h-3.5" aria-label="Select row"/><button aria-label={`Details for ${row.name}`} aria-expanded={iE} onClick={()=>tgExp(row.id)} className="p-0.5 rounded hover:bg-accent/50 cursor-pointer"><motion.div animate={{rotate:iE?90:0}} transition={{duration:.15}}><ChevronRight className="w-3 h-3 text-muted-foreground"/></motion.div></button></div></td>
         {oc.l.map(c=><td key={c.key} className={`px-3 ${py} sticky z-[1] bg-card group-hover/r:bg-muted/30 ${iS?'!bg-primary/[0.06]':''} transition-colors border-r border-border/30`} style={{width:cw[c.key],minWidth:cw[c.key],left:po[c.key]??52}}>{rCell(row,c)}</td>)}
         {oc.c.map(c=><td key={c.key} className={`px-3 ${py}`} style={{width:cw[c.key],minWidth:cw[c.key]}}>{rCell(row,c)}</td>)}
         {oc.r.map(c=><td key={c.key} className={`px-3 ${py} sticky right-0 z-[1] bg-card group-hover/r:bg-muted/30 ${iS?'!bg-primary/[0.06]':''} transition-colors border-l border-border/30`} style={{width:cw[c.key],minWidth:cw[c.key]}}>{rCell(row,c)}</td>)}
@@ -303,8 +367,9 @@ export function DataGridPage() {
   };
 
   return(
-    <ComponentPage title="Data Grid" description="Enterprise-grade data grid with AG-Grid-level functionality: multi-column sorting, column resizing & pinning, row grouping with aggregation, inline editing, master/detail expansion, floating filters, advanced filter builder, heatmap mode, context menus, CSV/JSON export, and 200-row dataset.">
-      <Showcase title="Enterprise Data Grid" delay={0.03} code={`import {
+    <ComponentPage title="Data Grid" imports={['DataTable']} description="DataTable gives you search, sorting and pagination, with selection, filters, pinning, resizing, editing, details and totals when you ask for them. The custom grid below shows how far the parts and hooks go.">
+      <DataTableDemo/>
+      <Showcase title="Custom grid from the parts" description="Row grouping, charts and CSV or JSON export are written in this page, not built into DataTable." delay={0.06} code={`import {
   useDataTableSort,
   useDataTableFilter,
   useDataTablePagination,
@@ -370,9 +435,9 @@ const paged = pagination.paginate(sorted);
               </motion.div>)}</AnimatePresence>
             </div>
             <select value={grp??''} onChange={e=>{setGrp((e.target.value||null) as CK|null);setEG(new Set());}} className="h-8 px-2 rounded-lg border border-border bg-card text-[11px] cursor-pointer" aria-label="Select option"><option value="">No grouping</option>{cols.filter(c=>c.grp).map(c=><option key={c.key} value={c.key}>{c.label}</option>)}</select>
-            <button onClick={()=>setCompact(!compact)} className="h-8 px-2 rounded-lg border border-border bg-card text-muted-foreground hover:text-foreground transition-colors cursor-pointer">{compact?<Maximize2 className="w-3.5 h-3.5"/>:<Minimize2 className="w-3.5 h-3.5"/>}</button>
-            <button onClick={()=>setHeat(!heat)} className={`h-8 px-2 rounded-lg border border-border bg-card transition-colors cursor-pointer ${heat?'text-primary border-primary/30':'text-muted-foreground hover:text-foreground'}`}><BarChart3 className="w-3.5 h-3.5"/></button>
-            <button onClick={()=>setSAg(!sAg)} className={`h-8 px-2 rounded-lg border border-border bg-card transition-colors cursor-pointer ${sAg?'text-primary border-primary/30':'text-muted-foreground hover:text-foreground'}`}><Sigma className="w-3.5 h-3.5"/></button>
+            <button aria-label="Compact rows" aria-pressed={compact} onClick={()=>setCompact(!compact)} className="h-8 px-2 rounded-lg border border-border bg-card text-muted-foreground hover:text-foreground transition-colors cursor-pointer">{compact?<Maximize2 className="w-3.5 h-3.5"/>:<Minimize2 className="w-3.5 h-3.5"/>}</button>
+            <button aria-label="Heatmap" aria-pressed={heat} onClick={()=>setHeat(!heat)} className={`h-8 px-2 rounded-lg border border-border bg-card transition-colors cursor-pointer ${heat?'text-primary border-primary/30':'text-muted-foreground hover:text-foreground'}`}><BarChart3 className="w-3.5 h-3.5"/></button>
+            <button aria-label="Totals row" aria-pressed={sAg} onClick={()=>setSAg(!sAg)} className={`h-8 px-2 rounded-lg border border-border bg-card transition-colors cursor-pointer ${sAg?'text-primary border-primary/30':'text-muted-foreground hover:text-foreground'}`}><Sigma className="w-3.5 h-3.5"/></button>
             <div className="ml-auto flex gap-1.5"><Button variant="outline" size="sm" className="h-8 gap-1.5 text-[11px]" onClick={exCSV}><FileSpreadsheet className="w-3 h-3"/>CSV</Button><Button variant="outline" size="sm" className="h-8 gap-1.5 text-[11px]" onClick={exJSON}><FileJson className="w-3 h-3"/>JSON</Button></div>
           </div>
           {/* Advanced Filters */}
@@ -432,17 +497,17 @@ const paged = pagination.paginate(sorted);
             </div>
             <div className="flex items-center gap-1">
               <select value={pgSz} onChange={e=>{setPgSz(+e.target.value);setPg(0);}} className="h-7 px-2 rounded-md border border-border bg-card text-[10px] cursor-pointer mr-2" aria-label="Select option">{[10,15,25,50,100].map(s=><option key={s} value={s}>{s}/page</option>)}</select>
-              <Button variant="ghost" size="icon" className="h-7 w-7" disabled={pg===0} onClick={()=>setPg(0)}><ChevronsLeft className="w-3 h-3"/></Button>
-              <Button variant="ghost" size="icon" className="h-7 w-7" disabled={pg===0} onClick={()=>setPg(p=>p-1)}><ChevronLeft className="w-3 h-3"/></Button>
+              <Button variant="ghost" size="icon" className="h-7 w-7" aria-label="First page" disabled={pg===0} onClick={()=>setPg(0)}><ChevronsLeft className="w-3 h-3"/></Button>
+              <Button variant="ghost" size="icon" className="h-7 w-7" aria-label="Previous page" disabled={pg===0} onClick={()=>setPg(p=>p-1)}><ChevronLeft className="w-3 h-3"/></Button>
               {Array.from({length:Math.min(tP,7)},(_,i)=>{let p=i;if(tP>7){const s=Math.max(0,Math.min(pg-3,tP-7));p=s+i;}return<button key={p} onClick={()=>setPg(p)} className={`w-7 h-7 rounded-md text-[10px] cursor-pointer transition-all ${pg===p?'bg-primary text-primary-foreground shadow-sm':'hover:bg-accent/50 text-muted-foreground'}`} style={{fontWeight:pg===p?600:400}}>{p+1}</button>;})}
-              <Button variant="ghost" size="icon" className="h-7 w-7" disabled={pg>=tP-1} onClick={()=>setPg(p=>p+1)}><ChevronRight className="w-3 h-3"/></Button>
-              <Button variant="ghost" size="icon" className="h-7 w-7" disabled={pg>=tP-1} onClick={()=>setPg(tP-1)}><ChevronsRight className="w-3 h-3"/></Button>
+              <Button variant="ghost" size="icon" className="h-7 w-7" aria-label="Next page" disabled={pg>=tP-1} onClick={()=>setPg(p=>p+1)}><ChevronRight className="w-3 h-3"/></Button>
+              <Button variant="ghost" size="icon" className="h-7 w-7" aria-label="Last page" disabled={pg>=tP-1} onClick={()=>setPg(tP-1)}><ChevronsRight className="w-3 h-3"/></Button>
             </div>
           </div>
         </div>
       </Showcase>
       {/* Feature Reference */}
-      <Showcase title="Feature Reference" description="All enterprise capabilities in the Cosmos Data Grid." delay={0.1} code={`const features = { multiColumnSort:true, columnResizing:true, columnPinning:'left|right', floatingFilters:true, advancedFilterBuilder:true, inlineCellEditing:true, rowGrouping:true, aggregationFooter:true, masterDetail:true, contextMenu:true, heatmapMode:true, export:['csv','json'] };`}>
+      <Showcase title="Custom grid features" description="What the custom grid above does." delay={0.1} code={`const features = { multiColumnSort:true, columnResizing:true, columnPinning:'left|right', floatingFilters:true, advancedFilterBuilder:true, inlineCellEditing:true, rowGrouping:true, aggregationFooter:true, masterDetail:true, contextMenu:true, heatmapMode:true, export:['csv','json'] };`}>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {[{i:ArrowDownUp,t:'Multi-Column Sort',d:'Click headers. Priority badges show sort order.',c:'text-blue-500 bg-blue-500/10'},{i:ArrowLeftRight,t:'Column Resize',d:'Drag right edge of any header to resize.',c:'text-purple-500 bg-purple-500/10'},{i:Pin,t:'Column Pinning',d:'Pin columns left or right. Fixed on scroll.',c:'text-indigo-500 bg-indigo-500/10'},{i:ListFilter,t:'Floating Filters',d:'Per-column quick filter inputs below headers.',c:'text-cyan-500 bg-cyan-500/10'},{i:SlidersHorizontal,t:'Advanced Filters',d:'Multi-rule AND chains with 11 operators.',c:'text-emerald-500 bg-emerald-500/10'},{i:Pencil,t:'Inline Editing',d:'Double-click editable cells. Flash on save.',c:'text-amber-500 bg-amber-500/10'},{i:SquareStack,t:'Row Grouping',d:'Group by any column with aggregation.',c:'text-violet-500 bg-violet-500/10'},{i:Sigma,t:'Aggregation Footer',d:'Live sum, avg calculations per column.',c:'text-teal-500 bg-teal-500/10'},{i:Maximize,t:'Master/Detail',d:'Expand rows for metrics, charts, breakdown.',c:'text-rose-500 bg-rose-500/10'},{i:MoreVertical,t:'Context Menu',d:'Right-click: View, Edit, Copy, Email, Delete.',c:'text-orange-500 bg-orange-500/10'},{i:BarChart3,t:'Heatmap Mode',d:'Conditional color formatting on salary cols.',c:'text-pink-500 bg-pink-500/10'},{i:FileSpreadsheet,t:'CSV + JSON Export',d:'Export filtered data with one click.',c:'text-green-500 bg-green-500/10'}].map((f,i)=>(
             <motion.div key={f.t} initial={{opacity:0,y:12}} animate={{opacity:1,y:0}} transition={{delay:.1+i*.04}} className="flex items-start gap-3 p-4 rounded-xl border border-border bg-card/50 hover:border-primary/20 hover:shadow-sm transition-all">
@@ -452,7 +517,7 @@ const paged = pagination.paginate(sorted);
         </div>
       </Showcase>
       {/* Keyboard Shortcuts */}
-      <Showcase title="Keyboard Shortcuts" delay={0.15} code={`// Double-click->edit | Enter->save | Escape->cancel | Click header->sort | Right-click->context menu`}>
+      <Showcase title="Custom grid shortcuts" delay={0.15} code={`// Double-click->edit | Enter->save | Escape->cancel | Click header->sort | Right-click->context menu`}>
         <div className="grid sm:grid-cols-2 gap-2">
           {[{k:['Double-click'],a:'Enter inline edit on editable cells'},{k:['Enter'],a:'Confirm and save cell edit'},{k:['Escape'],a:'Cancel editing, close menus'},{k:['Click header'],a:'Cycle sort: asc -> desc -> none'},{k:['Right-click'],a:'Open contextual row menu'},{k:['Checkbox'],a:'Toggle selection for bulk actions'}].map(s=>(
             <div key={s.a} className="flex items-center gap-3 px-3 py-2 rounded-lg bg-muted/20 border border-border/50">

@@ -371,7 +371,7 @@ A single date chosen from a calendar popover, with min, max, blocked days and lo
 
 - Import: `import { DatePicker } from "@cosmos-ds/react/date-picker"`
 - Exports: DatePicker
-- When to use: Picking one date. For a start and end date use CalendarMonth with useDateRangePicker.
+- When to use: Picking one date. For a start and end date use DateRangePicker.
 
 ```tsx
 <Field label="Due date">
@@ -786,35 +786,65 @@ Applies one of ten built-in colour themes, or your own tokens, to the whole page
 
 ## DATA_TABLE_DENSITY_PADDING
 
-Sortable, filterable, paginated table.
+Searchable, sortable, paginated table, with opt-in selection, filters, column pinning and resizing, inline editing, row details and totals.
 
 - Import: `import { DATA_TABLE_DENSITY_PADDING, DATA_TABLE_DENSITY_TEXT, FILTER_OPERATORS, DataTableHeaderMenu, DataTableInlineEditor, DataTableMiniBar } from "@cosmos-ds/react/data-table"`
-- Exports: DATA_TABLE_DENSITY_PADDING, DATA_TABLE_DENSITY_TEXT, FILTER_OPERATORS, DataTableHeaderMenu, DataTableInlineEditor, DataTableMiniBar, DataTableRatingStars, DataTableFilterBuilder, DataTableEmptyState, DataTableAggregationFooter
-- When to use: Data-heavy listings. Use Table for static markup.
+- Exports: DATA_TABLE_DENSITY_PADDING, DATA_TABLE_DENSITY_TEXT, FILTER_OPERATORS, DataTableHeaderMenu, DataTableInlineEditor, DataTableMiniBar, DataTableRatingStars, DataTableFilterBuilder, DataTableEmptyState, DataTableAggregationFooter, DataTable
+- When to use: Data-heavy listings held in memory. Use Table for static markup.
+
+```tsx
+<DataTable
+  aria-label="Orders"
+  data={orders}
+  columns={[{ key: "id", label: "Order" }, { key: "total", label: "Total", type: "currency" }]}
+  enableRowSelection
+  onSelectionChange={setSelected}
+/>
+```
 
 ## CalendarMonth
 
-Pick a start and end date.
+A start and end date chosen from a calendar or a shortcut, with optional times, limits and hidden form inputs.
 
-- Import: `import { CalendarMonth } from "@cosmos-ds/react/date-range-picker"`
-- Exports: CalendarMonth
-- When to use: Reporting filters, bookings.
+- Import: `import { CalendarMonth, DateRangePicker } from "@cosmos-ds/react/date-range-picker"`
+- Exports: CalendarMonth, DateRangePicker
+- When to use: Reporting filters and bookings. For one date use DatePicker.
+
+```tsx
+<Field label="Report range">
+  <DateRangePicker dualCalendar maxDate={new Date()} value={range} onChange={setRange} />
+</Field>
+```
 
 ## FileUploadDropzone
 
-Drag-and-drop upload with previews and progress.
+Drop zone with type, size and count checks, a file list with previews, and uploads with progress, retry and cancel through onUpload.
 
-- Import: `import { FileUploadDropzone, FileUploadItem, FileUploadList, FileUploadAvatarZone } from "@cosmos-ds/react/file-upload"`
-- Exports: FileUploadDropzone, FileUploadItem, FileUploadList, FileUploadAvatarZone
-- When to use: Attach files to a form.
+- Import: `import { FileUploadDropzone, FileUploadItem, FileUploadList, FileUploadAvatarZone, FileUpload } from "@cosmos-ds/react/file-upload"`
+- Exports: FileUploadDropzone, FileUploadItem, FileUploadList, FileUploadAvatarZone, FileUpload
+- When to use: Attaching files to a form or sending them right away. Without onUpload it only collects files.
+
+```tsx
+<FileUpload
+  accept="image/*,.pdf"
+  maxSize={5 * 1024 * 1024}
+  onUpload={(file, { onProgress, signal }) => upload(file, onProgress, signal)}
+/>
+```
 
 ## RichTextToolbar
 
-WYSIWYG editor with toolbar.
+Formatted text editor with headings, lists, quotes, code and links. Reads and writes sanitized HTML.
 
-- Import: `import { RichTextToolbar, RichTextEditorContent, RichTextStatusBar } from "@cosmos-ds/react/rich-text-editor"`
-- Exports: RichTextToolbar, RichTextEditorContent, RichTextStatusBar
-- When to use: Long-form formatted content.
+- Import: `import { RichTextToolbar, RichTextEditorContent, RichTextStatusBar, RichTextEditor } from "@cosmos-ds/react/rich-text-editor"`
+- Exports: RichTextToolbar, RichTextEditorContent, RichTextStatusBar, RichTextEditor
+- When to use: Long-form formatted content. Use Textarea for plain text.
+
+```tsx
+<Field label="Comment">
+  <RichTextEditor toolbar="minimal" value={html} onChange={setHtml} />
+</Field>
+```
 
 
 # Interactions
@@ -872,7 +902,7 @@ A file attached to a prompt, with upload progress, failure, retry and remove.
 
 - Import: `import { AttachmentChip } from "@cosmos-ds/react/ai-attachment"`
 - Exports: AttachmentChip
-- When to use: Listing files in a prompt box. For the drop zone itself use FileUploadDropzone.
+- When to use: Listing files in a prompt box. For the drop zone itself use FileUpload.
 
 ```tsx
 <AttachmentChip name="report.pdf" type="application/pdf" status="uploading" progress={40} onRemove={remove} />

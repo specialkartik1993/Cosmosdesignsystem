@@ -109,10 +109,10 @@ Install: `npm install @cosmos-ds/react`. Import from the barrel (`import { Butto
 
 ## Enterprise
 
-- [DATA_TABLE_DENSITY_PADDING](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/data-table.tsx): Sortable, filterable, paginated table.
-- [CalendarMonth](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/date-range-picker.tsx): Pick a start and end date.
-- [FileUploadDropzone](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/file-upload.tsx): Drag-and-drop upload with previews and progress.
-- [RichTextToolbar](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/rich-text-editor.tsx): WYSIWYG editor with toolbar.
+- [DATA_TABLE_DENSITY_PADDING](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/data-table.tsx): Searchable, sortable, paginated table, with opt-in selection, filters, column pinning and resizing, inline editing, row details and totals.
+- [CalendarMonth](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/date-range-picker.tsx): A start and end date chosen from a calendar or a shortcut, with optional times, limits and hidden form inputs.
+- [FileUploadDropzone](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/file-upload.tsx): Drop zone with type, size and count checks, a file list with previews, and uploads with progress, retry and cancel through onUpload.
+- [RichTextToolbar](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/src/app/components/ui/rich-text-editor.tsx): Formatted text editor with headings, lists, quotes, code and links. Reads and writes sanitized HTML.
 
 ## Interactions
 

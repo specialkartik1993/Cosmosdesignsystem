@@ -4,16 +4,31 @@ All notable changes to `@cosmos-ds/react` are documented here. This project foll
 
 ## Unreleased
 
-Twelve new components for agent interfaces and forms, and themes you can use outside the docs site. No breaking changes.
+Sixteen new components for agent interfaces, forms and data, and themes you can use outside the docs site.
+
+### Changed
+
+- `RichTextEditorProps` no longer has `enableMentions` and `enableTags`, which never did anything. This is the only type removed.
+- `RichTextEditorContent` passes sanitized HTML to `onChange`, and an empty string when nothing is left. It no longer uses the `prose` classes.
+- Empty cells sort last, and `null` or `undefined` no longer match a search for "null" or "undefined" in the `useDataTable*` hooks.
 
 ### Added
 
 - **Cosmic AI:** `ToolCall` (status, arguments, result and timing), `Reasoning` (opens while streaming, then collapses), `ApprovalCard` (approve or deny an agent's action, with risk, details and a diff), `Citation` and `CitationList` (only http and https links are rendered), `PromptSuggestions`, `AttachmentChip`.
 - **Forms:** `Field` (label, hint and error without a form library), `DatePicker`, `TimePicker` (12 or 24 hour display, always a 24-hour value), `MultiSelect` (set `creatable` for tags), `ColorPicker` (with an optional contrast check). The pickers take a `name` and work in a plain HTML form.
+- **DataTable:** search, sorting, pagination and a column menu, with opt-in selection, filters, pinning, resizing, inline editing, row details, heatmap and totals. Earlier versions exported only its parts and hooks; the same goes for the next three.
+- **DateRangePicker:** calendar and shortcuts, one or two months, optional times, limits and form names.
+- **FileUpload:** type, size and count checks that also apply to dropped files, and real uploads through `onUpload` with progress, retry and cancel. `matchesAccept` is exported too.
+- **RichTextEditor:** working formatting, links, Markdown-style typing shortcuts, preview and full screen.
 - **ThemeProvider** and `useCosmosTheme`: ten built-in colour themes (Cosmos and the nine 2027 palettes) or your own tokens, optional dark-mode handling and storage. Text on primary and accent meets WCAG AA in both modes.
 
 ### Fixed
 
+- `RichTextEditorContent` no longer moves the caret to the start while typing in controlled use.
+- `formatDate(date, "iso")` and `formatShortDate("YYYY-MM-DD")` no longer shift by a day in some time zones, and `daysDifference` is right across clock changes.
+- The `FileUpload` parts work with a keyboard, show remove and retry on touch screens, and have a visible border in light mode. Choosing the same file twice works. `useFileUpload().retryFile` restarts its simulated upload.
+- `DataTableInlineEditor` no longer saves after Escape or saves twice after Enter. `useDataTablePagination` stays in range when the list shrinks.
+- Buttons inside these parts no longer submit a surrounding form.
 - `outline-destructive` on **Badge** and **Button** now meets WCAG AA in dark mode.
 
 ## 1.4.0

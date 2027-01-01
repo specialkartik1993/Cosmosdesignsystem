@@ -35,7 +35,7 @@ const startOfDay = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDat
 const toDateString = (d: Date) =>
   `${String(d.getFullYear()).padStart(4, "0")}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 
-/** DatePicker: a single date chosen from a calendar. For a start and end date, use CalendarMonth with useDateRangePicker. */
+/** DatePicker: a single date chosen from a calendar. For a start and end date, use DateRangePicker. */
 const DatePicker = React.forwardRef<HTMLButtonElement, DatePickerProps>(
   (
     {

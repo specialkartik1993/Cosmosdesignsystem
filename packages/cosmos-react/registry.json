@@ -154,7 +154,7 @@
         "AttachmentChip"
       ],
       "description": "A file attached to a prompt, with upload progress, failure, retry and remove.",
-      "whenToUse": "Listing files in a prompt box. For the drop zone itself use FileUploadDropzone.",
+      "whenToUse": "Listing files in a prompt box. For the drop zone itself use FileUpload.",
       "variants": {},
       "example": "<AttachmentChip name=\"report.pdf\" type=\"application/pdf\" status=\"uploading\" progress={40} onRemove={remove} />",
       "source": "src/app/components/ui/ai-attachment.tsx"
@@ -839,12 +839,13 @@
         "DataTableRatingStars",
         "DataTableFilterBuilder",
         "DataTableEmptyState",
-        "DataTableAggregationFooter"
+        "DataTableAggregationFooter",
+        "DataTable"
       ],
-      "description": "Sortable, filterable, paginated table.",
-      "whenToUse": "Data-heavy listings. Use Table for static markup.",
+      "description": "Searchable, sortable, paginated table, with opt-in selection, filters, column pinning and resizing, inline editing, row details and totals.",
+      "whenToUse": "Data-heavy listings held in memory. Use Table for static markup.",
       "variants": {},
-      "example": null,
+      "example": "<DataTable\n  aria-label=\"Orders\"\n  data={orders}\n  columns={[{ key: \"id\", label: \"Order\" }, { key: \"total\", label: \"Total\", type: \"currency\" }]}\n  enableRowSelection\n  onSelectionChange={setSelected}\n/>",
       "source": "src/app/components/ui/data-table.tsx"
     },
     {
@@ -852,12 +853,13 @@
       "category": "Enterprise",
       "import": "@cosmos-ds/react/date-range-picker",
       "exports": [
-        "CalendarMonth"
+        "CalendarMonth",
+        "DateRangePicker"
       ],
-      "description": "Pick a start and end date.",
-      "whenToUse": "Reporting filters, bookings.",
+      "description": "A start and end date chosen from a calendar or a shortcut, with optional times, limits and hidden form inputs.",
+      "whenToUse": "Reporting filters and bookings. For one date use DatePicker.",
       "variants": {},
-      "example": null,
+      "example": "<Field label=\"Report range\">\n  <DateRangePicker dualCalendar maxDate={new Date()} value={range} onChange={setRange} />\n</Field>",
       "source": "src/app/components/ui/date-range-picker.tsx"
     },
     {
@@ -868,12 +870,13 @@
         "FileUploadDropzone",
         "FileUploadItem",
         "FileUploadList",
-        "FileUploadAvatarZone"
+        "FileUploadAvatarZone",
+        "FileUpload"
       ],
-      "description": "Drag-and-drop upload with previews and progress.",
-      "whenToUse": "Attach files to a form.",
+      "description": "Drop zone with type, size and count checks, a file list with previews, and uploads with progress, retry and cancel through onUpload.",
+      "whenToUse": "Attaching files to a form or sending them right away. Without onUpload it only collects files.",
       "variants": {},
-      "example": null,
+      "example": "<FileUpload\n  accept=\"image/*,.pdf\"\n  maxSize={5 * 1024 * 1024}\n  onUpload={(file, { onProgress, signal }) => upload(file, onProgress, signal)}\n/>",
       "source": "src/app/components/ui/file-upload.tsx"
     },
     {
@@ -883,12 +886,13 @@
       "exports": [
         "RichTextToolbar",
         "RichTextEditorContent",
-        "RichTextStatusBar"
+        "RichTextStatusBar",
+        "RichTextEditor"
       ],
-      "description": "WYSIWYG editor with toolbar.",
-      "whenToUse": "Long-form formatted content.",
+      "description": "Formatted text editor with headings, lists, quotes, code and links. Reads and writes sanitized HTML.",
+      "whenToUse": "Long-form formatted content. Use Textarea for plain text.",
       "variants": {},
-      "example": null,
+      "example": "<Field label=\"Comment\">\n  <RichTextEditor toolbar=\"minimal\" value={html} onChange={setHtml} />\n</Field>",
       "source": "src/app/components/ui/rich-text-editor.tsx"
     },
     {
@@ -1216,7 +1220,7 @@
         "DatePicker"
       ],
       "description": "A single date chosen from a calendar popover, with min, max, blocked days and locale-aware display.",
-      "whenToUse": "Picking one date. For a start and end date use CalendarMonth with useDateRangePicker.",
+      "whenToUse": "Picking one date. For a start and end date use DateRangePicker.",
       "variants": {},
       "example": "<Field label=\"Due date\">\n  <DatePicker value={date} onValueChange={setDate} min={new Date()} />\n</Field>",
       "source": "src/app/components/ui/date-picker.tsx"
