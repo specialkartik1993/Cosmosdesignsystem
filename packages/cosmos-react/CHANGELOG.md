@@ -2,6 +2,14 @@
 
 All notable changes to `@cosmos-ds/react` are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## 1.5.1
+
+Documentation only. The components, types and styles are the same as 1.5.0.
+
+### Changed
+
+- The package README opens with the Cosmos brand story and the new logo.
+
 ## 1.5.0
 
 Sixteen new components for agent interfaces, forms and data, and themes you can use outside the docs site.

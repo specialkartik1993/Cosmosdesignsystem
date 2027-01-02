@@ -1,6 +1,6 @@
 {
   "name": "@cosmos-ds/react",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "description": "Cosmos Design System - a production-ready, AI-friendly React component library with 99 accessible, themeable components following atomic design.",
   "type": "module",
   "license": "MIT",

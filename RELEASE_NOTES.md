@@ -2,6 +2,28 @@
 
 Drafts for the GitHub release bodies. The full history is in `packages/cosmos-react/CHANGELOG.md`.
 
+## @cosmos-ds/react 1.5.1 (tag `v1.5.1`)
+
+**From particles to galaxies.** Cosmos has a new logo and a clearer story, and the package README now opens with both.
+
+Documentation only: the components, types and styles are the same as 1.5.0, so there is nothing to change in your code.
+
+```bash
+npm install @cosmos-ds/react@1.5.1
+```
+
+Full changelog: [`packages/cosmos-react/CHANGELOG.md`](https://github.com/specialkartik1993/Cosmosdesignsystem/blob/main/packages/cosmos-react/CHANGELOG.md)
+
+## @cosmos-ds/mcp 0.2.2 (tag `mcp-v0.2.2`)
+
+**One universe for people and agents.** The README opens with the Cosmos brand story and the new logo.
+
+The bundled registry now reports `@cosmos-ds/react` 1.5.1. The tools and the 99 component entries are unchanged.
+
+```bash
+npx @cosmos-ds/mcp@0.2.2
+```
+
 ## @cosmos-ds/react 1.5.0 (tag `v1.5.0`)
 
 Sixteen components you could not import before, for agent interfaces, forms and data, plus colour themes you can use outside the docs site.

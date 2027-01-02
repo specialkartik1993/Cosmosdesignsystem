@@ -17,6 +17,16 @@ interface ChangelogEntry {
 
 const changelog: ChangelogEntry[] = [
   {
+    version: '1.5.1',
+    date: 'January 2027',
+    title: 'A new logo and story',
+    description: 'Documentation only. The components, types and styles are the same as 1.5.0.',
+    type: 'patch',
+    highlights: [
+      { icon: Sparkles, text: 'The package README opens with the Cosmos brand story and the new logo', type: 'improvement' },
+    ],
+  },
+  {
     version: '1.5.0',
     date: 'January 2027',
     title: 'Agent, form and data components, and themes in the package',
