@@ -1,6 +1,19 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/specialkartik1993/Cosmosdesignsystem/main/public/logos/cosmos-logo-dark.svg">
+  <img alt="Cosmos" src="https://raw.githubusercontent.com/specialkartik1993/Cosmosdesignsystem/main/public/logos/cosmos-logo-light.svg" height="48">
+</picture>
+
 # @cosmos-ds/react
 
-Cosmos Design System: 99 accessible, themeable React components built on Radix UI and Tailwind CSS v4, with light and dark themes, motion primitives, enterprise components and AI-native building blocks.
+**From particles to galaxies.**
+
+A few particles and a few forces make everything in the universe. Cosmos builds products the same way: small parts, shared laws, endless worlds.
+
+- **Small parts:** 99 accessible React components, from buttons to data tables and AI chat, built on Radix UI and Tailwind CSS v4.
+- **Shared laws:** one set of design tokens. Change a token and every component follows.
+- **Endless worlds:** ten color themes or your own, in light and dark.
+
+Every galaxy started small. Yours can start with one button.
 
 Documentation and live examples: https://github.com/specialkartik1993/Cosmosdesignsystem
 

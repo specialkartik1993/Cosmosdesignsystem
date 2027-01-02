@@ -1,6 +1,15 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/specialkartik1993/Cosmosdesignsystem/main/public/logos/cosmos-logo-dark.svg">
+  <img alt="Cosmos" src="https://raw.githubusercontent.com/specialkartik1993/Cosmosdesignsystem/main/public/logos/cosmos-logo-light.svg" height="48">
+</picture>
+
 # @cosmos-ds/mcp
 
-An [MCP](https://modelcontextprotocol.io) server that gives AI agents structured access to the Cosmos Design System.
+**One universe for people and agents.**
+
+Cosmos builds products the way the universe does: small parts, shared laws, endless worlds. This [MCP](https://modelcontextprotocol.io) server gives AI agents the same parts and the same laws as the people they work with, so what they build fits the rest of your product.
+
+Agents can find the right component, read how to use it, follow the design rules and check their own UI before you see it.
 
 | Tool | Purpose |
 |---|---|
